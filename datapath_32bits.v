@@ -26,7 +26,7 @@ wire        Jump;
 wire        Branch;
 wire        MemRead;
 wire        MemtoReg;
-wire [1:0]  ALUOp;
+wire [2:0]  ALUOp;
 wire        MemWrite;
 wire        ALUSrc;
 wire        RegWrite;
