@@ -29,3 +29,33 @@ module ALU_Control (
 
 endmodule
 
+// Shift Left 2 de 32 bits
+module ShiftLeft2 (
+    input  wire [31:0] in,
+    output wire [31:0] out
+);
+    assign out = {in[29:0], 2'b00};
+endmodule
+
+// Sumador de 32 bits (para Branch)
+module Adder32 (
+    input  wire [31:0] a,
+    input  wire [31:0] b,
+    output wire [31:0] sum
+);
+    assign sum = a + b;
+endmodule
+
+// Shift Left 2 (32 bits) + Sumador con PC + 4 para Branch
+ShiftLeft2 u_shift_branch (
+    .in  (imm_ext),
+    .out (imm_shifted)
+);
+
+Adder32 u_adder_branch (
+    .a   (pc_plus4),
+    .b   (imm_shifted),
+    .sum (branch_target)
+);
+
+
