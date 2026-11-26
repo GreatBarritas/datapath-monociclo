@@ -31,31 +31,48 @@ endmodule
 
 // Shift Left 2 de 32 bits
 module ShiftLeft2 (
-    input  wire [31:0] in,
-    output wire [31:0] out
+    input  wire [31:0] A,
+    output wire [31:0] Salida
 );
     assign out = {in[29:0], 2'b00};
 endmodule
 
 // Sumador de 32 bits (para Branch)
 module Adder32 (
-    input  wire [31:0] a,
-    input  wire [31:0] b,
-    output wire [31:0] sum
+    input  wire [31:0] A,
+    input  wire [31:0] B,
+    output wire [31:0] Suma
 );
     assign sum = a + b;
 endmodule
 
-// Shift Left 2 (32 bits) + Sumador con PC + 4 para Branch
+module etapa_EX (
+    input wire [2:0]  alu_ctrl;               // Salida de 3 bits de ALU_Control
+    input wire [31:0] mux3_out;              // Salida de Mux3 (segundo operando de la ALU)
+    input wire [31:0] inmediato_shifted;     // Salida del Shift Left 2
+    output wire [31:0] branch_target;   // Dirección destino del Branch (PC + 4 + imm*4)
+    output wire [31:0] alu_result;      // Resultado de 32 bits de MIPSALU
+    output wire        zf;              // Bandera Zero de MIPSALU
+);
+
+// 2. Instancia de Mux3 (32 bits): elige entre DR2 (0) e inmediato extendido (1)
+mux2_1 Mux3 (
+     .A (DR2),
+     .B (inmediato_ext),
+     .sel (ALU_Src),
+     .Salida (mux3_out)
+);
+
+// 3. Shift Left 2 (32 bits) + Sumador con PC + 4 para Branch
 ShiftLeft2 u_shift_branch (
-    .in  (imm_ext),
-    .out (imm_shifted)
+     .A  (inmediato_ext),
+     .Salida (inmediato_shifted)
 );
 
 Adder32 u_adder_branch (
-    .a   (pc_plus4),
-    .b   (imm_shifted),
-    .sum (branch_target)
+     .A   (pc_mas_4),
+     .B   (inmediato_shifted),
+     .Suma (branch_target)
 );
 
-
+endmodule
