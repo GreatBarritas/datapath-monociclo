@@ -1,7 +1,7 @@
 module Banco_Registros (
     input  wire clk,
+    input  wire reset,
     input  wire RegWrite,           // Reg Write
-    input  wire reset
     input  wire [25:21] read_reg_1, // Dirección rs (instr[25:21])
     input  wire [20:16] read_reg_2, // Dirección rt (instr[20:16])
     input  wire [4:0] write_reg,    // Adress Write (rd o rt)
@@ -14,16 +14,16 @@ module Banco_Registros (
     integer i;
 
     // Lectura asíncrona asegurando que $zero (registro 0) siempre devuelva 0
-    assign dato_1 = (dir_dato1 == 5'd0) ? 32'b0 : registros[dir_dato1];
-    assign dato_2 = (dir_dato2 == 5'd0) ? 32'b0 : registros[dir_dato2];
+    assign read_data_1 = (read_reg_1 == 5'd0) ? 32'b0 : registros[read_reg_1];
+    assign read_data_2 = (read_reg_2 == 5'd0) ? 32'b0 : registros[read_reg_2];
 
     // Escritura síncrona con reset
     always @(posedge clk or posedge reset) begin
         if (reset) begin
             for (i = 0; i < 32; i = i + 1)
                 registros[i] <= 32'b0;
-        end else if (en_BR && (AW != 5'd0)) begin
-            registros[AW] <= DW;
+        end else if (RegWrite && (write_reg != 5'd0)) begin
+            registros[write_reg] <= write_data;
         end
     end
 
