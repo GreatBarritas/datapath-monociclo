@@ -1,29 +1,29 @@
 module ALU_Control (
     input  wire [2:0] ALUOp,
     input  wire [5:0] funct,
-    output reg  [2:0] alu_ctrl
+    output reg  [3:0] alu_ctrl
 );
 
     always @(*) begin
         case (ALUOp)
-            3'b000: alu_ctrl = 3'b010; // ADD (lw, sw, addi)
-            3'b001: alu_ctrl = 3'b110; // SUB (beq)
-            3'b011: alu_ctrl = 3'b111; // SLT (slti)
-            3'b100: alu_ctrl = 3'b000; // AND (andi)
-            3'b101: alu_ctrl = 3'b001; // OR  (ori)
+            3'b000: alu_ctrl = 4'b0010; // ADD (lw, sw, addi)
+            3'b001: alu_ctrl = 4'b0110; // SUB (beq)
+            3'b011: alu_ctrl = 4'b0111; // SLT (slti)
+            3'b100: alu_ctrl = 4'b0000; // AND (andi)
+            3'b101: alu_ctrl = 4'b0001; // OR  (ori)
 
             3'b010: begin // Tipo R: depende de funct
                 case (funct)
-                    6'b100000: alu_ctrl = 3'b010; // add
-                    6'b100010: alu_ctrl = 3'b110; // sub
-                    6'b100100: alu_ctrl = 3'b000; // and
-                    6'b100101: alu_ctrl = 3'b001; // or
-                    6'b101010: alu_ctrl = 3'b111; // slt
-                    default:   alu_ctrl = 3'b010;
+                    6'b100000: alu_ctrl = 4'b0010; // add
+                    6'b100010: alu_ctrl = 4'b0110; // sub
+                    6'b100100: alu_ctrl = 4'b0000; // and
+                    6'b100101: alu_ctrl = 4'b0001; // or
+                    6'b101010: alu_ctrl = 4'b0111; // slt
+                    default:   alu_ctrl = 4'b0010;
                 endcase
             end
 
-            default: alu_ctrl = 3'b010;
+            default: alu_ctrl = 4'b0010;
         endcase
     end
 
@@ -59,11 +59,11 @@ module etapa_EX (
 
     output wire [31:0] dir_branch,   // Dirección destino del Branch (PC + 4 + imm*4)
     output wire [31:0] alu_resultado,     // Resultado de 32 bits de MIPSALU
-    output wire zero_flag                    // Bandera Zero de MIPSALU
+    output wire zero                  // Bandera Zero de MIPSALU
 );
 
 // --- Cables necesarios para esta etapa ---
-wire [3:0]  alu_ctl;        // Salida de 4 bits de ALU_Control
+wire [3:0]  alu_ctrl;        // Salida de 4 bits de ALU_Control
 wire [31:0] mux3_out;        // Salida de Mux3 (segundo operando de la ALU)
 wire [31:0] inmediato_shifted;     // Salida del Shift Left 2
 
@@ -100,9 +100,9 @@ Adder32 u_adder_branch (
 MIPSALU u_alu (
      .A            (dato_1),            // Operando A (desde Banco de Registros)
      .B            (mux3_out),       // Operando B (desde Mux3)
-     .ALUctl           (alu_ctl),       // Código de operación de 4 bits
+     .ALUctl          (alu_ctrl),       // Código de operación de 4 bits
      .ALUOut    (alu_resultado),     // Resultado de 32 bits
-     .Zero    (zero_flag)              // Bandera Zero
+     .Zero    (zero)              // Bandera Zero
     );
 
 endmodule
