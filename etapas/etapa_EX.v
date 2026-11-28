@@ -46,8 +46,10 @@ module Adder32 (
     assign Suma = A + B;
 endmodule
 
+// ------------------------- Etapa EX -----------------------------------------------------
+
 module etapa_EX (
-    input  wire [1:0]  ALUOp,
+    input  wire [2:0]  ALUOp,
     input  wire        ALUSrc,
     input  wire [31:0] pc_mas_4,
     input  wire [31:0] dato_1,
@@ -61,7 +63,7 @@ module etapa_EX (
 );
 
 // --- Cables necesarios para esta etapa ---
-wire [2:0]  alu_ctrl;        // Salida de 3 bits de ALU_Control
+wire [3:0]  alu_ctl;        // Salida de 4 bits de ALU_Control
 wire [31:0] mux3_out;        // Salida de Mux3 (segundo operando de la ALU)
 wire [31:0] inmediato_shifted;     // Salida del Shift Left 2
 
@@ -70,15 +72,15 @@ wire [31:0] inmediato_shifted;     // Salida del Shift Left 2
 // 1. Instancia de ALU_Control
 ALU_Control u_alu_control (
      .ALUOp    (ALUOp),        // [2:0] desde Unidad de Control
-     .funct    (instruccion[5:0]),   // [5:0] desde Memoria de Instrucciones
+     .funct    (funct),   // [5:0] desde Memoria de Instrucciones
      .alu_ctrl (alu_ctrl)      // [2:0] hacia MIPSALU
 );
 
 // 2. Instancia de Mux3 (32 bits): elige entre dato_2 (0) e inmediato_ext (1)
-mux2_1 Mux3 (
+mux2_1 #(.WIDTH(32)) Mux3 (
      .A (dato_2),
      .B (inmediato_ext),
-     .sel (ALU_Src),
+     .sel (ALUSrc),
      .Salida (mux3_out)
 );
 
@@ -98,8 +100,8 @@ Adder32 u_adder_branch (
 MIPSALU u_alu (
      .A            (dato_1),            // Operando A (desde Banco de Registros)
      .B            (mux3_out),       // Operando B (desde Mux3)
-     .ALUctrl           (alu_ctrl),       // Código de operación de 3 bits
-     .ALUOut    (alu_result),     // Resultado de 32 bits
+     .ALUctl           (alu_ctl),       // Código de operación de 4 bits
+     .ALUOut    (alu_resultado),     // Resultado de 32 bits
      .Zero    (zero_flag)              // Bandera Zero
     );
 
