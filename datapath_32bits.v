@@ -103,14 +103,14 @@ etapa_EX EX_stage (
 
 // Instancia 4: Etapa MEM (Memoria de Datos y compuerta AND para Branch)
 etapa_MEM MEM_stage (
-    .clk(clk),
+    .CLK(clk),
     .MemRead(MemRead),
     .MemWrite(MemWrite),
     .Branch(Branch),
     .zero(zero_flag),
-    .direccion(alu_resultado),
-    .dato_escribir(dato_lectura_2),
-    .dato_leido(dato_leido_mem),
+    .Address_In(alu_resultado),
+    .Data_In(dato_lectura_2),
+    .Data_Out(dato_leido_mem),
     .pc_src(pc_src)
 );
 
