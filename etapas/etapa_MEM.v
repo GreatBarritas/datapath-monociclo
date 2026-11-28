@@ -15,7 +15,7 @@ module Memoria_Datos #(
     reg [31:0] mem [0:(1 << ADDR_BITS) - 1];
 
     // Solo se usan los bits bajos de la direccion
-    wire [ADDR_BITS-1:2] addr = Address_In[ADDR_BITS-1:2];
+    wire [ADDR_BITS-1:0] addr = Address_In[ADDR_BITS+1:2];
 
     // Inicializar en 0 para evitar 'X' en simulacion
     integer i;
