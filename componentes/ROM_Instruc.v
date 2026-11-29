@@ -1,18 +1,25 @@
-module rom_instrucciones (
-    input wire [3:0] direccion,   
-    output reg [11:0] instruccion 
+
+module ROM_Instruc #(
+    parameter ARCHIVO = "instruc.txt"
+)(
+    input  wire [31:0] Address,
+    output wire [31:0] Instruccion
 );
 
-    
-    reg [11:0] mem [15:0];
+    // 256 palabras de 32 bits (1 KB de memoria de programa)
+    reg [31:0] mem [0:255];
+    integer i;
 
     initial begin
-        
-        $readmemb("instruc.txt", mem);
+        // Inicializa en NOP (0x00000000) para evitar 'X' en posiciones vacías
+        for (i = 0; i < 256; i = i + 1)
+            mem[i] = 32'b0;
+
+        // Carga el programa en binario (una instrucción de 32 bits por línea)
+        $readmemb(ARCHIVO, mem);
     end
 
-    always @(*) begin
-        instruccion = mem[direccion];
-    end
+    // Alineación a palabra: PC avanza de 4 en 4, por eso se indexa con [9:2]
+    assign Instruccion = mem[Address[9:2]];
 
 endmodule
