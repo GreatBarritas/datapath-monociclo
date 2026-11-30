@@ -1,7 +1,7 @@
-`timescale 1ns / 1ps
+`timescale 1ns / 1ns
 
 // Simular desde la carpeta que contiene instruc_test.txt
-module etapa_IF_tb;
+module etapa_IF_tb();
 
     reg         clk;
     reg         reset;
@@ -11,7 +11,7 @@ module etapa_IF_tb;
 
     integer errores, paso;
 
-    etapa_IF #(.ARCHIVO_ROM("instruc_test.txt")) dut (
+    etapa_IF #(.ARCHIVO_ROM("instruc_test.txt")) DUV (
         .clk         (clk),
         .reset       (reset),
         .Branch      (Branch),
