@@ -51,15 +51,15 @@ assign resultado_alu      = alu_resultado;
 
 // Instancia 1: Etapa IF (PC, Sumador +4, MUX de Branch/Jump, Memoria de Instrucciones)
 etapa_IF IF_stage (
-    .clk(clk),
-    .reset(reset),
-    .pc_src(pc_src),
-    .jump(Jump),
-    .dir_branch(dir_salto_branch),
-    .dir_jump(dir_salto_jump),
-    .pc_out(pc_actual),
-    .pc_mas_4(pc_mas_4),
-    .instruccion(instruccion)
+    .clk         (clk),
+    .reset       (reset),
+    .Branch      (Branch),
+    .zf          (zero_flag),
+    .Jump        (Jump),
+    .dir_branch  (dir_salto_branch),
+    .instruccion (instruccion),
+    .pc_mas_4    (pc_mas_4),
+    .pc_actual   (pc_actual)
 );
 
 // Instancia 2: Etapa ID (Unidad de Control, Banco de Registros, Sign Extend, MUX RegDst)
@@ -116,10 +116,10 @@ etapa_MEM MEM_stage (
 
 // Instancia 5: Etapa WB (MUX MemtoReg para decidir entre ALU o Memoria)
 etapa_WB WB_stage (
-    .MemtoReg(MemtoReg),
-    .alu_resultado(alu_resultado),
-    .dato_memoria(dato_leido_mem),
-    .dato_escribir_reg(dato_escribir_reg)
+    .MemtoReg      (MemtoReg),
+    .alu_resultado (alu_resultado),
+    .mem_dato      (dato_leido_mem),
+    .DW            (dato_escribir_reg)
 );
 
 endmodule

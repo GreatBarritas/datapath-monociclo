@@ -42,11 +42,11 @@ endmodule
 // y entrega el dato leido a etapa_WB.
 //==============================================================================
 module etapa_MEM (
-    input  wire        Branch,
-    input  wire        zero,
     input  wire        CLK,
     input  wire        MemRead,
     input  wire        MemWrite,
+    input  wire        Branch,
+    input  wire        zero,
     input  wire [31:0] Address_In,          // resultado de la ALU
     input  wire [31:0] Data_In,             // dato del registro a escribir (sw)
     output wire [31:0] Data_Out,            // dato leido -> etapa_WB
