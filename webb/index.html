@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Procesador MIPS de 32 bits monociclo</title>
+<meta name="description" content="Reporte técnico del datapath monociclo MIPS de 32 bits: etapas, señales de control y simulación.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="layout">
+
+<nav aria-label="Secciones del reporte">
+  <b>Datapath MIPS<br>32 bits monociclo</b>
+  <a href="#inicio">Introducción</a>
+  <a href="#datapath">Diagrama</a>
+  <a href="#if"  style="--c:var(--if)">Etapa IF</a>
+  <a href="#id"  style="--c:var(--id)">Etapa ID</a>
+  <a href="#ex"  style="--c:var(--ex)">Etapa EX</a>
+  <a href="#mem" style="--c:var(--mem)">Etapa MEM</a>
+  <a href="#wb"  style="--c:var(--wb)">Etapa WB</a>
+  <a href="#top" style="--c:var(--ink)">Integración</a>
+  <a href="#conclusiones">Conclusiones</a>
+</nav>
+
+<main>
+
+<!-- ============ 1. PORTADA / INTRODUCCIÓN ============ -->
+<section id="inicio">
+  <h1>Procesador MIPS de 32 bits monociclo</h1>
+  <p class="lead">Datapath implementado en Verilog y verificado por simulación. Cada instrucción se ejecuta en un solo ciclo de reloj y recorre las cinco etapas: IF, ID, EX, MEM y WB.</p>
+  <dl class="meta">
+    <div><dt>Materia</dt><dd>Arquitectura de Computadoras</dd></div>
+    <div><dt>Profesor</dt><dd><mark>[Nombre del profesor]</mark></dd></div>
+    <div><dt>Fecha</dt><dd><mark>[Fecha de exposición]</mark></dd></div>
+  </dl>
+  <ul class="team" aria-label="Integrantes del equipo">
+    <li><mark>[Nombre completo]</mark><span>Etapa: [IF / ID / EX / MEM / WB]</span></li>
+    <li><mark>[Nombre completo]</mark><span>Etapa: [IF / ID / EX / MEM / WB]</span></li>
+    <li><mark>[Nombre completo]</mark><span>Etapa: [IF / ID / EX / MEM / WB]</span></li>
+    <li><mark>[Nombre completo]</mark><span>Etapa: [IF / ID / EX / MEM / WB]</span></li>
+    <li><mark>[Nombre completo]</mark><span>Etapa: [IF / ID / EX / MEM / WB]</span></li>
+  </ul>
+  <a class="btn" href="https://github.com/GreatBarritas/datapath-monociclo">Ver el repositorio en GitHub</a>
+</section>
+
+<!-- ============ 2. DIAGRAMA DEL DATAPATH ============ -->
+<section id="datapath">
+  <h2>Diagrama del datapath</h2>
+  <p>Recorrido de los datos entre las cinco etapas. Las etiquetas ámbar indican la señal de control que <code>Unidad_Control</code> envía a cada bloque.</p>
+  <!-- Para usar el diagrama final de Figma/Draw.io: reemplaza todo el <svg> por <img src="assets/datapath.svg" alt="Diagrama completo del datapath"> -->
+  <div class="fig">
+<svg viewBox="0 0 1160 500" role="img" aria-labelledby="dpt">
+<title id="dpt">Diagrama de bloques del datapath monociclo MIPS de 32 bits, con las etapas IF, ID, EX, MEM y WB</title>
+
+<!-- Bandas de etapa -->
+<rect class="band if"  x="0"   y="0" width="235" height="500"/>
+<rect class="band id"  x="235" y="0" width="290" height="500"/>
+<rect class="band ex"  x="525" y="0" width="250" height="500"/>
+<rect class="band mem" x="775" y="0" width="170" height="500"/>
+<rect class="band wb"  x="945" y="0" width="215" height="500"/>
+<text class="bl if"  x="117"  y="490">Instruction Fetch (IF)</text>
+<text class="bl id"  x="380"  y="490">Instruction Decode (ID)</text>
+<text class="bl ex"  x="650"  y="490">Execute (EX)</text>
+<text class="bl mem" x="860"  y="490">Memory (MEM)</text>
+<text class="bl wb"  x="1052" y="490">Write Back (WB)</text>
+
+<!-- Cables de datos -->
+<path class="w" d="M80 263H110"/>
+<path class="w" d="M52 240V184"/>
+<path class="w" d="M52 150V70H95"/>
+<path class="w" d="M143 80H165"/>
+<path class="w" d="M213 80H225V22H10V263H25"/>
+<path class="w" d="M119 100V112M189 100V112"/>
+<path class="w" d="M215 263H245M245 72V440M245 72H265M245 250H265M245 365H265M245 440H265"/>
+<path class="w" d="M400 235H650"/>
+<path class="w" d="M400 285H430V275H545"/>
+<path class="w" d="M430 285V375H790V290H805"/>
+<path class="w" d="M315 365H340V320H300V310"/>
+<path class="w" d="M385 440H520V315H545"/>
+<path class="w" d="M585 295H650"/>
+<path class="w" d="M695 170V215"/>
+<path class="w" d="M655 67H690"/>
+<path class="w" d="M740 265H770V185H955V265H975M770 240H805"/>
+<path class="w" d="M920 315H975"/>
+<path class="w" d="M1015 290H1040M385 190V176"/>
+<circle class="d" cx="245" cy="263" r="3"/><circle class="d" cx="430" cy="285" r="3"/><circle class="d" cx="770" cy="240" r="3"/>
+
+<!-- IF -->
+<g class="if">
+  <rect class="b" x="25"  y="240" width="55"  height="46" rx="5"/><text class="t m" x="52"  y="267">PC</text>
+  <rect class="b" x="25"  y="150" width="55"  height="34" rx="5"/><text class="t m" x="52"  y="171">PC+4</text>
+  <rect class="b" x="110" y="215" width="105" height="96" rx="5"/><text class="t m" x="162" y="262">ROM_Instruc</text><text class="t sub" x="162" y="278">instruccion</text>
+  <rect class="b" x="95"  y="60"  width="48"  height="40" rx="5"/><text class="t m" x="119" y="84">Mux4</text>
+  <rect class="b" x="165" y="60"  width="48"  height="40" rx="5"/><text class="t m" x="189" y="84">Mux5</text>
+</g>
+<text class="tg t" x="119" y="124">dir_branch</text><text class="tg t" x="189" y="124">dir_jump</text>
+<text class="c t" x="119" y="52">Branch &amp; zf</text><text class="c t" x="189" y="52">Jump</text>
+
+<!-- ID -->
+<g class="id">
+  <rect class="b" x="265" y="40"  width="130" height="64"  rx="5"/><text class="t m" x="330" y="68">Unidad_Control</text><text class="t sub" x="330" y="86">op = instruccion[31:26]</text>
+  <rect class="b" x="265" y="190" width="135" height="120" rx="5"/><text class="t m" x="332" y="245">Banco_Registros</text><text class="t sub" x="332" y="262">lee rs, rt</text><text class="t sub" x="332" y="276">escribe en AW</text>
+  <rect class="b" x="265" y="340" width="50"  height="50"  rx="5"/><text class="t m" x="290" y="362">Mux2</text><text class="t sub" x="290" y="378">rt / rd</text>
+  <rect class="b" x="265" y="420" width="120" height="40"  rx="5"/><text class="t m" x="325" y="444">Sign_Ext</text>
+</g>
+<text class="c t" x="300" y="184">RegWrite</text><text class="c t" x="290" y="334">RegDst</text>
+<text class="tg t" x="385" y="170">dato_escribir</text>
+<text class="tg" x="470" y="229">dato_1</text><text class="tg" x="470" y="270">dato_2</text>
+<text class="tg" x="392" y="434">inmediato_ext</text>
+
+<!-- EX -->
+<g class="ex">
+  <rect class="b" x="545" y="255" width="40"  height="80" rx="5"/><text class="t m" x="565" y="291">Mux</text>
+  <rect class="b" x="650" y="215" width="90"  height="100" rx="5"/><text class="t m" x="695" y="262">MIPSALU</text><text class="t sub" x="695" y="278">resultado + zf</text>
+  <rect class="b" x="650" y="130" width="90"  height="40"  rx="5"/><text class="t m" x="695" y="155">ALU_Control</text>
+  <rect class="b" x="545" y="45"  width="110" height="44"  rx="5"/><text class="t m" x="600" y="64">Sumador beq</text><text class="t sub" x="600" y="80">PC+4 + (inm &lt;&lt; 2)</text>
+</g>
+<text class="c t" x="565" y="249">ALUSrc</text><text class="c t" x="695" y="122">ALUOp, funct</text>
+<text class="tg" x="696" y="71">dir_branch</text>
+
+<!-- MEM -->
+<g class="mem">
+  <rect class="b" x="805" y="200" width="115" height="130" rx="5"/><text class="t m" x="862" y="252">Memoria_Datos</text><text class="t sub" x="862" y="268">lw / sw</text>
+</g>
+<text class="c t" x="862" y="346">MemRead / MemWrite</text>
+
+<!-- WB -->
+<g class="wb">
+  <rect class="b" x="975" y="245" width="40" height="90" rx="5"/><text class="t m" x="995" y="294">Mux</text>
+</g>
+<text class="c t" x="995" y="239">MemtoReg</text>
+<text class="tg" x="1046" y="294">dato_escribir</text><text class="tg" x="1046" y="308">a Banco_Registros</text>
+</svg>
+  </div>
+  <p class="legend"><span><i></i>Datos (buses de 32 bits)</span><span><i class="k"></i>Señal de control (etiqueta ámbar)</span><span><em>cursiva</em>: señal que viaja a otra etapa</span></p>
+</section>
+
+<!-- ============ 3. SECCIONES POR MÓDULO (una por integrante) ============ -->
+<!-- Cada integrante edita SOLO su sección. Reemplaza los textos entre [corchetes]. -->
+
+<!-- ===== INICIO ETAPA IF ===== -->
+<section id="if" class="mod if">
+  <h2>Etapa IF</h2>
+  <p class="who">Responsable: <mark>[Nombre]</mark></p>
+  <p>Mantiene el PC, lee la instrucción en la ROM y elige la siguiente dirección: PC+4, destino de <code>beq</code> o destino de <code>j</code>.</p>
+  <p class="chips"><code>etapa_IF</code><code>ROM_Instruc</code><code>PC</code></p>
+  <div class="slots">
+    <div class="slot"><h3>Descripción</h3><p>[Explica cómo funciona el módulo, sus entradas y salidas.]</p></div>
+    <div class="slot"><h3>Código</h3><pre><code>// [Pega aquí el código Verilog]</code></pre></div>
+    <div class="slot"><h3>Simulación</h3><div class="shot">[Captura de Wave: &lt;img src="assets/if-wave.png" alt="..."&gt;]</div></div>
+  </div>
+</section>
+<!-- ===== FIN ETAPA IF ===== -->
+
+<!-- ===== INICIO ETAPA ID ===== -->
+<section id="id" class="mod id">
+  <h2>Etapa ID</h2>
+  <p class="who">Responsable: <mark>[Nombre]</mark></p>
+  <p>Decodifica la instrucción, genera las señales de control, lee los registros y extiende el inmediato de 16 a 32 bits.</p>
+  <p class="chips"><code>Banco_Registros</code><code>Unidad_Control</code><code>Sign_Ext</code></p>
+  <div class="slots">
+    <div class="slot"><h3>Descripción</h3><p>[Explica cómo funciona el módulo, sus entradas y salidas.]</p></div>
+    <div class="slot"><h3>Código</h3><pre><code>// [Pega aquí el código Verilog]</code></pre></div>
+    <div class="slot"><h3>Simulación</h3><div class="shot">[Captura de Wave: &lt;img src="assets/id-wave.png" alt="..."&gt;]</div></div>
+  </div>
+</section>
+<!-- ===== FIN ETAPA ID ===== -->
+
+<!-- ===== INICIO ETAPA EX ===== -->
+<section id="ex" class="mod ex">
+  <h2>Etapa EX</h2>
+  <p class="who">Responsable: <mark>[Nombre]</mark></p>
+  <p>La ALU realiza la operación y <code>ALU_Control</code> la elige a partir de <code>ALUOp</code> y del campo <code>funct</code>.</p>
+  <p class="chips"><code>MIPSALU</code><code>ALU_Control</code></p>
+  <div class="slots">
+    <div class="slot"><h3>Descripción</h3><p>[Explica cómo funciona el módulo, sus entradas y salidas.]</p></div>
+    <div class="slot"><h3>Código</h3><pre><code>// [Pega aquí el código Verilog]</code></pre></div>
+    <div class="slot"><h3>Simulación</h3><div class="shot">[Captura de Wave: &lt;img src="assets/ex-wave.png" alt="..."&gt;]</div></div>
+  </div>
+</section>
+<!-- ===== FIN ETAPA EX ===== -->
+
+<!-- ===== INICIO ETAPA MEM ===== -->
+<section id="mem" class="mod mem">
+  <h2>Etapa MEM</h2>
+  <p class="who">Responsable: <mark>[Nombre]</mark></p>
+  <p><code>Memoria_Datos</code> guarda (<code>sw</code>) o lee (<code>lw</code>) una palabra de 32 bits en la dirección que calcula la ALU.</p>
+  <p class="chips"><code>etapa_MEM</code><code>Memoria_Datos</code></p>
+  <div class="slots">
+    <div class="slot"><h3>Descripción</h3><p>[Explica cómo funciona el módulo, sus entradas y salidas.]</p></div>
+    <div class="slot"><h3>Código</h3><pre><code>// [Pega aquí el código Verilog]</code></pre></div>
+    <div class="slot"><h3>Simulación</h3><div class="shot">[Captura de Wave: &lt;img src="assets/mem-wave.png" alt="..."&gt;]</div></div>
+  </div>
+</section>
+<!-- ===== FIN ETAPA MEM ===== -->
+
+<!-- ===== INICIO ETAPA WB Y MULTIPLEXORES ===== -->
+<section id="wb" class="mod wb">
+  <h2>Etapa WB y multiplexores</h2>
+  <p class="who">Responsable: <mark>[Nombre]</mark></p>
+  <p>Un multiplexor decide qué se escribe en el banco de registros: el resultado de la ALU o el dato leído de memoria (<code>MemtoReg</code>).</p>
+  <p class="chips"><code>mux2_1</code></p>
+  <div class="slots">
+    <div class="slot"><h3>Descripción</h3><p>[Explica cómo funciona el módulo, sus entradas y salidas.]</p></div>
+    <div class="slot"><h3>Código</h3><pre><code>// [Pega aquí el código Verilog]</code></pre></div>
+    <div class="slot"><h3>Simulación</h3><div class="shot">[Captura de Wave: &lt;img src="assets/wb-wave.png" alt="..."&gt;]</div></div>
+  </div>
+</section>
+<!-- ===== FIN ETAPA WB ===== -->
+
+<!-- ===== INICIO INTEGRACIÓN TOP ===== -->
+<section id="top" class="mod top">
+  <h2>Integración del datapath</h2>
+  <p class="who">Responsable: <mark>[Nombre]</mark></p>
+  <p>El módulo superior conecta las cinco etapas, y su testbench ejecuta el programa de prueba con todas las instrucciones.</p>
+  <p class="chips"><code>datapath_32bits</code><code>datapath_32bits_tb</code></p>
+  <div class="slots">
+    <div class="slot"><h3>Descripción</h3><p>[Explica la conexión entre etapas y el programa de prueba.]</p></div>
+    <div class="slot"><h3>Código</h3><pre><code>// [Pega aquí el código Verilog]</code></pre></div>
+    <div class="slot"><h3>Simulación</h3><div class="shot">[Captura de Wave: &lt;img src="assets/top-wave.png" alt="..."&gt;]</div></div>
+  </div>
+</section>
+<!-- ===== FIN INTEGRACIÓN TOP ===== -->
+
+<!-- ============ 4. CONCLUSIONES ============ -->
+<section id="conclusiones">
+  <h2>Conclusiones</h2>
+  <div class="slot"><p>[Conclusiones generales del equipo: qué se logró, qué se aprendió y qué dificultades surgieron.]</p></div>
+</section>
+
+<footer>Arquitectura de Computadoras. Código fuente en <a href="https://github.com/GreatBarritas/datapath-monociclo">GreatBarritas/datapath-monociclo</a>.</footer>
+
+</main>
+</div>
+</body>
+</html>
