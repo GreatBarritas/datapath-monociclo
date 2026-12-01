@@ -15,6 +15,9 @@ module Unidad_Control_tb();
     wire       MemWrite;
     wire       ALU_Src;
     wire       en_BR;
+    wire       ZeroExt;
+
+    integer errores;
 
     // Instancia del módulo bajo prueba (DUV)
     Unidad_Control DUV (
@@ -27,45 +30,50 @@ module Unidad_Control_tb();
         .ALUOp    (ALUOp),
         .MemWrite (MemWrite),
         .ALU_Src  (ALU_Src),
-        .en_BR    (en_BR)
+        .en_BR    (en_BR),
+        .ZeroExt  (ZeroExt)
     );
 
-    // Tarea auxiliar para verificar el vector completo de 11 bits de control
-    // Orden: {RegDst, Jump, Branch, MemRead, MemtoReg, ALUOp[2:0], MemWrite, ALU_Src, en_BR}
+    // Tarea auxiliar para verificar el vector completo de 12 bits de control
+    // Orden: {RegDst, Jump, Branch, MemRead, MemtoReg, ALUOp[2:0], MemWrite, ALU_Src, en_BR, ZeroExt}
     task check_ctrl;
         input [5:0]  opcode;
-        input [10:0] esperado;
+        input [11:0] esperado;
         input [8*10:1] nombre_inst;
-        reg   [10:0] actual;
+        reg   [11:0] actual;
         begin
             op = opcode;
-            #100;
-            actual = {RegDst, Jump, Branch, MemRead, MemtoReg, ALUOp, MemWrite, ALU_Src, en_BR};
+            #20;
+            actual = {RegDst, Jump, Branch, MemRead, MemtoReg, ALUOp, MemWrite, ALU_Src, en_BR, ZeroExt};
             if (actual === esperado)
                 $display("[PASS] %s (op=%b) -> Control = %b", nombre_inst, op, actual);
-            else
+            else begin
                 $display("[ERROR] %s (op=%b) -> Esperado: %b | Obtenido: %b", nombre_inst, op, esperado, actual);
+                errores = errores + 1;
+            end
         end
     endtask
 
     initial begin
         $display("=== Iniciando Testbench de Unidad_Control ===");
-        op = 6'b000000;
-        #100;
+        errores = 0;
+        op      = 6'b000000;
+        #20;
 
-        //            opcode      {RegDst, Jump, Branch, MemRead, MemtoReg, ALUOp, MemWrite, ALU_Src, en_BR}
-        check_ctrl(6'b000000, 11'b1_0_0_0_0_010_0_0_1, "Tipo R");
-        check_ctrl(6'b100011, 11'b0_0_0_1_1_000_0_1_1, "lw");
-        check_ctrl(6'b101011, 11'b0_0_0_0_0_000_1_1_0, "sw");
-        check_ctrl(6'b000100, 11'b0_0_1_0_0_001_0_0_0, "beq");
-        check_ctrl(6'b001000, 11'b0_0_0_0_0_000_0_1_1, "addi");
-        check_ctrl(6'b001010, 11'b0_0_0_0_0_011_0_1_1, "slti");
-        check_ctrl(6'b001100, 11'b0_0_0_0_0_100_0_1_1, "andi");
-        check_ctrl(6'b001101, 11'b0_0_0_0_0_101_0_1_1, "ori");
-        check_ctrl(6'b000010, 11'b0_1_0_0_0_000_0_0_0, "j (Jump)");
-        check_ctrl(6'b111111, 11'b0_0_0_0_0_000_0_0_0, "Default");
+        //            opcode      {RegDst, Jump, Branch, MemRead, MemtoReg, ALUOp, MemWrite, ALU_Src, en_BR, ZeroExt}
+        check_ctrl(6'b000000, 12'b1_0_0_0_0_010_0_0_1_0, "Tipo R");
+        check_ctrl(6'b100011, 12'b0_0_0_1_1_000_0_1_1_0, "lw");
+        check_ctrl(6'b101011, 12'b0_0_0_0_0_000_1_1_0_0, "sw");
+        check_ctrl(6'b000100, 12'b0_0_1_0_0_001_0_0_0_0, "beq");
+        check_ctrl(6'b001000, 12'b0_0_0_0_0_000_0_1_1_0, "addi");
+        check_ctrl(6'b001010, 12'b0_0_0_0_0_011_0_1_1_0, "slti");
+        check_ctrl(6'b001100, 12'b0_0_0_0_0_100_0_1_1_1, "andi");
+        check_ctrl(6'b001101, 12'b0_0_0_0_0_101_0_1_1_1, "ori");
+        check_ctrl(6'b000010, 12'b0_1_0_0_0_000_0_0_0_0, "j (Jump)");
+        check_ctrl(6'b111111, 12'b0_0_0_0_0_000_0_0_0_0, "Default");
 
-        $display("=== Fin de simulacion Unidad_Control ===");
+        if (errores == 0) $display("\n=== TODAS LAS PRUEBAS DE Unidad_Control PASARON ===");
+        else              $display("\n=== %0d ERROR(ES) EN Unidad_Control ===", errores);
         $stop;
     end
 
@@ -78,47 +86,56 @@ module Sign_Ext_tb();
 
     // registros y cables
     reg  [15:0] Immediate;
+    reg         ZeroExt;
+
     wire [31:0] Immediate_Ext;
+
+    integer errores;
 
     Sign_Ext DUV (
         .Immediate     (Immediate),
+        .ZeroExt       (ZeroExt),
         .Immediate_Ext (Immediate_Ext)
     );
 
+    task check_ext;
+        input [15:0]   imm_in;
+        input          zext_in;
+        input [31:0]   esperado;
+        input [8*18:1] descripcion;
+        begin
+            Immediate = imm_in;
+            ZeroExt   = zext_in;
+            #20;
+            if (Immediate_Ext === esperado)
+                $display("[PASS] %s: In=0x%h, ZeroExt=%b -> Out=0x%h",
+                         descripcion, Immediate, ZeroExt, Immediate_Ext);
+            else begin
+                $display("[ERROR] %s: In=0x%h, ZeroExt=%b -> Esperado: 0x%h | Obtenido: 0x%h",
+                         descripcion, Immediate, ZeroExt, esperado, Immediate_Ext);
+                errores = errores + 1;
+            end
+        end
+    endtask
+
     initial begin
         $display("=== Iniciando Testbench de Sign_Ext ===");
+        errores = 0;
 
-        // Caso 1: Cero
-        Immediate = 16'h0000;
-        #10;
-        $display("In: 0x%h -> Out: 0x%h (Esperado: 0x00000000)", Immediate, Immediate_Ext);
+        // Extensión con signo (ZeroExt = 0): addi, slti, lw, sw, beq
+        check_ext(16'h0000, 1'b0, 32'h0000_0000, "SignExt: Cero");
+        check_ext(16'h0019, 1'b0, 32'h0000_0019, "SignExt: +25");
+        check_ext(16'h7FFF, 1'b0, 32'h0000_7FFF, "SignExt: +32767");
+        check_ext(16'hFFFF, 1'b0, 32'hFFFF_FFFF, "SignExt: -1");
+        check_ext(16'hFFF0, 1'b0, 32'hFFFF_FFF0, "SignExt: -16");
+        check_ext(16'h8000, 1'b0, 32'hFFFF_8000, "SignExt: -32768");
 
-        // Caso 2: Positivo (+25)
-        Immediate = 16'h0019;
-        #100;
-        $display("In: 0x%h -> Out: 0x%h (Esperado: 0x00000019)", Immediate, Immediate_Ext);
+        // Extensión con ceros (ZeroExt = 1): andi, ori (bit 15 en 1)
+        check_ext(16'h8001, 1'b1, 32'h0000_8001, "ZeroExt: 0x8001");
+        check_ext(16'hFFFF, 1'b1, 32'h0000_FFFF, "ZeroExt: 0xFFFF");
 
-        // Caso 3: Máximo positivo de 16 bits (+32767)
-        Immediate = 16'h7FFF;
-        #100;
-        $display("In: 0x%h -> Out: 0x%h (Esperado: 0x00007FFF)", Immediate, Immediate_Ext);
-
-        // Caso 4: Negativo (-1)
-        Immediate = 16'hFFFF;
-        #100;
-        $display("In: 0x%h -> Out: 0x%h (Esperado: 0xFFFFFFFF)", Immediate, Immediate_Ext);
-
-        // Caso 5: Negativo (-16, típico desplazamiento de branch hacia atrás)
-        Immediate = 16'hFFF0;
-        #100;
-        $display("In: 0x%h -> Out: 0x%h (Esperado: 0xFFFFFFF0)", Immediate, Immediate_Ext);
-
-        // Caso 6: Mínimo negativo de 16 bits (-32768)
-        Immediate = 16'h8000;
-        #100;
-        $display("In: 0x%h -> Out: 0x%h (Esperado: 0xFFFF8000)", Immediate, Immediate_Ext);
-
-        $display("=== Fin de simulacion Sign_Ext ===");
+        if (errores == 0) $display("\n=== TODAS LAS PRUEBAS DE Sign_Ext PASARON ===");
+        else              $display("\n=== %0d ERROR(ES) EN Sign_Ext ===", errores);
         $stop;
     end
 
@@ -128,7 +145,7 @@ endmodule
 // Testbench para Banco_Registros
 module Banco_Registros_tb();
 
-    // Entradas
+    // Cables y registros
     reg         clk;
     reg         reset;
     reg         RegWrite;
@@ -137,7 +154,6 @@ module Banco_Registros_tb();
     reg  [4:0]  write_reg;
     reg  [31:0] write_data;
 
-    // Salidas
     wire [31:0] read_data_1;
     wire [31:0] read_data_2;
 
@@ -232,6 +248,152 @@ module Banco_Registros_tb();
 
         #50;
         $display("=== Fin de simulacion Banco_Registros ===");
+        $stop;
+    end
+
+endmodule
+
+
+// Testbench para etapa_ID
+module etapa_ID_tb();
+
+    // Cables y Registros
+    reg         clk;
+    reg         reset;
+    reg  [31:0] instruccion;
+    reg  [31:0] pc_mas_4;
+    reg  [31:0] dato_escribir;
+    reg         reg_write_in;
+
+    wire [31:0] dato_1;
+    wire [31:0] dato_2;
+    wire [31:0] inmediato_ext;
+    wire [31:0] dir_jump;
+
+    // Salidas de control
+    wire        RegDst;
+    wire        Jump;
+    wire        Branch;
+    wire        MemRead;
+    wire        MemtoReg;
+    wire [2:0]  ALUOp;
+    wire        MemWrite;
+    wire        ALUSrc;
+    wire        RegWrite;
+
+    integer errores;
+
+    etapa_ID DUV (
+        .clk           (clk),
+        .reset         (reset),
+        .instruccion   (instruccion),
+        .pc_mas_4      (pc_mas_4),
+        .dato_escribir (dato_escribir),
+        .reg_write_in  (reg_write_in),
+        .dato_1        (dato_1),
+        .dato_2        (dato_2),
+        .inmediato_ext (inmediato_ext),
+        .dir_jump      (dir_jump),
+        .RegDst        (RegDst),
+        .Jump          (Jump),
+        .Branch        (Branch),
+        .MemRead       (MemRead),
+        .MemtoReg      (MemtoReg),
+        .ALUOp         (ALUOp),
+        .MemWrite      (MemWrite),
+        .ALUSrc        (ALUSrc),
+        .RegWrite      (RegWrite)
+    );
+
+    // Reloj de 10 ns
+    initial clk = 1'b0;
+    always #5 clk = ~clk;
+
+    initial begin
+        $display("=== Iniciando Testbench de etapa_ID ===");
+        errores       = 0;
+        reset         = 1'b1;
+        instruccion   = 32'b0;
+        pc_mas_4      = 32'h1000_0004;
+        dato_escribir = 32'b0;
+        reg_write_in  = 1'b0;
+
+        #12;
+        reset = 1'b0;
+
+        // 1. Tipo I (addi $t0, $zero, -5): RegDst=0 -> escribe en rt ($t0 = reg[8])
+        @(negedge clk);
+        instruccion   = 32'b001000_00000_01000_1111111111111011; // addi $t0, $zero, -5
+        dato_escribir = 32'hFFFF_FFFB; // -5
+        reg_write_in  = RegWrite;
+        #1;
+        if (inmediato_ext !== 32'hFFFF_FFFB || RegDst !== 1'b0 || ALUSrc !== 1'b1 || RegWrite !== 1'b1) begin
+            $display("[ERROR] addi decodificacion/sign-ext -> imm_ext=0x%h", inmediato_ext);
+            errores = errores + 1;
+        end else
+            $display("[PASS] addi decodificacion y Sign_Ext (-5 -> 0x%h)", inmediato_ext);
+        @(posedge clk); #1;
+        reg_write_in = 1'b0;
+
+        // 2. Tipo I con extensión con ceros (ori $t1, $zero, 0x8001 -> reg[9])
+        @(negedge clk);
+        instruccion   = 32'b001101_00000_01001_1000000000000001; // ori $t1, $zero, 0x8001
+        dato_escribir = 32'h0000_8001;
+        reg_write_in  = RegWrite;
+        #1;
+        if (inmediato_ext !== 32'h0000_8001) begin
+            $display("[ERROR] ori ZeroExt -> Esperado: 0x00008001 | Obtenido: 0x%h", inmediato_ext);
+            errores = errores + 1;
+        end else
+            $display("[PASS] ori ZeroExt (0x8001 -> 0x%h)", inmediato_ext);
+        @(posedge clk); #1;
+        reg_write_in = 1'b0;
+
+        // 3. Tipo R (add $t2, $t0, $t1): lee rs=$t0(8) y rt=$t1(9), RegDst=1 -> escribe en rd=$t2(10)
+        @(negedge clk);
+        instruccion   = 32'b000000_01000_01001_01010_00000_100000; // add $t2, $t0, $t1
+        dato_escribir = 32'h0000_7FFC; // -5 + 0x8001
+        reg_write_in  = RegWrite;
+        #1;
+        if (dato_1 !== 32'hFFFF_FFFB || dato_2 !== 32'h0000_8001 || RegDst !== 1'b1 || ALUOp !== 3'b010) begin
+            $display("[ERROR] Tipo R lectura -> dato_1=0x%h, dato_2=0x%h, RegDst=%b", dato_1, dato_2, RegDst);
+            errores = errores + 1;
+        end else
+            $display("[PASS] Tipo R lectura doble ($t0=0x%h, $t1=0x%h) y RegDst=1", dato_1, dato_2);
+        @(posedge clk); #1;
+        reg_write_in = 1'b0;
+
+        // Verificar que se escribió en rd=$t2 (reg[10])
+        if (DUV.u_banco_reg.registros[10] !== 32'h0000_7FFC) begin
+            $display("[ERROR] Escritura en rd ($t2) fallo -> 0x%h", DUV.u_banco_reg.registros[10]);
+            errores = errores + 1;
+        end else
+            $display("[PASS] Escritura en rd ($t2 = 0x%h) exitosa", DUV.u_banco_reg.registros[10]);
+
+        // 4. Protección de $zero (addi $zero, $zero, 99)
+        @(negedge clk);
+        instruccion   = 32'b001000_00000_00000_0000000001100011;
+        dato_escribir = 32'd99;
+        reg_write_in  = RegWrite;
+        @(posedge clk); #1;
+        reg_write_in  = 1'b0;
+        if (dato_1 !== 32'd0) begin
+            $display("[ERROR] $zero fue alterado -> %0d", dato_1);
+            errores = errores + 1;
+        end else
+            $display("[PASS] $zero protegido (mantiene 0)");
+
+        // 5. Cálculo de dirección Jump (j 0x000000E con pc_mas_4 = 0x10000004 -> 0x10000038)
+        instruccion = 32'b000010_00000000000000000000001110;
+        #1;
+        if (Jump !== 1'b1 || dir_jump !== 32'h1000_0038) begin
+            $display("[ERROR] Jump -> Jump=%b, dir_jump=0x%h (Esperado: 0x10000038)", Jump, dir_jump);
+            errores = errores + 1;
+        end else
+            $display("[PASS] Jump -> Jump=1, dir_jump=0x%h", dir_jump);
+
+        if (errores == 0) $display("\n=== TODAS LAS PRUEBAS DE etapa_ID PASARON ===");
+        else              $display("\n=== %0d ERROR(ES) EN etapa_ID ===", errores);
         $stop;
     end
 
