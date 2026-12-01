@@ -201,23 +201,31 @@ module etapa_EX_tb;
         check_ex(3'b010, 1'b0, 32'h0000_0010, -32'sd5, 32'sd10, 32'd0, 6'b101010,
                  32'd1, 1'b0, 32'h0000_0010, "R: slt (-5 < 10)");
 
-        // 4. Tipo I: lw/sw/addi (ALUSrc=1 elige inmediato_ext, ALUOp=000 -> suma)
+        // 4. Tipo R: AND (ALUOp=010, funct=100100)
+        check_ex(3'b010, 1'b0, 32'h0000_0008, 32'h0000_00FF, 32'h0000_0F0F,
+                 32'd0, 6'b100100, 32'h0000_000F, 1'b0, 32'h0000_0008, "R: and");
+
+        // 5. Tipo R: OR (ALUOp=010, funct=100101)
+        check_ex(3'b010, 1'b0, 32'h0000_000C, 32'h0000_00F0, 32'h0000_000F,
+                 32'd0, 6'b100101, 32'h0000_00FF, 1'b0, 32'h0000_000C, "R: or");
+
+        // 6. Tipo I: lw/sw/addi (ALUSrc=1 elige inmediato_ext, ALUOp=000 -> suma)
         check_ex(3'b000, 1'b1, 32'h0000_0014, 32'd100, 32'd999, 32'd16, 6'bxxxxxx,
                  32'd116, 1'b0, 32'h0000_0054, "I: lw/sw/addi");
 
-        // 5. Tipo I: ori con inmediato alto (ALUSrc=1, ALUOp=101)
+        // 7. Tipo I: ori con inmediato alto (ALUSrc=1, ALUOp=101)
         check_ex(3'b101, 1'b1, 32'h0000_0018, 32'h0000_00F0, 32'd0, 32'h0000_8001, 6'bxxxxxx,
                  32'h0000_80F1, 1'b0, 32'h0002_001C, "I: ori");
 
-        // 6. Tipo I: andi (ALUSrc=1, ALUOp=100)
+        // 8. Tipo I: andi (ALUSrc=1, ALUOp=100)
         check_ex(3'b100, 1'b1, 32'h0000_001C, 32'h0000_800F, 32'd0, 32'h0000_8001, 6'bxxxxxx,
                  32'h0000_8001, 1'b0, 32'h0002_0020, "I: andi");
 
-        // 7. Tipo I: beq tomado (dato_1 == dato_2 -> Z=1, dir_branch = 0x20 + (3 << 2) = 0x2C)
+        // 9. Tipo I: beq tomado (dato_1 == dato_2 -> Z=1, dir_branch = 0x20 + (3 << 2) = 0x2C)
         check_ex(3'b001, 1'b0, 32'h0000_0020, 32'd42, 32'd42, 32'd3, 6'bxxxxxx,
                  32'd0, 1'b1, 32'h0000_002C, "I: beq tomado");
 
-        // 8. Tipo I: beq hacia atrás con inmediato negativo (-2 -> -8 bytes: 0x20 - 8 = 0x18)
+        // 10. Tipo I: beq hacia atrás con inmediato negativo (-2 -> -8 bytes: 0x20 - 8 = 0x18)
         check_ex(3'b001, 1'b0, 32'h0000_0020, 32'd7, 32'd7, -32'sd2, 6'bxxxxxx,
                  32'd0, 1'b1, 32'h0000_0018, "I: beq atras");
 
