@@ -10,7 +10,8 @@ module Unidad_Control (
     output reg  [2:0] ALUOp,
     output reg        MemWrite,
     output reg        ALU_Src,
-    output reg        en_BR
+    output reg        en_BR,
+    output reg        ZeroExt
 );
 
     always @(*) begin
@@ -24,6 +25,7 @@ module Unidad_Control (
         MemWrite = 1'b0;
         ALU_Src  = 1'b0;
         en_BR    = 1'b0;
+        ZeroExt  = 1'b0;
 
         case (op)
             6'b000000: begin // Tipo R (add, sub, and, or, slt, nor)
@@ -67,12 +69,14 @@ module Unidad_Control (
                 ALUOp    = 3'b100;
                 ALU_Src  = 1'b1;
                 en_BR    = 1'b1;
+                ZeroExt  = 1'b1;
             end
 
             6'b001101: begin // ori (opcional, ya soportado en ALU_Control)
                 ALUOp    = 3'b101;
                 ALU_Src  = 1'b1;
                 en_BR    = 1'b1;
+                ZeroExt  = 1'b1;
             end
 
             6'b000010: begin // j (Jump)
@@ -90,9 +94,10 @@ endmodule
 // 2. Extensor de Signo (16 bits -> 32 bits)
 module Sign_Ext (
     input  wire [15:0] Immediate,
+    input  wire        ZeroExt,
     output wire [31:0] Immediate_Ext
 );
-    assign Immediate_Ext = {{16{Immediate[15]}}, Immediate};
+    assign Immediate_Ext = ZeroExt ? {16'b0, Immediate} : {{16{Immediate[15]}}, Immediate};
 endmodule
 
 // 3. Módulo Contenedor de la Etapa ID
@@ -124,6 +129,7 @@ module etapa_ID (
 
     // Cable interno de 5 bits para la dirección del registro destino (AW)
     wire [4:0] registro_destino;
+    wire       zero_ext_ctrl;
 
     // Cálculo de dirección destino para instrucción Jump (j)
     assign dir_jump = {pc_mas_4[31:28], instruccion[25:0], 2'b00};
@@ -139,7 +145,8 @@ module etapa_ID (
         .ALUOp    (ALUOp),
         .MemWrite (MemWrite),
         .ALU_Src  (ALUSrc),
-        .en_BR    (RegWrite)
+        .en_BR    (RegWrite),
+        .ZeroExt  (zero_ext_ctrl)
     );
 
     // Instancia de Mux2 (5 bits) para elegir entre rt [20:16] y rd [15:11]
@@ -166,6 +173,7 @@ module etapa_ID (
     // Instancia del Extensor de Signo
     Sign_Ext u_sign_ext (
         .Immediate     (instruccion[15:0]),
+        .ZeroExt       (zero_ext_ctrl),
         .Immediate_Ext (inmediato_ext)
     );
 

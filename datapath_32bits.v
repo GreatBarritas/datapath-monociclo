@@ -18,7 +18,6 @@ wire [31:0] instruccion;
 wire [31:0] dato_lectura_1;
 wire [31:0] dato_lectura_2;
 wire [31:0] inmediato_ext;
-wire [31:0] dir_salto_jump;
 
 // Señales de Control generadas en ID
 wire        RegDst;
@@ -38,7 +37,6 @@ wire        zero_flag;
 
 // --- Cables de la Etapa MEM (Memory Access) ---
 wire [31:0] dato_leido_mem;
-wire        pc_src; // Señal AND entre Branch y zero_flag
 
 // --- Cables de la Etapa WB (Write Back) ---
 wire [31:0] dato_escribir_reg;
@@ -74,7 +72,7 @@ etapa_ID ID_stage (
     .dato_1(dato_lectura_1),
     .dato_2(dato_lectura_2),
     .inmediato_ext(inmediato_ext),
-    .dir_jump(dir_salto_jump),
+    .dir_jump(),
     // Salidas de control
     .RegDst(RegDst),
     .Jump(Jump),
@@ -111,7 +109,7 @@ etapa_MEM MEM_stage (
     .Address_In(alu_resultado),
     .Data_In(dato_lectura_2),
     .Data_Out(dato_leido_mem),
-    .pc_src(pc_src)
+    .pc_src()
 );
 
 // Instancia 5: Etapa WB (MUX MemtoReg para decidir entre ALU o Memoria)

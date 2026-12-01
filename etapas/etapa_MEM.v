@@ -1,5 +1,4 @@
-`timescale 1ns / 1ps
-    
+
 module Memoria_Datos #(
     parameter ADDR_BITS = 8                 // 2^8 = 256 palabras de 32 bits
 )(
