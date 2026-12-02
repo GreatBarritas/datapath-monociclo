@@ -17,215 +17,2018 @@
   <b>Datapath MIPS<br>32 bits monociclo</b>
   <a href="#inicio">Introducción</a>
   <a href="#datapath">Diagrama</a>
-  <a href="#if"  style="--c:var(--if)">Etapa IF</a>
-  <a href="#id"  style="--c:var(--id)">Etapa ID</a>
-  <a href="#ex"  style="--c:var(--ex)">Etapa EX</a>
+  <a href="#if" style="--c:var(--if)">Etapa IF</a>
+  <a href="#id" style="--c:var(--id)">Etapa ID</a>
+  <a href="#ex" style="--c:var(--ex)">Etapa EX</a>
   <a href="#mem" style="--c:var(--mem)">Etapa MEM</a>
-  <a href="#wb"  style="--c:var(--wb)">Etapa WB</a>
+  <a href="#wb" style="--c:var(--wb)">Etapa WB</a>
   <a href="#top" style="--c:var(--ink)">Integración</a>
+  <a href="#resultados">Resultados</a>
   <a href="#conclusiones">Conclusiones</a>
 </nav>
 
 <main>
 
-<!-- ============ 1. PORTADA / INTRODUCCIÓN ============ -->
 <section id="inicio">
   <h1>Procesador MIPS de 32 bits monociclo</h1>
   <p class="lead">Datapath implementado en Verilog y verificado por simulación. Cada instrucción se ejecuta en un solo ciclo de reloj y recorre las cinco etapas: IF, ID, EX, MEM y WB.</p>
   <dl class="meta">
     <div><dt>Materia</dt><dd>Arquitectura de Computadoras</dd></div>
-    <div><dt>Profesor</dt><dd><mark>[JORGE ERNESTO LOPEZ ARCE DELGADO]</mark></dd></div>
+    <div><dt>Profesor</dt><dd>JORGE ERNESTO LOPEZ ARCE DELGADO</dd></div>
+    <div><dt>Fecha</dt><dd><mark>[Fecha de exposición]</mark></dd></div>
   </dl>
   <ul class="team" aria-label="Integrantes del equipo">
-    <li><mark>[Nombre completo]</mark><span>Etapa: [IF / ID / EX / MEM / WB]</span></li>
-    <li><mark>[Nombre completo]</mark><span>Etapa: [IF / ID / EX / MEM / WB]</span></li>
-    <li><mark>[Nombre completo]</mark><span>Etapa: [IF / ID / EX / MEM / WB]</span></li>
-    <li><mark>[Nombre completo]</mark><span>Etapa: [IF / ID / EX / MEM / WB]</span></li>
-    <li><mark>[Nombre completo]</mark><span>Etapa: [IF / ID / EX / MEM / WB]</span></li>
+    <li><b>Angel Isaac Vazquez Romero</b><span>Etapa IF, Etapa MEM y reporte</span></li>
+    <li><b>Xavier Alejandro Rodríguez Ramírez</b><span>Etapa EX, Etapa WB y reporte</span></li>
+    <li><mark>[Nombre del integrante]</mark><span>Etapa ID e integración <mark>[confirmar]</mark></span></li>
   </ul>
   <a class="btn" href="https://github.com/GreatBarritas/datapath-monociclo">Ver el repositorio en GitHub</a>
 </section>
 
-<!-- ============ 2. DIAGRAMA DEL DATAPATH ============ -->
 <section id="datapath">
   <h2>Diagrama del datapath</h2>
-  <p>Recorrido de los datos entre las cinco etapas. Las etiquetas ámbar indican la señal de control que <code>Unidad_Control</code> envía a cada bloque.</p>
-  <!-- Para usar el diagrama final de Figma/Draw.io: reemplaza todo el <svg> por <img src="assets/datapath.svg" alt="Diagrama completo del datapath"> -->
-  <div class="fig">
-<svg viewBox="0 0 1160 500" role="img" aria-labelledby="dpt">
-<title id="dpt">Diagrama de bloques del datapath monociclo MIPS de 32 bits, con las etapas IF, ID, EX, MEM y WB</title>
-
-<!-- Bandas de etapa -->
-<rect class="band if"  x="0"   y="0" width="235" height="500"/>
-<rect class="band id"  x="235" y="0" width="290" height="500"/>
-<rect class="band ex"  x="525" y="0" width="250" height="500"/>
-<rect class="band mem" x="775" y="0" width="170" height="500"/>
-<rect class="band wb"  x="945" y="0" width="215" height="500"/>
-<text class="bl if"  x="117"  y="490">Instruction Fetch (IF)</text>
-<text class="bl id"  x="380"  y="490">Instruction Decode (ID)</text>
-<text class="bl ex"  x="650"  y="490">Execute (EX)</text>
-<text class="bl mem" x="860"  y="490">Memory (MEM)</text>
-<text class="bl wb"  x="1052" y="490">Write Back (WB)</text>
-
-<!-- Cables de datos -->
-<path class="w" d="M80 263H110"/>
-<path class="w" d="M52 240V184"/>
-<path class="w" d="M52 150V70H95"/>
-<path class="w" d="M143 80H165"/>
-<path class="w" d="M213 80H225V22H10V263H25"/>
-<path class="w" d="M119 100V112M189 100V112"/>
-<path class="w" d="M215 263H245M245 72V440M245 72H265M245 250H265M245 365H265M245 440H265"/>
-<path class="w" d="M400 235H650"/>
-<path class="w" d="M400 285H430V275H545"/>
-<path class="w" d="M430 285V375H790V290H805"/>
-<path class="w" d="M315 365H340V320H300V310"/>
-<path class="w" d="M385 440H520V315H545"/>
-<path class="w" d="M585 295H650"/>
-<path class="w" d="M695 170V215"/>
-<path class="w" d="M655 67H690"/>
-<path class="w" d="M740 265H770V185H955V265H975M770 240H805"/>
-<path class="w" d="M920 315H975"/>
-<path class="w" d="M1015 290H1040M385 190V176"/>
-<circle class="d" cx="245" cy="263" r="3"/><circle class="d" cx="430" cy="285" r="3"/><circle class="d" cx="770" cy="240" r="3"/>
-
-<!-- IF -->
-<g class="if">
-  <rect class="b" x="25"  y="240" width="55"  height="46" rx="5"/><text class="t m" x="52"  y="267">PC</text>
-  <rect class="b" x="25"  y="150" width="55"  height="34" rx="5"/><text class="t m" x="52"  y="171">PC+4</text>
-  <rect class="b" x="110" y="215" width="105" height="96" rx="5"/><text class="t m" x="162" y="262">ROM_Instruc</text><text class="t sub" x="162" y="278">instruccion</text>
-  <rect class="b" x="95"  y="60"  width="48"  height="40" rx="5"/><text class="t m" x="119" y="84">Mux4</text>
-  <rect class="b" x="165" y="60"  width="48"  height="40" rx="5"/><text class="t m" x="189" y="84">Mux5</text>
+  <p>Recorrido de los datos entre las cinco etapas, con el ancho en bits de cada bus. Las líneas azules son los lazos de retroalimentación (destino de <code>beq</code> hacia el PC y escritura de regreso al banco de registros). Las etiquetas ámbar nombran la señal de control que <code>Unidad_Control</code> envía a cada bloque.</p>
+  <figure class="fig" data-zoom="svg" data-title="Diagrama del datapath" tabindex="0" role="button" aria-label="Ampliar el diagrama del datapath">
+<svg viewBox="0 0 1500 890" role="img" aria-labelledby="dpt" xmlns="http://www.w3.org/2000/svg">
+<title id="dpt">Diagrama del datapath monociclo MIPS de 32 bits con las etapas IF, ID, EX, MEM y WB y el ancho de cada bus</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6f8099"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d7fc4"/></marker></defs>
+<rect class="d-band if" x="0" y="0" width="560" height="890"/>
+<text class="d-st if" x="280.0" y="876">IF: Instruction Fetch</text>
+<rect class="d-band id" x="560" y="0" width="370" height="890"/>
+<text class="d-st id" x="745.0" y="876">ID: Decode / Register read</text>
+<rect class="d-band ex" x="930" y="0" width="310" height="890"/>
+<text class="d-st ex" x="1085.0" y="876">EX: Execute</text>
+<rect class="d-band mem" x="1240" y="0" width="160" height="890"/>
+<text class="d-st mem" x="1320.0" y="876">MEM</text>
+<rect class="d-band wb" x="1400" y="0" width="100" height="890"/>
+<text class="d-st wb" x="1450.0" y="876">WB</text>
+<line class="d-sep" x1="560" y1="0" x2="560" y2="850"/>
+<line class="d-sep" x1="930" y1="0" x2="930" y2="850"/>
+<line class="d-sep" x1="1240" y1="0" x2="1240" y2="850"/>
+<line class="d-sep" x1="1400" y1="0" x2="1400" y2="850"/>
+<path class="d-w" d="M140 470 L185 470" marker-end="url(#ah)"/>
+<path class="d-w" d="M235 470 L285 470" marker-end="url(#ah)"/>
+<path class="d-w" d="M260 470 L260 195 L285 195" marker-end="url(#ah)"/>
+<path class="d-w" d="M265 245 L285 245" marker-end="url(#ah)"/>
+<path class="d-w" d="M425 520 L585 520"/>
+<path class="d-w" d="M470 520 L470 72 L600 72" marker-end="url(#ah)"/>
+<path class="d-w" d="M470 520 L470 690 L455 690" marker-end="url(#ah)"/>
+<path class="d-w" d="M395 215 L440 215"/>
+<path class="d-w" d="M440 215 L440 120 L15 120 L15 445 L30 445" marker-end="url(#ah)"/>
+<path class="d-w" d="M440 215 L1040 215" marker-end="url(#ah)"/>
+<path class="d-w" d="M440 215 L440 640" marker-end="url(#ah)"/>
+<path class="d-w" d="M70 470 L85 470 L85 445 L100 445" marker-end="url(#ah)"/>
+<path class="d-w" d="M285 676 L88 676 L88 495 L100 495" marker-end="url(#ah)"/>
+<path class="d-w" d="M585 440 L585 785"/>
+<path class="d-w" d="M585 440 L680 440" marker-end="url(#ah)"/>
+<path class="d-w" d="M585 480 L680 480" marker-end="url(#ah)"/>
+<path class="d-w" d="M585 668 L640 668" marker-end="url(#ah)"/>
+<path class="d-w" d="M585 712 L640 712" marker-end="url(#ah)"/>
+<path class="d-w" d="M585 785 L620 785" marker-end="url(#ah)"/>
+<path class="d-w" d="M680 690 L700 690 L700 600" marker-end="url(#ah)"/>
+<path class="d-w" d="M850 445 L1060 445" marker-end="url(#ah)"/>
+<path class="d-w" d="M850 545 L905 545"/>
+<path class="d-w" d="M905 545 L905 515 L985 515" marker-end="url(#ah)"/>
+<path class="d-w" d="M905 545 L905 605 L1264 605" marker-end="url(#ah)"/>
+<path class="d-w" d="M730 785 L940 785 L940 565 L985 565" marker-end="url(#ah)"/>
+<path class="d-w" d="M940 565 L940 255 L950 255" marker-end="url(#ah)"/>
+<path class="d-w" d="M1020 255 L1040 255" marker-end="url(#ah)"/>
+<path class="d-w" d="M1125 370 L1125 400" marker-end="url(#ah)"/>
+<path class="d-w" d="M1025 540 L1060 540" marker-end="url(#ah)"/>
+<path class="d-w" d="M1010 345 L1050 345" marker-end="url(#ah)"/>
+<path class="d-w" d="M1190 440 L1232 440"/>
+<path class="d-w" d="M1190 520 L1264 520" marker-end="url(#ah)"/>
+<path class="d-w" d="M1225 520 L1225 665 L1405 665 L1405 500 L1420 500" marker-end="url(#ah)"/>
+<path class="d-w" d="M1394 550 L1420 550" marker-end="url(#ah)"/>
+<path class="d-wb" d="M1150 235 L1180 235 L1180 22 L8 22 L8 495 L30 495" marker-end="url(#ahb)"/>
+<path class="d-wb" d="M1460 525 L1485 525 L1485 845 L770 845 L770 600" marker-end="url(#ahb)"/>
+<circle class="d-dot" cx="260" cy="470" r="4.5"/>
+<circle class="d-dot" cx="440" cy="215" r="4.5"/>
+<circle class="d-dot" cx="470" cy="520" r="4.5"/>
+<circle class="d-dot" cx="905" cy="545" r="4.5"/>
+<circle class="d-dot" cx="940" cy="565" r="4.5"/>
+<circle class="d-dot" cx="1225" cy="520" r="4.5"/>
+<g class="if"><rect class="d-b" x="185" y="440" width="50" height="60" rx="9"/>
+<text class="d-t" x="210.0" y="475">PC</text>
 </g>
-<text class="tg t" x="119" y="124">dir_branch</text><text class="tg t" x="189" y="124">dir_jump</text>
-<text class="c t" x="119" y="52">Branch &amp; zf</text><text class="c t" x="189" y="52">Jump</text>
-
-<!-- ID -->
-<g class="id">
-  <rect class="b" x="265" y="40"  width="130" height="64"  rx="5"/><text class="t m" x="330" y="68">Unidad_Control</text><text class="t sub" x="330" y="86">op = instruccion[31:26]</text>
-  <rect class="b" x="265" y="190" width="135" height="120" rx="5"/><text class="t m" x="332" y="245">Banco_Registros</text><text class="t sub" x="332" y="262">lee rs, rt</text><text class="t sub" x="332" y="276">escribe en AW</text>
-  <rect class="b" x="265" y="340" width="50"  height="50"  rx="5"/><text class="t m" x="290" y="362">Mux2</text><text class="t sub" x="290" y="378">rt / rd</text>
-  <rect class="b" x="265" y="420" width="120" height="40"  rx="5"/><text class="t m" x="325" y="444">Sign_Ext</text>
+<g class="if"><rect class="d-b" x="285" y="410" width="140" height="160" rx="9"/>
+<text class="d-t" x="355.0" y="440">ROM_Instruc</text>
+<text class="d-s" x="355.0" y="460">Instruction memory</text>
 </g>
-<text class="c t" x="300" y="184">RegWrite</text><text class="c t" x="290" y="334">RegDst</text>
-<text class="tg t" x="385" y="170">dato_escribir</text>
-<text class="tg" x="470" y="229">dato_1</text><text class="tg" x="470" y="270">dato_2</text>
-<text class="tg" x="392" y="434">inmediato_ext</text>
-
-<!-- EX -->
-<g class="ex">
-  <rect class="b" x="545" y="255" width="40"  height="80" rx="5"/><text class="t m" x="565" y="291">Mux</text>
-  <rect class="b" x="650" y="215" width="90"  height="100" rx="5"/><text class="t m" x="695" y="262">MIPSALU</text><text class="t sub" x="695" y="278">resultado + zf</text>
-  <rect class="b" x="650" y="130" width="90"  height="40"  rx="5"/><text class="t m" x="695" y="155">ALU_Control</text>
-  <rect class="b" x="545" y="45"  width="110" height="44"  rx="5"/><text class="t m" x="600" y="64">Sumador beq</text><text class="t sub" x="600" y="80">PC+4 + (inm &lt;&lt; 2)</text>
+<text class="d-p" x="293" y="474" text-anchor="start">Address</text>
+<text class="d-p" x="417" y="524" text-anchor="end">Instruction</text>
+<g class="if"><rect class="d-b" x="285" y="160" width="110" height="110" rx="9"/>
+<text class="d-t" x="340.0" y="200">Add</text>
+<text class="d-s" x="340.0" y="220">PC + 4</text>
 </g>
-<text class="c t" x="565" y="249">ALUSrc</text><text class="c t" x="695" y="122">ALUOp, funct</text>
-<text class="tg" x="696" y="71">dir_branch</text>
-
-<!-- MEM -->
-<g class="mem">
-  <rect class="b" x="805" y="200" width="115" height="130" rx="5"/><text class="t m" x="862" y="252">Memoria_Datos</text><text class="t sub" x="862" y="268">lw / sw</text>
+<g class="if"><rect class="d-b" x="285" y="640" width="170" height="72" rx="9"/>
+<text class="d-t" x="370.0" y="662">Jump addr</text>
+<text class="d-s" x="370.0" y="682">inst[25:0] &lt;&lt; 2</text>
+<text class="d-s" x="370.0" y="699">‖ PC+4[31:28]</text>
 </g>
-<text class="c t" x="862" y="346">MemRead / MemWrite</text>
-
-<!-- WB -->
-<g class="wb">
-  <rect class="b" x="975" y="245" width="40" height="90" rx="5"/><text class="t m" x="995" y="294">Mux</text>
+<g class="if"><rect class="d-b" x="30" y="425" width="40" height="90" rx="20"/></g>
+<text class="d-p" x="40" y="449" text-anchor="middle">0</text><text class="d-p" x="40" y="499" text-anchor="middle">1</text>
+<text class="d-mn" x="50" y="474.0" text-anchor="middle" transform="rotate(-90 50 470.0)">Mux</text>
+<text class="d-p" x="50" y="417" text-anchor="middle" style="font-weight:700">Mux4</text>
+<g class="if"><rect class="d-b" x="100" y="425" width="40" height="90" rx="20"/></g>
+<text class="d-p" x="110" y="449" text-anchor="middle">0</text><text class="d-p" x="110" y="499" text-anchor="middle">1</text>
+<text class="d-mn" x="120" y="474.0" text-anchor="middle" transform="rotate(-90 120 470.0)">Mux</text>
+<text class="d-p" x="120" y="417" text-anchor="middle" style="font-weight:700">Mux5</text>
+<g class="id"><rect class="d-b" x="600" y="40" width="200" height="64" rx="9"/>
+<text class="d-t" x="700.0" y="68">Unidad_Control</text>
+<text class="d-s" x="700.0" y="88">op = inst[31:26]</text>
 </g>
-<text class="c t" x="995" y="239">MemtoReg</text>
-<text class="tg" x="1046" y="294">dato_escribir</text><text class="tg" x="1046" y="308">a Banco_Registros</text>
+<g class="id"><rect class="d-b" x="680" y="410" width="170" height="190" rx="9"/>
+<text class="d-t" x="765.0" y="512">Banco_Registros</text>
+<text class="d-s" x="765.0" y="532">Registers</text>
+</g>
+<text class="d-p" x="688" y="444" text-anchor="start">Read reg 1</text>
+<text class="d-p" x="688" y="484" text-anchor="start">Read reg 2</text>
+<text class="d-p" x="842" y="449" text-anchor="end">Read data 1</text>
+<text class="d-p" x="842" y="549" text-anchor="end">Read data 2</text>
+<text class="d-p" x="688" y="588" text-anchor="start">Write reg</text>
+<text class="d-p" x="752" y="588" text-anchor="start">Write data</text>
+<g class="id"><rect class="d-b" x="640" y="650" width="40" height="80" rx="20"/></g>
+<text class="d-p" x="650" y="672" text-anchor="middle">0</text><text class="d-p" x="650" y="716" text-anchor="middle">1</text>
+<text class="d-mn" x="660" y="694.0" text-anchor="middle" transform="rotate(-90 660 690.0)">Mux</text>
+<text class="d-p" x="660" y="642" text-anchor="middle" style="font-weight:700">Mux2</text>
+<g class="id"><rect class="d-b" x="620" y="760" width="110" height="50" rx="9"/>
+<text class="d-t" x="675.0" y="781">Sign_Ext</text>
+<text class="d-s" x="675.0" y="801">16 → 32</text>
+</g>
+<g class="ex"><rect class="d-b" x="950" y="230" width="70" height="50" rx="9"/>
+<text class="d-t" x="985.0" y="250">Shift</text>
+<text class="d-s" x="985.0" y="270">left 2</text>
+</g>
+<g class="ex"><rect class="d-b" x="1040" y="180" width="110" height="100" rx="9"/>
+<text class="d-t" x="1095.0" y="226">Add</text>
+<text class="d-s" x="1095.0" y="246">branch</text>
+</g>
+<g class="ex"><rect class="d-b" x="1050" y="320" width="150" height="50" rx="9"/>
+<text class="d-t" x="1125.0" y="350">ALU_Control</text>
+</g>
+<g class="ex"><rect class="d-b" x="1060" y="400" width="130" height="180" rx="9"/>
+<text class="d-t" x="1125.0" y="492">MIPSALU</text>
+<text class="d-s" x="1125.0" y="512">A op B</text>
+</g>
+<text class="d-p" x="1182" y="444" text-anchor="end">Zero</text>
+<text class="d-p" x="1182" y="524" text-anchor="end">Result</text>
+<g class="ex"><rect class="d-b" x="985" y="495" width="40" height="90" rx="20"/></g>
+<text class="d-p" x="995" y="519" text-anchor="middle">0</text><text class="d-p" x="995" y="569" text-anchor="middle">1</text>
+<text class="d-mn" x="1005" y="544.0" text-anchor="middle" transform="rotate(-90 1005 540.0)">Mux</text>
+<g class="mem"><rect class="d-b" x="1264" y="430" width="130" height="190" rx="9"/>
+<text class="d-t" x="1329.0" y="480" style="font-size:15px">Memoria_Datos</text>
+<text class="d-s" x="1329.0" y="500">Data memory</text>
+</g>
+<text class="d-p" x="1272" y="524" text-anchor="start">Address</text>
+<text class="d-p" x="1272" y="609" text-anchor="start">Write data</text>
+<text class="d-p" x="1386" y="554" text-anchor="end">Read data</text>
+<g class="wb"><rect class="d-b" x="1420" y="480" width="40" height="90" rx="20"/></g>
+<text class="d-p" x="1430" y="504" text-anchor="middle">0</text><text class="d-p" x="1430" y="554" text-anchor="middle">1</text>
+<text class="d-mn" x="1440" y="529.0" text-anchor="middle" transform="rotate(-90 1440 525.0)">Mux</text>
+<text class="d-bw" x="162" y="462" text-anchor="middle">32</text>
+<text class="d-bw" x="258" y="462" text-anchor="middle">32</text>
+<text class="d-bw" x="243" y="330" text-anchor="middle">32</text>
+<text class="d-bw" x="277" y="236" text-anchor="middle">4</text>
+<text class="d-bw" x="230" y="114" text-anchor="middle">32</text>
+<text class="d-bw" x="700" y="209" text-anchor="middle">32</text>
+<text class="d-bw" x="456" y="513" text-anchor="middle">32</text>
+<text class="d-bw" x="500" y="66" text-anchor="middle">6</text>
+<text class="d-bw" x="597" y="434" text-anchor="middle">5</text>
+<text class="d-bw" x="597" y="474" text-anchor="middle">5</text>
+<text class="d-bw" x="597" y="662" text-anchor="middle">5</text>
+<text class="d-bw" x="597" y="706" text-anchor="middle">5</text>
+<text class="d-bw" x="597" y="779" text-anchor="middle">16</text>
+<text class="d-bw" x="708" y="640" text-anchor="middle">5</text>
+<text class="d-bw" x="960" y="438" text-anchor="middle">32</text>
+<text class="d-bw" x="878" y="538" text-anchor="middle">32</text>
+<text class="d-bw" x="1042" y="534" text-anchor="middle">32</text>
+<text class="d-bw" x="1207" y="514" text-anchor="middle">32</text>
+<text class="d-bw" x="1120" y="599" text-anchor="middle">32</text>
+<text class="d-bw" x="1397" y="543" text-anchor="middle">32</text>
+<text class="d-bw" x="600" y="15" text-anchor="middle">32</text>
+<text class="d-bw" x="1100" y="838" text-anchor="middle">32</text>
+<text class="d-bw" x="180" y="669" text-anchor="middle">32</text>
+<text class="d-bw" x="484" y="610" text-anchor="middle">26</text>
+<text class="d-bw" x="432" y="610" text-anchor="middle">4</text>
+<text class="d-bw" x="1140" y="387" text-anchor="middle">4</text>
+<text class="d-bw" x="1030" y="339" text-anchor="middle">6</text>
+<text class="d-bw" x="955" y="380" text-anchor="middle">32</text>
+<text class="d-bw" x="860" y="779" text-anchor="middle">32</text>
+<text class="d-bw" x="1165" y="229" text-anchor="middle">32</text>
+<text class="d-tg" x="1196" y="432" text-anchor="start">zf (1) → IF</text>
+<text class="d-tg" x="1006" y="349" text-anchor="end">funct [5:0]</text>
+<rect class="d-pl" x="23.8" y="371" width="88.4" height="26" rx="13"/><text class="d-plt" x="68" y="388.5">Branch&amp;zf</text>
+<rect class="d-pl" x="116.8" y="371" width="50.4" height="26" rx="13"/><text class="d-plt" x="142" y="388.5">Jump</text>
+<rect class="d-pl" x="724.6" y="385" width="80.8" height="26" rx="13"/><text class="d-plt" x="765" y="402.5">RegWrite</text>
+<rect class="d-pl" x="627.2" y="623" width="65.6" height="26" rx="13"/><text class="d-plt" x="660" y="640.5">RegDst</text>
+<rect class="d-pl" x="972.2" y="471" width="65.6" height="26" rx="13"/><text class="d-plt" x="1005" y="488.5">ALUSrc</text>
+<rect class="d-pl" x="1073.2" y="297" width="103.6" height="26" rx="13"/><text class="d-plt" x="1125" y="314.5">ALUOp [2:0]</text>
+<rect class="d-pl" x="1255.4" y="395" width="73.2" height="26" rx="13"/><text class="d-plt" x="1292" y="412.5">MemRead</text>
+<rect class="d-pl" x="1335.6" y="395" width="80.8" height="26" rx="13"/><text class="d-plt" x="1376" y="412.5">MemWrite</text>
+<rect class="d-pl" x="1399.6" y="455" width="80.8" height="26" rx="13"/><text class="d-plt" x="1440" y="472.5">MemtoReg</text>
 </svg>
-  </div>
-  <p class="legend"><span><i></i>Datos (buses de 32 bits)</span><span><i class="k"></i>Señal de control (etiqueta ámbar)</span><span><em>cursiva</em>: señal que viaja a otra etapa</span></p>
+  </figure>
+  <p class="legend"><span><i></i>Datos (el número es el ancho del bus en bits)</span><span><i class="b"></i>Retroalimentación</span><span><i class="k"></i>Señal de control (etiqueta ámbar)</span><span>Clic en el diagrama para verlo en pantalla completa</span></p>
 </section>
 
-<!-- ============ 3. SECCIONES POR MÓDULO (una por integrante) ============ -->
-<!-- Cada integrante edita SOLO su sección. Reemplaza los textos entre [corchetes]. -->
 
-<!-- ===== INICIO ETAPA IF ===== -->
+<!-- ===== INICIO IF ===== -->
 <section id="if" class="mod if">
   <h2>Etapa IF</h2>
-  <p class="who">Responsable: <mark>[Nombre]</mark></p>
-  <p>Mantiene el PC, lee la instrucción en la ROM y elige la siguiente dirección: PC+4, destino de <code>beq</code> o destino de <code>j</code>.</p>
+  <p class="who">Responsable: Angel Isaac Vazquez Romero</p>
+  <p>Obtiene la instrucción actual de la memoria usando el PC y calcula la dirección de la siguiente: secuencial, salto condicional o salto incondicional. También implementa la selección del <code>Jump</code>, ampliando el flujo básico del diagrama estándar.</p>
   <p class="chips"><code>etapa_IF</code><code>ROM_Instruc</code><code>PC</code></p>
-  <div class="slots">
-    <div class="slot"><h3>Descripción</h3><p>[Explica cómo funciona el módulo, sus entradas y salidas.]</p></div>
-    <div class="slot"><h3>Código</h3><pre><code>// [Pega aquí el código Verilog]</code></pre></div>
-    <div class="slot"><h3>Simulación</h3><div class="shot">[Captura de Wave: &lt;img src="assets/if-wave.png" alt="..."&gt;]</div></div>
-  </div>
-</section>
-<!-- ===== FIN ETAPA IF ===== -->
+<div class="doc"><h3>Descripción</h3><h4>Interfaz del módulo</h4><div class="tw"><table class="t"><thead><tr><th>Tipo</th><th>Nombre</th><th>Ancho</th><th>Descripción</th></tr></thead><tbody><tr><td>Parámetro</td><td><code>ARCHIVO_ROM</code></td><td>String</td><td>Nombre del archivo de texto con las instrucciones en binario (por defecto <code>instruc.txt</code>).</td></tr><tr><td>Entrada</td><td><code>clk</code></td><td>1 bit</td><td>Señal de reloj del sistema (disparo por flanco de subida).</td></tr><tr><td>Entrada</td><td><code>reset</code></td><td>1 bit</td><td>Reinicio síncrono activo en alto; devuelve el PC a <code>0x00000000</code>.</td></tr><tr><td>Entrada</td><td><code>Branch</code></td><td>1 bit</td><td>Señal de control: la instrucción actual es un salto condicional (<code>beq</code>).</td></tr><tr><td>Entrada</td><td><code>zf</code></td><td>1 bit</td><td>Bandera Zero de la ALU; vale 1 cuando el resultado de la comparación es cero.</td></tr><tr><td>Entrada</td><td><code>Jump</code></td><td>1 bit</td><td>Señal de control: la instrucción actual es un salto incondicional (<code>j</code>).</td></tr><tr><td>Entrada</td><td><code>dir_branch</code></td><td>32 bits</td><td>Dirección destino calculada previamente (PC + 4 + (inmediato &lt;&lt; 2)) para saltos condicionales.</td></tr><tr><td>Salida</td><td><code>instruccion</code></td><td>32 bits</td><td>Palabra de instrucción leída de la memoria, enviada hacia la etapa ID.</td></tr><tr><td>Salida</td><td><code>pc_mas_4</code></td><td>32 bits</td><td>Dirección de la siguiente instrucción secuencial (PC + 4), enviada a ID y usada para calcular saltos.</td></tr><tr><td>Salida</td><td><code>pc_actual</code></td><td>32 bits</td><td>Valor actual del registro PC (depuración y monitoreo).</td></tr></tbody></table></div><h4>Arquitectura y componentes internos</h4><ol><li><b>Registro PC:</b> registro síncrono de 32 bits inicializado en 0. En cada flanco positivo de <code>clk</code>, si <code>reset == 1</code> vuelve a 0; de lo contrario carga <code>pc_siguiente</code>.</li><li><b>Sumador PC + 4:</b> circuito combinacional que suma <code>32'd4</code> al PC para apuntar a la siguiente palabra de instrucción (memoria direccionable por byte).</li><li><b>Memoria de instrucciones (<code>ROM_Instruc</code>):</b> instancia <code>u_rom</code> parametrizada con <code>ARCHIVO_ROM</code>. Recibe el PC en <code>Address</code> y entrega de forma combinacional los 32 bits en <code>instruccion</code>.</li><li><b>Dirección de salto incondicional (<code>dir_jump</code>):</b> toma <code>instruccion[25:0]</code>, la desplaza 2 bits a la izquierda (<code>{instruccion[25:0], 2'b00}</code>) para obtener 28 bits y los concatena con <code>pc_mas_4[31:28]</code> para formar la dirección de 32 bits.</li><li><b>Multiplexores del siguiente PC:</b> <code>Mux4</code> (salto condicional) es un 2 a 1 de 32 bits controlado por <code>sel_branch = Branch &amp; zf</code>: con 0 elige <code>pc_mas_4</code> y con 1 elige <code>dir_branch</code>. <code>Mux5</code> (salto incondicional) está controlado por <code>Jump</code>: con 0 deja pasar la salida de <code>Mux4</code> y con 1 elige <code>dir_jump</code>, que entra a <code>pc_siguiente</code>.</li></ol><h4>Flujo de operación</h4><ul><li><b>Ejecución secuencial</b> (Branch &amp; zf = 0, Jump = 0): PC → PC + 4 → Mux4 → Mux5 → PC.</li><li><b>Salto condicional tomado</b> (Branch &amp; zf = 1, Jump = 0): dir_branch → Mux4 → Mux5 → PC.</li><li><b>Salto incondicional</b> (Jump = 1): dir_jump → Mux5 → PC. Tiene prioridad sobre el salto condicional.</li></ul></div><div class="doc"><h3>Código</h3><div class="codes"><figure class="code" data-zoom="code" data-title="etapas/etapa_IF.v" tabindex="0" role="button" aria-label="Ampliar etapas/etapa_IF.v"><figcaption><span>etapas/etapa_IF.v</span><em>clic para ampliar</em></figcaption><pre><code>//==============================================================================
+// etapa_IF  (Instruction Fetch)
+//
+//   PC --&gt; ROM_Instruc --&gt; instruccion
+//    |
+//    +--&gt; PC + 4 --&gt; Mux4 (Branch &amp; zf) --&gt; Mux5 (Jump) --&gt; siguiente PC
+//
+// Mux4: sel = Branch &amp; zf   A = PC+4        B = dir_branch
+// Mux5: sel = Jump          A = salida Mux4 B = dir_jump
+//
+// Usa el modulo mux2_1 (mismo que etapa_ID): sel = 0 -&gt; A, sel = 1 -&gt; B.
+// dir_branch (PC+4 + inmediato&lt;&lt;2) llega de afuera; no se calcula aqui.
+//==============================================================================
+module etapa_IF #(
+    parameter ARCHIVO_ROM = "instruc.txt"
+)(
+    input  wire        clk,
+    input  wire        reset,         // activo en alto, sincrono
+    input  wire        Branch,        // de la unidad de control
+    input  wire        zf,            // bandera zero de la ALU
+    input  wire        Jump,          // de la unidad de control
+    input  wire [31:0] dir_branch,    // direccion destino del beq
 
-<!-- ===== INICIO ETAPA ID ===== -->
+    output wire [31:0] instruccion,   // hacia etapa_ID
+    output wire [31:0] pc_mas_4,      // hacia etapa_ID
+    output wire [31:0] pc_actual      // PC actual (depuracion)
+);
+
+    //--------------------------------------------------------------------------
+    // 1) Registro PC de 32 bits (inicializa y se resetea en 0)
+    //--------------------------------------------------------------------------
+    reg  [31:0] PC;
+    wire [31:0] pc_siguiente;
+
+    initial PC = 32'b0;
+
+    always @(posedge clk) begin
+        if (reset)
+            PC &lt;= 32'b0;
+        else
+            PC &lt;= pc_siguiente;
+    end
+
+    assign pc_actual = PC;
+
+    //--------------------------------------------------------------------------
+    // 2) Sumador PC + 4
+    //--------------------------------------------------------------------------
+    assign pc_mas_4 = PC + 32'd4;
+
+    //--------------------------------------------------------------------------
+    // 3) Memoria de instrucciones (lee instruc.txt)
+    //--------------------------------------------------------------------------
+    ROM_Instruc #(.ARCHIVO(ARCHIVO_ROM)) u_rom (
+        .Address     (PC),
+        .Instruccion (instruccion)
+    );
+
+    //--------------------------------------------------------------------------
+    // 4) Direccion de Jump: Shift Left 2 (26 -&gt; 28 bits) y concatenacion con
+    //    (PC+4)[31:28]
+    //--------------------------------------------------------------------------
+    wire [27:0] jump_shift2 = {instruccion[25:0], 2'b00};
+    wire [31:0] dir_jump    = {pc_mas_4[31:28], jump_shift2};
+
+    //--------------------------------------------------------------------------
+    // 5) Mux4 (salto condicional) y Mux5 (salto incondicional)
+    //--------------------------------------------------------------------------
+    wire        sel_branch = Branch &amp; zf;
+    wire [31:0] salida_mux4;
+
+    mux2_1 #(.WIDTH(32)) Mux4 (
+        .sel    (sel_branch),
+        .A      (pc_mas_4),
+        .B      (dir_branch),
+        .Salida (salida_mux4)
+    );
+
+    mux2_1 #(.WIDTH(32)) Mux5 (
+        .sel    (Jump),
+        .A      (salida_mux4),
+        .B      (dir_jump),
+        .Salida (pc_siguiente)
+    );
+
+endmodule
+</code></pre></figure><figure class="code" data-zoom="code" data-title="componentes/ROM_Instruc.v" tabindex="0" role="button" aria-label="Ampliar componentes/ROM_Instruc.v"><figcaption><span>componentes/ROM_Instruc.v</span><em>clic para ampliar</em></figcaption><pre><code>
+module ROM_Instruc #(
+    parameter ARCHIVO = "instruc.txt"
+)(
+    input  wire [31:0] Address,
+    output wire [31:0] Instruccion
+);
+
+    // 256 palabras de 32 bits (1 KB de memoria de programa)
+    reg [31:0] mem [0:255];
+    integer i;
+
+    initial begin
+        // Inicializa en NOP (0x00000000) para evitar 'X' en posiciones vacías
+        for (i = 0; i &lt; 256; i = i + 1)
+            mem[i] = 32'b0;
+
+        // Carga el programa en binario (una instrucción de 32 bits por línea)
+        $readmemb(ARCHIVO, mem);
+    end
+
+    // Alineación a palabra: PC avanza de 4 en 4, por eso se indexa con [9:2]
+    assign Instruccion = mem[Address[9:2]];
+
+endmodule</code></pre></figure><figure class="code" data-zoom="code" data-title="simulaciones - testbenches/etapa_IF_tb.v" tabindex="0" role="button" aria-label="Ampliar simulaciones - testbenches/etapa_IF_tb.v"><figcaption><span>simulaciones - testbenches/etapa_IF_tb.v</span><em>clic para ampliar</em></figcaption><pre><code>`timescale 1ns / 1ns
+
+// Simular desde la carpeta que contiene instruc_test.txt
+module etapa_IF_tb();
+
+    reg         clk;
+    reg         reset;
+    reg         Branch, zf, Jump;
+    reg  [31:0] dir_branch;
+    wire [31:0] instruccion, pc_mas_4, pc_actual;
+
+    integer errores, paso;
+
+    etapa_IF #(.ARCHIVO_ROM("instruc_test.txt")) DUV (
+        .clk         (clk),
+        .reset       (reset),
+        .Branch      (Branch),
+        .zf          (zf),
+        .Jump        (Jump),
+        .dir_branch  (dir_branch),
+        .instruccion (instruccion),
+        .pc_mas_4    (pc_mas_4),
+        .pc_actual   (pc_actual)
+    );
+
+    initial clk = 0;
+    always #5 clk = ~clk;
+
+    // Emula lo que entregarian la unidad de control y la ALU
+    always @(*) begin
+        Jump       = (instruccion[31:26] == 6'b000010);               // j
+        Branch     = (instruccion[31:26] == 6'b000100);               // beq
+        zf         = (instruccion[25:21] == instruccion[20:16]);      // rs == rt
+        dir_branch = pc_mas_4 + {{14{instruccion[15]}}, instruccion[15:0], 2'b00};
+    end
+
+    // Programa esperado y secuencia esperada del PC
+    reg [31:0] prog [0:8];
+    reg [31:0] exp_pc [0:7];
+    initial begin
+        $readmemb("instruc_test.txt", prog);
+        exp_pc[0] = 32'h00;  // addi
+        exp_pc[1] = 32'h04;  // addi
+        exp_pc[2] = 32'h08;  // beq NO tomado  -&gt; 0x0C
+        exp_pc[3] = 32'h0C;  // beq tomado     -&gt; 0x14
+        exp_pc[4] = 32'h14;  // j 0x1C
+        exp_pc[5] = 32'h1C;  // addi
+        exp_pc[6] = 32'h20;  // j 0x20
+        exp_pc[7] = 32'h20;  // sigue en el ciclo
+    end
+
+    initial begin
+        errores = 0;
+        reset   = 1;
+
+        // Con reset activo el PC debe ser 0
+        repeat (2) @(posedge clk);
+        #1;
+        if (pc_actual !== 32'b0) begin
+            $display("ERROR  reset: PC = %h, esperaba 0", pc_actual);
+            errores = errores + 1;
+        end else
+            $display("OK     reset -&gt; PC = 0");
+
+        @(negedge clk);
+        reset = 0;
+
+        for (paso = 0; paso &lt; 8; paso = paso + 1) begin
+            #1;
+            if (pc_actual !== exp_pc[paso]) begin
+                $display("ERROR  paso %0d: PC = %h, esperaba %h", paso, pc_actual, exp_pc[paso]);
+                errores = errores + 1;
+            end else
+                $display("OK     paso %0d: PC = %h", paso, pc_actual);
+
+            if (instruccion !== prog[exp_pc[paso] &gt;&gt; 2]) begin
+                $display("ERROR  paso %0d: instruccion = %h, esperaba %h",
+                         paso, instruccion, prog[exp_pc[paso] &gt;&gt; 2]);
+                errores = errores + 1;
+            end
+
+            if (pc_mas_4 !== pc_actual + 32'd4) begin
+                $display("ERROR  paso %0d: pc_mas_4 = %h", paso, pc_mas_4);
+                errores = errores + 1;
+            end
+            @(negedge clk);
+        end
+
+        // Reset en medio de la ejecucion
+        reset = 1;
+        @(posedge clk); #1;
+        if (pc_actual !== 32'b0) begin
+            $display("ERROR  reset a mitad de ejecucion: PC = %h", pc_actual);
+            errores = errores + 1;
+        end else
+            $display("OK     reset a mitad de ejecucion -&gt; PC = 0");
+
+        if (errores == 0) $display("\n*** TODAS LAS PRUEBAS PASARON ***");
+        else              $display("\n*** %0d ERROR(ES) ***", errores);
+        $finish;
+    end
+
+endmodule</code></pre></figure></div></div><div class="doc"><h3>Simulación</h3><div class="shots"><figure class="shot" data-zoom="img" data-title="Forma de onda de etapa_IF_tb: PC, PC+4 e instrucción durante un beq no tomado, un beq tomado y un j. Branch, zf y Jump los emula el testbench." tabindex="0" role="button" aria-label="Ampliar: Forma de onda de etapa_IF_tb: PC, PC+4 e instrucción durante un beq no tomado, un beq tomado y un j. Branch, zf y Jump los emula el testbench."><img src="assets/if-wave.png" alt="Forma de onda de etapa_IF_tb: PC, PC+4 e instrucción durante un beq no tomado, un beq tomado y un j. Branch, zf y Jump los emula el testbench." loading="lazy"><figcaption>Forma de onda de etapa_IF_tb: PC, PC+4 e instrucción durante un beq no tomado, un beq tomado y un j. Branch, zf y Jump los emula el testbench.</figcaption></figure></div><figure class="code" data-zoom="code" data-title="Salida de consola de etapa_IF_tb" tabindex="0" role="button" aria-label="Ampliar Salida de consola de etapa_IF_tb"><figcaption><span>Salida de consola de etapa_IF_tb</span><em>clic para ampliar</em></figcaption><pre><code>OK     reset -&gt; PC = 0
+OK     paso 0: PC = 00000000
+OK     paso 1: PC = 00000004
+OK     paso 2: PC = 00000008
+OK     paso 3: PC = 0000000c
+OK     paso 4: PC = 00000014
+OK     paso 5: PC = 0000001c
+OK     paso 6: PC = 00000020
+OK     paso 7: PC = 00000020
+OK     reset a mitad de ejecucion -&gt; PC = 0
+
+*** TODAS LAS PRUEBAS PASARON ***</code></pre></figure></div>
+</section>
+<!-- ===== FIN IF ===== -->
+
+
+<!-- ===== INICIO ID ===== -->
 <section id="id" class="mod id">
   <h2>Etapa ID</h2>
   <p class="who">Responsable: <mark>[Nombre]</mark></p>
-  <p>Decodifica la instrucción, genera las señales de control, lee los registros y extiende el inmediato de 16 a 32 bits.</p>
+  <p>Prepara lo que necesitan las demás etapas: lee los registros, genera las señales de control, extiende el inmediato y calcula el destino de <code>j</code>.</p>
   <p class="chips"><code>Banco_Registros</code><code>Unidad_Control</code><code>Sign_Ext</code></p>
-  <div class="slots">
-    <div class="slot"><h3>Descripción</h3><p>[Explica cómo funciona el módulo, sus entradas y salidas.]</p></div>
-    <div class="slot"><h3>Código</h3><pre><code>// [Pega aquí el código Verilog]</code></pre></div>
-    <div class="slot"><h3>Simulación</h3><div class="shot">[Captura de Wave: &lt;img src="assets/id-wave.png" alt="..."&gt;]</div></div>
-  </div>
-</section>
-<!-- ===== FIN ETAPA ID ===== -->
+<div class="doc"><h3>Descripción</h3><p>En esta etapa se reciben los 32 bits de la etapa IF y se prepara todo lo que necesitan las demás. Primero lee los registros fuente y decide el registro destino; además genera las señales de control, extiende el inmediato a 32 bits y calcula la dirección de salto para <code>j</code>.</p><h4>Entradas</h4><ul><li><code>clk</code> y <code>reset</code>: sincronizan la escritura en el banco de registros y limpian los registros.</li><li><code>instruccion[31:0]</code>: instrucción completa leída en IF. Se toman distintos campos según el tipo: <code>[31:26]</code> opcode, <code>[25:21]</code> rs, <code>[20:16]</code> rt, <code>[15:11]</code> rd, el target de jump y <code>[15:0]</code> como inmediato.</li><li><code>pc_mas_4[31:0]</code>: se usan sus 4 bits más significativos para armar <code>dir_jump</code>.</li><li><code>dato_escribir</code> (viene de WB) y <code>reg_write_in</code> (habilitación de escritura, la señal <code>RegWrite</code>): guardan un resultado en el registro destino cuando corresponde.</li></ul><h4>Submódulos internos</h4><ul><li><b><code>Unidad_Control</code>:</b> lee <code>instruccion[31:26]</code> y activa o apaga las señales de control según el tipo de instrucción (R, I, J). Incluye <code>ZeroExt</code> para indicar si el inmediato de 16 bits se extiende con ceros (<code>andi</code>, <code>ori</code>) o con signo (<code>addi</code>, <code>slti</code>, <code>lw</code>, <code>sw</code>, <code>beq</code>).</li><li><b><code>Mux2</code>:</b> multiplexor de 5 bits que elige la dirección del registro de escritura (AW): <code>rt</code> en instrucciones tipo I (RegDst = 0) y <code>rd</code> en tipo R (RegDst = 1).</li><li><b><code>Banco_Registros</code>:</b> lee dos registros a la vez (rs, rt) y, en el flanco de reloj, escribe <code>dato_escribir</code> en la dirección elegida si <code>reg_write_in</code> está activo.</li><li><b><code>Sign_Ext</code>:</b> convierte el inmediato de 16 a 32 bits, extendiendo el bit 15 (con signo) o rellenando con ceros en las operaciones lógicas inmediatas.</li><li><b>Cálculo de <code>dir_jump</code>:</b> combina PC + 4 con <code>instruccion[25:0]</code> para obtener la dirección destino del salto <code>j</code>.</li></ul><h4>Salidas</h4><ul><li><b>De datos</b> (32 bits): <code>dato_1</code>, <code>dato_2</code>, <code>inmediato_ext</code> y <code>dir_jump</code>.</li><li><b>De control:</b> <code>RegDst</code>, <code>Jump</code>, <code>Branch</code>, <code>MemRead</code>, <code>MemtoReg</code>, <code>ALUOp[2:0]</code>, <code>MemWrite</code>, <code>ALUSrc</code> y <code>RegWrite</code>.</li></ul></div><div class="doc"><h3>Código</h3><div class="codes"><figure class="code" data-zoom="code" data-title="etapas/etapa_ID.v" tabindex="0" role="button" aria-label="Ampliar etapas/etapa_ID.v"><figcaption><span>etapas/etapa_ID.v</span><em>clic para ampliar</em></figcaption><pre><code>
+// 1. Unidad de Control Principal
+module Unidad_Control (
+    input  wire [5:0] op,
+    output reg        RegDst,
+    output reg        Jump,
+    output reg        Branch,
+    output reg        MemRead,
+    output reg        MemtoReg,
+    output reg  [2:0] ALUOp,
+    output reg        MemWrite,
+    output reg        ALU_Src,
+    output reg        en_BR,
+    output reg        ZeroExt
+);
 
-<!-- ===== INICIO ETAPA EX ===== -->
+    always @(*) begin
+        // Valores por defecto en 0 para evitar latches
+        RegDst   = 1'b0;
+        Jump     = 1'b0;
+        Branch   = 1'b0;
+        MemRead  = 1'b0;
+        MemtoReg = 1'b0;
+        ALUOp    = 3'b000;
+        MemWrite = 1'b0;
+        ALU_Src  = 1'b0;
+        en_BR    = 1'b0;
+        ZeroExt  = 1'b0;
+
+        case (op)
+            6'b000000: begin // Tipo R (add, sub, and, or, slt, nor)
+                RegDst   = 1'b1;
+                ALUOp    = 3'b010;
+                en_BR    = 1'b1;
+            end
+
+            6'b100011: begin // lw
+                MemRead  = 1'b1;
+                MemtoReg = 1'b1;
+                ALUOp    = 3'b000;
+                ALU_Src  = 1'b1;
+                en_BR    = 1'b1;
+            end
+
+            6'b101011: begin // sw
+                ALUOp    = 3'b000;
+                MemWrite = 1'b1;
+                ALU_Src  = 1'b1;
+            end
+
+            6'b000100: begin // beq
+                Branch   = 1'b1;
+                ALUOp    = 3'b001;
+            end
+
+            6'b001000: begin // addi
+                ALUOp    = 3'b000;
+                ALU_Src  = 1'b1;
+                en_BR    = 1'b1;
+            end
+
+            6'b001010: begin // slti (opcional, ya soportado en ALU_Control)
+                ALUOp    = 3'b011;
+                ALU_Src  = 1'b1;
+                en_BR    = 1'b1;
+            end
+
+            6'b001100: begin // andi (opcional, ya soportado en ALU_Control)
+                ALUOp    = 3'b100;
+                ALU_Src  = 1'b1;
+                en_BR    = 1'b1;
+                ZeroExt  = 1'b1;
+            end
+
+            6'b001101: begin // ori (opcional, ya soportado en ALU_Control)
+                ALUOp    = 3'b101;
+                ALU_Src  = 1'b1;
+                en_BR    = 1'b1;
+                ZeroExt  = 1'b1;
+            end
+
+            6'b000010: begin // j (Jump)
+                Jump     = 1'b1;
+            end
+
+            default: begin
+                // Mantiene todo en 0
+            end
+        endcase
+    end
+
+endmodule
+
+// 2. Extensor de Signo (16 bits -&gt; 32 bits)
+module Sign_Ext (
+    input  wire [15:0] Immediate,
+    input  wire        ZeroExt,
+    output wire [31:0] Immediate_Ext
+);
+    assign Immediate_Ext = ZeroExt ? {16'b0, Immediate} : {{16{Immediate[15]}}, Immediate};
+endmodule
+
+// 3. Módulo Contenedor de la Etapa ID
+module etapa_ID (
+    input  wire        clk,
+    input  wire        reset,
+    input  wire [31:0] instruccion,
+    input  wire [31:0] pc_mas_4,
+    input  wire [31:0] dato_escribir,
+    input  wire        reg_write_in,
+
+    // Salidas de datos
+    output wire [31:0] dato_1,
+    output wire [31:0] dato_2,
+    output wire [31:0] inmediato_ext,
+    output wire [31:0] dir_jump,
+
+    // Salidas de control
+    output wire        RegDst,
+    output wire        Jump,
+    output wire        Branch,
+    output wire        MemRead,
+    output wire        MemtoReg,
+    output wire [2:0]  ALUOp,
+    output wire        MemWrite,
+    output wire        ALUSrc,
+    output wire        RegWrite
+);
+
+    // Cable interno de 5 bits para la dirección del registro destino (AW)
+    wire [4:0] registro_destino;
+    wire       zero_ext_ctrl;
+
+    // Cálculo de dirección destino para instrucción Jump (j)
+    assign dir_jump = {pc_mas_4[31:28], instruccion[25:0], 2'b00};
+
+    // Instancia de Unidad de Control
+    Unidad_Control u_control (
+        .op       (instruccion[31:26]),
+        .RegDst   (RegDst),
+        .Jump     (Jump),
+        .Branch   (Branch),
+        .MemRead  (MemRead),
+        .MemtoReg (MemtoReg),
+        .ALUOp    (ALUOp),
+        .MemWrite (MemWrite),
+        .ALU_Src  (ALUSrc),
+        .en_BR    (RegWrite),
+        .ZeroExt  (zero_ext_ctrl)
+    );
+
+    // Instancia de Mux2 (5 bits) para elegir entre rt [20:16] y rd [15:11]
+    mux2_1 #(.WIDTH(5)) Mux2 (
+        .sel    (RegDst),
+        .A      (instruccion[20:16]),
+        .B      (instruccion[15:11]),
+        .Salida (registro_destino)
+    );
+
+    // Instancia del Banco de Registros
+    Banco_Registros u_banco_reg (
+        .clk         (clk),
+        .reset       (reset),
+        .RegWrite    (reg_write_in),
+        .read_reg_1  (instruccion[25:21]), // rs
+        .read_reg_2  (instruccion[20:16]), // rt
+        .write_reg   (registro_destino),   // AW
+        .write_data  (dato_escribir),
+        .read_data_1 (dato_1),
+        .read_data_2 (dato_2)
+    );
+
+    // Instancia del Extensor de Signo
+    Sign_Ext u_sign_ext (
+        .Immediate     (instruccion[15:0]),
+        .ZeroExt       (zero_ext_ctrl),
+        .Immediate_Ext (inmediato_ext)
+    );
+
+endmodule</code></pre></figure><figure class="code" data-zoom="code" data-title="componentes/banco_registros.v" tabindex="0" role="button" aria-label="Ampliar componentes/banco_registros.v"><figcaption><span>componentes/banco_registros.v</span><em>clic para ampliar</em></figcaption><pre><code>module Banco_Registros (
+    input  wire clk,
+    input  wire reset,
+    input  wire RegWrite,           // Reg Write
+    input  wire [25:21] read_reg_1, // Dirección rs (instr[25:21])
+    input  wire [20:16] read_reg_2, // Dirección rt (instr[20:16])
+    input  wire [4:0] write_reg,    // Adress Write (rd o rt)
+    input  wire [31:0] write_data,  // Data Write
+    output wire [31:0] read_data_1, // Dato leído 1
+    output wire [31:0] read_data_2  // Dato leído 2
+);
+
+    reg [31:0] registros [0:31];
+    integer i;
+
+    // Lectura asíncrona asegurando que $zero (registro 0) siempre devuelva 0
+    assign read_data_1 = (read_reg_1 == 5'd0) ? 32'b0 : registros[read_reg_1];
+    assign read_data_2 = (read_reg_2 == 5'd0) ? 32'b0 : registros[read_reg_2];
+
+    // Escritura síncrona con reset
+    always @(posedge clk or posedge reset) begin
+        if (reset) begin
+            for (i = 0; i &lt; 32; i = i + 1)
+                registros[i] &lt;= 32'b0;
+        end else if (RegWrite &amp;&amp; (write_reg != 5'd0)) begin
+            registros[write_reg] &lt;= write_data;
+        end
+    end
+
+endmodule
+</code></pre></figure><figure class="code" data-zoom="code" data-title="simulaciones - testbenches/etapa_ID_tb.v" tabindex="0" role="button" aria-label="Ampliar simulaciones - testbenches/etapa_ID_tb.v"><figcaption><span>simulaciones - testbenches/etapa_ID_tb.v</span><em>clic para ampliar</em></figcaption><pre><code>`timescale 1ns/1ns
+
+// Testbench para Unidad_Control
+module Unidad_Control_tb();
+
+    // registros y cables
+    reg [5:0] op;
+
+    wire       RegDst;
+    wire       Jump;
+    wire       Branch;
+    wire       MemRead;
+    wire       MemtoReg;
+    wire [2:0] ALUOp;
+    wire       MemWrite;
+    wire       ALU_Src;
+    wire       en_BR;
+    wire       ZeroExt;
+
+    integer errores;
+
+    // Instancia del módulo bajo prueba (DUV)
+    Unidad_Control DUV (
+        .op       (op),
+        .RegDst   (RegDst),
+        .Jump     (Jump),
+        .Branch   (Branch),
+        .MemRead  (MemRead),
+        .MemtoReg (MemtoReg),
+        .ALUOp    (ALUOp),
+        .MemWrite (MemWrite),
+        .ALU_Src  (ALU_Src),
+        .en_BR    (en_BR),
+        .ZeroExt  (ZeroExt)
+    );
+
+    // Tarea auxiliar para verificar el vector completo de 12 bits de control
+    // Orden: {RegDst, Jump, Branch, MemRead, MemtoReg, ALUOp[2:0], MemWrite, ALU_Src, en_BR, ZeroExt}
+    task check_ctrl;
+        input [5:0]  opcode;
+        input [11:0] esperado;
+        input [8*10:1] nombre_inst;
+        reg   [11:0] actual;
+        begin
+            op = opcode;
+            #20;
+            actual = {RegDst, Jump, Branch, MemRead, MemtoReg, ALUOp, MemWrite, ALU_Src, en_BR, ZeroExt};
+            if (actual === esperado)
+                $display("[PASS] %s (op=%b) -&gt; Control = %b", nombre_inst, op, actual);
+            else begin
+                $display("[ERROR] %s (op=%b) -&gt; Esperado: %b | Obtenido: %b", nombre_inst, op, esperado, actual);
+                errores = errores + 1;
+            end
+        end
+    endtask
+
+    initial begin
+        $display("=== Iniciando Testbench de Unidad_Control ===");
+        errores = 0;
+        op      = 6'b000000;
+        #20;
+
+        //            opcode      {RegDst, Jump, Branch, MemRead, MemtoReg, ALUOp, MemWrite, ALU_Src, en_BR, ZeroExt}
+        check_ctrl(6'b000000, 12'b1_0_0_0_0_010_0_0_1_0, "Tipo R");
+        check_ctrl(6'b100011, 12'b0_0_0_1_1_000_0_1_1_0, "lw");
+        check_ctrl(6'b101011, 12'b0_0_0_0_0_000_1_1_0_0, "sw");
+        check_ctrl(6'b000100, 12'b0_0_1_0_0_001_0_0_0_0, "beq");
+        check_ctrl(6'b001000, 12'b0_0_0_0_0_000_0_1_1_0, "addi");
+        check_ctrl(6'b001010, 12'b0_0_0_0_0_011_0_1_1_0, "slti");
+        check_ctrl(6'b001100, 12'b0_0_0_0_0_100_0_1_1_1, "andi");
+        check_ctrl(6'b001101, 12'b0_0_0_0_0_101_0_1_1_1, "ori");
+        check_ctrl(6'b000010, 12'b0_1_0_0_0_000_0_0_0_0, "j (Jump)");
+        check_ctrl(6'b111111, 12'b0_0_0_0_0_000_0_0_0_0, "Default");
+
+        if (errores == 0) $display("\n=== TODAS LAS PRUEBAS DE Unidad_Control PASARON ===");
+        else              $display("\n=== %0d ERROR(ES) EN Unidad_Control ===", errores);
+        $stop;
+    end
+
+endmodule
+
+
+// Testbench para Sign_Ext
+module Sign_Ext_tb();
+
+
+    // registros y cables
+    reg  [15:0] Immediate;
+    reg         ZeroExt;
+
+    wire [31:0] Immediate_Ext;
+
+    integer errores;
+
+    Sign_Ext DUV (
+        .Immediate     (Immediate),
+        .ZeroExt       (ZeroExt),
+        .Immediate_Ext (Immediate_Ext)
+    );
+
+    task check_ext;
+        input [15:0]   imm_in;
+        input          zext_in;
+        input [31:0]   esperado;
+        input [8*18:1] descripcion;
+        begin
+            Immediate = imm_in;
+            ZeroExt   = zext_in;
+            #20;
+            if (Immediate_Ext === esperado)
+                $display("[PASS] %s: In=0x%h, ZeroExt=%b -&gt; Out=0x%h",
+                         descripcion, Immediate, ZeroExt, Immediate_Ext);
+            else begin
+                $display("[ERROR] %s: In=0x%h, ZeroExt=%b -&gt; Esperado: 0x%h | Obtenido: 0x%h",
+                         descripcion, Immediate, ZeroExt, esperado, Immediate_Ext);
+                errores = errores + 1;
+            end
+        end
+    endtask
+
+    initial begin
+        $display("=== Iniciando Testbench de Sign_Ext ===");
+        errores = 0;
+
+        // Extensión con signo (ZeroExt = 0): addi, slti, lw, sw, beq
+        check_ext(16'h0000, 1'b0, 32'h0000_0000, "SignExt: Cero");
+        check_ext(16'h0019, 1'b0, 32'h0000_0019, "SignExt: +25");
+        check_ext(16'h7FFF, 1'b0, 32'h0000_7FFF, "SignExt: +32767");
+        check_ext(16'hFFFF, 1'b0, 32'hFFFF_FFFF, "SignExt: -1");
+        check_ext(16'hFFF0, 1'b0, 32'hFFFF_FFF0, "SignExt: -16");
+        check_ext(16'h8000, 1'b0, 32'hFFFF_8000, "SignExt: -32768");
+
+        // Extensión con ceros (ZeroExt = 1): andi, ori (bit 15 en 1)
+        check_ext(16'h8001, 1'b1, 32'h0000_8001, "ZeroExt: 0x8001");
+        check_ext(16'hFFFF, 1'b1, 32'h0000_FFFF, "ZeroExt: 0xFFFF");
+
+        if (errores == 0) $display("\n=== TODAS LAS PRUEBAS DE Sign_Ext PASARON ===");
+        else              $display("\n=== %0d ERROR(ES) EN Sign_Ext ===", errores);
+        $stop;
+    end
+
+endmodule
+
+
+// Testbench para Banco_Registros
+module Banco_Registros_tb();
+
+    // Cables y registros
+    reg         clk;
+    reg         reset;
+    reg         RegWrite;
+    reg  [25:21] read_reg_1;
+    reg  [20:16] read_reg_2;
+    reg  [4:0]  write_reg;
+    reg  [31:0] write_data;
+
+    wire [31:0] read_data_1;
+    wire [31:0] read_data_2;
+
+    // Instancia del módulo bajo prueba
+    Banco_Registros DUV (
+        .clk         (clk),
+        .reset       (reset),
+        .RegWrite    (RegWrite),
+        .read_reg_1  (read_reg_1),
+        .read_reg_2  (read_reg_2),
+        .write_reg   (write_reg),
+        .write_data  (write_data),
+        .read_data_1 (read_data_1),
+        .read_data_2 (read_data_2)
+    );
+
+    // Generador de reloj: periodo = 100 ns (flanco de subida en 50, 150, 250...)
+    always #50 clk = ~clk;
+
+    initial begin
+        $display("=== Iniciando Testbench de Banco_Registros ===");
+        clk        = 1'b0;
+        reset      = 1'b1;
+        RegWrite   = 1'b0;
+        read_reg_1 = 5'd0;
+        read_reg_2 = 5'd0;
+        write_reg  = 5'd0;
+        write_data = 32'd0;
+
+        // 1. Mantener reset activo durante 1 ciclo
+        #100;
+        reset = 1'b0;
+        $display("[INFO] Reset liberado.");
+
+        // 2. Escribir 0x000000AA en $t0 (registro 8)
+        @(negedge clk);
+        RegWrite   = 1'b1;
+        write_reg  = 5'd8;
+        write_data = 32'h0000_00AA;
+        @(posedge clk); #1; // Esperar flanco de subida + 1ns de propagación
+
+        // 3. Escribir 0x12345678 en $t1 (registro 9)
+        @(negedge clk);
+        write_reg  = 5'd9;
+        write_data = 32'h1234_5678;
+        @(posedge clk); #1;
+
+        // 4. Lectura asíncrona simultánea de $t0 (8) y $t1 (9)
+        RegWrite   = 1'b0;
+        read_reg_1 = 5'd8;
+        read_reg_2 = 5'd9;
+        #20;
+        if (read_data_1 === 32'h0000_00AA &amp;&amp; read_data_2 === 32'h1234_5678)
+            $display("[PASS] Lectura doble ($t0=0x%h, $t1=0x%h)", read_data_1, read_data_2);
+        else
+            $display("[ERROR] Lectura doble -&gt; Esperado: 0x000000AA y 0x12345678 | Obtenido: 0x%h y 0x%h", read_data_1, read_data_2);
+
+        // 5. Intentar sobrescribir $t0 (8) con RegWrite = 0 (debe bloquearse)
+        @(negedge clk);
+        RegWrite   = 1'b0;
+        write_reg  = 5'd8;
+        write_data = 32'hDEAD_BEEF;
+        @(posedge clk); #1;
+        if (read_data_1 === 32'h0000_00AA)
+            $display("[PASS] Bloqueo con RegWrite=0 ($t0 mantiene 0x%h)", read_data_1);
+        else
+            $display("[ERROR] Se escribio en $t0 con RegWrite=0 -&gt; Obtenido: 0x%h", read_data_1);
+
+        // 6. Intentar escribir en $zero (registro 0) con RegWrite = 1 (debe ignorarse)
+        @(negedge clk);
+        RegWrite   = 1'b1;
+        write_reg  = 5'd0;
+        write_data = 32'hFFFF_FFFF;
+        @(posedge clk); #1;
+        RegWrite   = 1'b0;
+        read_reg_1 = 5'd0;
+        #20;
+        if (read_data_1 === 32'h0000_0000)
+            $display("[PASS] Proteccion de $zero (reg[0] = 0x%h)", read_data_1);
+        else
+            $display("[ERROR] $zero fue modificado -&gt; Obtenido: 0x%h", read_data_1);
+
+        // 7. Reset en caliente para comprobar que borra todo
+        reset      = 1'b1;
+        read_reg_1 = 5'd8;
+        read_reg_2 = 5'd9;
+        #50;
+        if (read_data_1 === 32'h0000_0000 &amp;&amp; read_data_2 === 32'h0000_0000)
+            $display("[PASS] Reset limpia registros ($t0=0x%h, $t1=0x%h)", read_data_1, read_data_2);
+        else
+            $display("[ERROR] Reset no limpio registros -&gt; Obtenido: 0x%h y 0x%h", read_data_1, read_data_2);
+
+        #50;
+        $display("=== Fin de simulacion Banco_Registros ===");
+        $stop;
+    end
+
+endmodule
+
+
+// Testbench para etapa_ID
+module etapa_ID_tb();
+
+    // Cables y Registros
+    reg         clk;
+    reg         reset;
+    reg  [31:0] instruccion;
+    reg  [31:0] pc_mas_4;
+    reg  [31:0] dato_escribir;
+    reg         reg_write_in;
+
+    wire [31:0] dato_1;
+    wire [31:0] dato_2;
+    wire [31:0] inmediato_ext;
+    wire [31:0] dir_jump;
+
+    // Salidas de control
+    wire        RegDst;
+    wire        Jump;
+    wire        Branch;
+    wire        MemRead;
+    wire        MemtoReg;
+    wire [2:0]  ALUOp;
+    wire        MemWrite;
+    wire        ALUSrc;
+    wire        RegWrite;
+
+    integer errores;
+
+    etapa_ID DUV (
+        .clk           (clk),
+        .reset         (reset),
+        .instruccion   (instruccion),
+        .pc_mas_4      (pc_mas_4),
+        .dato_escribir (dato_escribir),
+        .reg_write_in  (reg_write_in),
+        .dato_1        (dato_1),
+        .dato_2        (dato_2),
+        .inmediato_ext (inmediato_ext),
+        .dir_jump      (dir_jump),
+        .RegDst        (RegDst),
+        .Jump          (Jump),
+        .Branch        (Branch),
+        .MemRead       (MemRead),
+        .MemtoReg      (MemtoReg),
+        .ALUOp         (ALUOp),
+        .MemWrite      (MemWrite),
+        .ALUSrc        (ALUSrc),
+        .RegWrite      (RegWrite)
+    );
+
+    // Reloj de 10 ns
+    initial clk = 1'b0;
+    always #5 clk = ~clk;
+
+    initial begin
+        $display("=== Iniciando Testbench de etapa_ID ===");
+        errores       = 0;
+        reset         = 1'b1;
+        instruccion   = 32'b0;
+        pc_mas_4      = 32'h1000_0004;
+        dato_escribir = 32'b0;
+        reg_write_in  = 1'b0;
+
+        #12;
+        reset = 1'b0;
+
+        // 1. Tipo I (addi $t0, $zero, -5): RegDst=0 -&gt; escribe en rt ($t0 = reg[8])
+        @(negedge clk);
+        instruccion   = 32'b001000_00000_01000_1111111111111011; // addi $t0, $zero, -5
+        dato_escribir = 32'hFFFF_FFFB; // -5
+        reg_write_in  = RegWrite;
+        #1;
+        if (inmediato_ext !== 32'hFFFF_FFFB || RegDst !== 1'b0 || ALUSrc !== 1'b1 || RegWrite !== 1'b1) begin
+            $display("[ERROR] addi decodificacion/sign-ext -&gt; imm_ext=0x%h", inmediato_ext);
+            errores = errores + 1;
+        end else
+            $display("[PASS] addi decodificacion y Sign_Ext (-5 -&gt; 0x%h)", inmediato_ext);
+        @(posedge clk); #1;
+        reg_write_in = 1'b0;
+
+        // 2. Tipo I con extensión con ceros (ori $t1, $zero, 0x8001 -&gt; reg[9])
+        @(negedge clk);
+        instruccion   = 32'b001101_00000_01001_1000000000000001; // ori $t1, $zero, 0x8001
+        dato_escribir = 32'h0000_8001;
+        reg_write_in  = RegWrite;
+        #1;
+        if (inmediato_ext !== 32'h0000_8001) begin
+            $display("[ERROR] ori ZeroExt -&gt; Esperado: 0x00008001 | Obtenido: 0x%h", inmediato_ext);
+            errores = errores + 1;
+        end else
+            $display("[PASS] ori ZeroExt (0x8001 -&gt; 0x%h)", inmediato_ext);
+        @(posedge clk); #1;
+        reg_write_in = 1'b0;
+
+        // 3. Tipo R (add $t2, $t0, $t1): lee rs=$t0(8) y rt=$t1(9), RegDst=1 -&gt; escribe en rd=$t2(10)
+        @(negedge clk);
+        instruccion   = 32'b000000_01000_01001_01010_00000_100000; // add $t2, $t0, $t1
+        dato_escribir = 32'h0000_7FFC; // -5 + 0x8001
+        reg_write_in  = RegWrite;
+        #1;
+        if (dato_1 !== 32'hFFFF_FFFB || dato_2 !== 32'h0000_8001 || RegDst !== 1'b1 || ALUOp !== 3'b010) begin
+            $display("[ERROR] Tipo R lectura -&gt; dato_1=0x%h, dato_2=0x%h, RegDst=%b", dato_1, dato_2, RegDst);
+            errores = errores + 1;
+        end else
+            $display("[PASS] Tipo R lectura doble ($t0=0x%h, $t1=0x%h) y RegDst=1", dato_1, dato_2);
+        @(posedge clk); #1;
+        reg_write_in = 1'b0;
+
+        // Verificar que se escribió en rd=$t2 (reg[10])
+        if (DUV.u_banco_reg.registros[10] !== 32'h0000_7FFC) begin
+            $display("[ERROR] Escritura en rd ($t2) fallo -&gt; 0x%h", DUV.u_banco_reg.registros[10]);
+            errores = errores + 1;
+        end else
+            $display("[PASS] Escritura en rd ($t2 = 0x%h) exitosa", DUV.u_banco_reg.registros[10]);
+
+        // 4. Protección de $zero (addi $zero, $zero, 99)
+        @(negedge clk);
+        instruccion   = 32'b001000_00000_00000_0000000001100011;
+        dato_escribir = 32'd99;
+        reg_write_in  = RegWrite;
+        @(posedge clk); #1;
+        reg_write_in  = 1'b0;
+        if (dato_1 !== 32'd0) begin
+            $display("[ERROR] $zero fue alterado -&gt; %0d", dato_1);
+            errores = errores + 1;
+        end else
+            $display("[PASS] $zero protegido (mantiene 0)");
+
+        // 5. Cálculo de dirección Jump (j 0x000000E con pc_mas_4 = 0x10000004 -&gt; 0x10000038)
+        instruccion = 32'b000010_00000000000000000000001110;
+        #1;
+        if (Jump !== 1'b1 || dir_jump !== 32'h1000_0038) begin
+            $display("[ERROR] Jump -&gt; Jump=%b, dir_jump=0x%h (Esperado: 0x10000038)", Jump, dir_jump);
+            errores = errores + 1;
+        end else
+            $display("[PASS] Jump -&gt; Jump=1, dir_jump=0x%h", dir_jump);
+
+        if (errores == 0) $display("\n=== TODAS LAS PRUEBAS DE etapa_ID PASARON ===");
+        else              $display("\n=== %0d ERROR(ES) EN etapa_ID ===", errores);
+        $stop;
+    end
+
+endmodule</code></pre></figure></div></div><div class="doc"><h3>Simulación</h3><div class="shots"><figure class="shot" data-zoom="img" data-title="Forma de onda de la etapa ID en ModelSim" tabindex="0" role="button" aria-label="Ampliar: Forma de onda de la etapa ID en ModelSim"><img src="assets/wave_etapaID.png" alt="Forma de onda de la etapa ID en ModelSim" loading="lazy"><figcaption>Forma de onda de la etapa ID en ModelSim</figcaption></figure><figure class="shot" data-zoom="img" data-title="Transcript de la simulación de la etapa ID" tabindex="0" role="button" aria-label="Ampliar: Transcript de la simulación de la etapa ID"><img src="assets/transcript_etapaID.png" alt="Transcript de la simulación de la etapa ID" loading="lazy"><figcaption>Transcript de la simulación de la etapa ID</figcaption></figure></div></div>
+</section>
+<!-- ===== FIN ID ===== -->
+
+
+<!-- ===== INICIO EX ===== -->
 <section id="ex" class="mod ex">
   <h2>Etapa EX</h2>
-  <p class="who">Responsable: <mark>[Nombre]</mark></p>
-  <p>La ALU realiza la operación y <code>ALU_Control</code> la elige a partir de <code>ALUOp</code> y del campo <code>funct</code>.</p>
+  <p class="who">Responsable: Xavier Alejandro Rodríguez Ramírez</p>
+  <p>La ALU realiza la operación, <code>ALU_Control</code> la elige a partir de <code>ALUOp</code> y <code>funct</code>, y se calcula la dirección de salto de <code>beq</code>.</p>
   <p class="chips"><code>MIPSALU</code><code>ALU_Control</code></p>
-  <div class="slots">
-    <div class="slot"><h3>Descripción</h3><p>[Explica cómo funciona el módulo, sus entradas y salidas.]</p></div>
-    <div class="slot"><h3>Código</h3><pre><code>// [Pega aquí el código Verilog]</code></pre></div>
-    <div class="slot"><h3>Simulación</h3><div class="shot">[Captura de Wave: &lt;img src="assets/ex-wave.png" alt="..."&gt;]</div></div>
-  </div>
-</section>
-<!-- ===== FIN ETAPA EX ===== -->
+<div class="doc"><h3>Descripción</h3><p>En la etapa EX (Execute), <code>ALU_Control</code> recibe <code>ALUOp</code> y, en las instrucciones tipo R, también <code>funct</code>. Con esas señales selecciona la operación de la ALU y produce <code>alu_ctrl</code>: suma (0010), resta (0110), AND (0000), OR (0001) o comparación menor que (0111, SLT). Por ejemplo, <code>beq</code> selecciona una resta para comparar los operandos.</p><p>El primer operando de la ALU es <code>dato_1</code>. El multiplexor controlado por <code>ALUSrc</code> elige el segundo: con ALUSrc = 0 usa <code>dato_2</code> (operaciones entre registros) y con ALUSrc = 1 usa <code>inmediato_ext</code> (operaciones con inmediato, como <code>addi</code>).</p><p>La ALU ejecuta la operación indicada por <code>alu_ctrl</code> y entrega <code>alu_resultado</code>. La bandera <code>Zero</code> vale 1 cuando ese resultado es cero: en un <code>beq</code>, la resta produce cero si ambos operandos son iguales, y Zero sirve para decidir si se toma el salto. La etapa también calcula la dirección de salto por separado: desplaza el inmediato dos bits a la izquierda y lo suma a <code>pc_mas_4</code>.</p><h4>Selección y operación</h4><div class="tw"><table class="t"><thead><tr><th>Parte</th><th>Señal o entrada</th><th>Ancho</th><th>Qué hace</th></tr></thead><tbody><tr><td>Control de la ALU</td><td><code>ALUOp</code></td><td>3 bits</td><td>Indica la clase de operación. ALU_Control la interpreta para generar el código que necesita la ALU.</td></tr><tr><td>Control de instrucciones tipo R</td><td><code>funct</code></td><td>6 bits</td><td>Cuando ALUOp indica tipo R, este campo especifica la operación (add, sub, and, or, slt).</td></tr><tr><td>Código de operación</td><td><code>alu_ctrl</code></td><td>4 bits</td><td>Salida de ALU_Control. Le indica a MIPSALU qué operación realizar.</td></tr><tr><td>Primer operando</td><td><code>dato_1</code></td><td>32 bits</td><td>Se conecta directamente a la entrada A de MIPSALU. Normalmente proviene de un registro.</td></tr><tr><td>Selección del segundo operando</td><td><code>ALUSrc</code></td><td>1 bit</td><td>Controla el multiplexor: con 0 selecciona dato_2; con 1, inmediato_ext.</td></tr><tr><td>Segundo operando</td><td><code>mux3_out</code></td><td>32 bits</td><td>Salida del multiplexor Mux3; se conecta a la entrada B de MIPSALU.</td></tr><tr><td>Resultado de la ALU</td><td><code>alu_resultado</code></td><td>32 bits</td><td>Resultado de la operación aritmética o lógica.</td></tr><tr><td>Bandera de comparación</td><td><code>Zero</code></td><td>1 bit</td><td>Vale 1 cuando el resultado de la ALU es 0. En un beq indica que los operandos son iguales.</td></tr><tr><td>Desplazamiento de salto</td><td><code>inmediato_shifted</code></td><td>32 bits</td><td>ShiftLeft2 desplaza el inmediato dos bits a la izquierda (multiplicarlo por 4).</td></tr><tr><td>Dirección de salto</td><td><code>dir_branch</code></td><td>32 bits</td><td>Adder32 suma el inmediato desplazado a pc_mas_4 para calcular el destino del branch.</td></tr></tbody></table></div></div><div class="doc"><h3>Código</h3><div class="codes"><figure class="code" data-zoom="code" data-title="etapas/etapa_EX.v" tabindex="0" role="button" aria-label="Ampliar etapas/etapa_EX.v"><figcaption><span>etapas/etapa_EX.v</span><em>clic para ampliar</em></figcaption><pre><code>module ALU_Control (
+    input  wire [2:0] ALUOp,
+    input  wire [5:0] funct,
+    output reg  [3:0] alu_ctrl
+);
 
-<!-- ===== INICIO ETAPA MEM ===== -->
+    always @(*) begin
+        case (ALUOp)
+            3'b000: alu_ctrl = 4'b0010; // ADD (lw, sw, addi)
+            3'b001: alu_ctrl = 4'b0110; // SUB (beq)
+            3'b011: alu_ctrl = 4'b0111; // SLT (slti)
+            3'b100: alu_ctrl = 4'b0000; // AND (andi)
+            3'b101: alu_ctrl = 4'b0001; // OR  (ori)
+
+            3'b010: begin // Tipo R: depende de funct
+                case (funct)
+                    6'b100000: alu_ctrl = 4'b0010; // add
+                    6'b100010: alu_ctrl = 4'b0110; // sub
+                    6'b100100: alu_ctrl = 4'b0000; // and
+                    6'b100101: alu_ctrl = 4'b0001; // or
+                    6'b101010: alu_ctrl = 4'b0111; // slt
+                    default:   alu_ctrl = 4'b0010;
+                endcase
+            end
+
+            default: alu_ctrl = 4'b0010;
+        endcase
+    end
+
+endmodule
+
+// Shift Left 2 de 32 bits
+module ShiftLeft2 (
+    input  wire [31:0] A,
+    output wire [31:0] Salida
+);
+    assign Salida = {A[29:0], 2'b00};
+endmodule
+
+// Sumador de 32 bits (para Branch)
+module Adder32 (
+    input  wire [31:0] A,
+    input  wire [31:0] B,
+    output wire [31:0] Suma
+);
+    assign Suma = A + B;
+endmodule
+
+// ------------------------- Etapa EX -----------------------------------------------------
+
+module etapa_EX (
+    input  wire [2:0]  ALUOp,
+    input  wire        ALUSrc,
+    input  wire [31:0] pc_mas_4,
+    input  wire [31:0] dato_1,
+    input  wire [31:0] dato_2,
+    input  wire [31:0] inmediato_ext,
+    input  wire [5:0]  funct,        
+
+    output wire [31:0] dir_branch,   // Dirección destino del Branch (PC + 4 + imm*4)
+    output wire [31:0] alu_resultado,     // Resultado de 32 bits de MIPSALU
+    output wire zero                  // Bandera Zero de MIPSALU
+);
+
+// --- Cables necesarios para esta etapa ---
+wire [3:0]  alu_ctrl;        // Salida de 4 bits de ALU_Control
+wire [31:0] mux3_out;        // Salida de Mux3 (segundo operando de la ALU)
+wire [31:0] inmediato_shifted;     // Salida del Shift Left 2
+
+// --- Instancias --------
+
+// 1. Instancia de ALU_Control
+ALU_Control u_alu_control (
+     .ALUOp    (ALUOp),        // [2:0] desde Unidad de Control
+     .funct    (funct),   // [5:0] desde Memoria de Instrucciones
+     .alu_ctrl (alu_ctrl)      // [2:0] hacia MIPSALU
+);
+
+// 2. Instancia de Mux3 (32 bits): elige entre dato_2 (0) e inmediato_ext (1)
+mux2_1 #(.WIDTH(32)) Mux3 (
+     .A (dato_2),
+     .B (inmediato_ext),
+     .sel (ALUSrc),
+     .Salida (mux3_out)
+);
+
+// 3. Shift Left 2 (32 bits) + Adder con pc_mas_4 para Branch
+ShiftLeft2 u_shift_branch (
+     .A  (inmediato_ext),
+     .Salida (inmediato_shifted)
+);
+
+Adder32 u_adder_branch (
+     .A   (pc_mas_4),
+     .B   (inmediato_shifted),
+     .Suma (dir_branch)
+);
+
+// 4. Instancia de MIPSALU
+MIPSALU u_alu (
+     .A            (dato_1),            // Operando A (desde Banco de Registros)
+     .B            (mux3_out),       // Operando B (desde Mux3)
+     .ALUctl          (alu_ctrl),       // Código de operación de 4 bits
+     .ALUOut    (alu_resultado),     // Resultado de 32 bits
+     .Zero    (zero)              // Bandera Zero
+    );
+
+endmodule
+</code></pre></figure><figure class="code" data-zoom="code" data-title="componentes/MIPSALU.v" tabindex="0" role="button" aria-label="Ampliar componentes/MIPSALU.v"><figcaption><span>componentes/MIPSALU.v</span><em>clic para ampliar</em></figcaption><pre><code>
+module MIPSALU(
+	input [3:0]ALUctl,
+	input [31:0]A,
+	input [31:0]B,
+	output reg [31:0]ALUOut,
+	output Zero	
+);
+
+assign Zero = (ALUOut==0);
+always @*
+	begin
+		case(ALUctl)
+			4'd0: ALUOut    = A &amp; B;
+			4'd1: ALUOut    = A | B;
+			4'd2: ALUOut    = A + B;
+			4'd6: ALUOut    = A - B;
+			4'd7: ALUOut    = $signed(A)&lt;$signed(B)?1:0;
+			4'd12: ALUOut   = ~(A | B);
+			default: ALUOut = 0;
+		endcase
+	end
+
+endmodule  </code></pre></figure><figure class="code" data-zoom="code" data-title="simulaciones - testbenches/etapa_EX_tb.v" tabindex="0" role="button" aria-label="Ampliar simulaciones - testbenches/etapa_EX_tb.v"><figcaption><span>simulaciones - testbenches/etapa_EX_tb.v</span><em>clic para ampliar</em></figcaption><pre><code>`timescale 1ns / 1ns
+
+// Testbench para ALU_Control
+module ALU_Control_tb();
+
+    // Registros y cables
+    reg  [2:0] ALUOp;
+    reg  [5:0] funct;
+
+    wire [3:0] alu_ctrl;
+
+    // Instancia del módulo bajo prueba
+    ALU_Control DUV (
+        .ALUOp    (ALUOp),
+        .funct    (funct),
+        .alu_ctrl (alu_ctrl)
+    );
+
+    task check_alu_ctrl;
+        input [2:0]    op_in;
+        input [5:0]    funct_in;
+        input [3:0]    esperado;
+        input [8*14:1] nombre;
+        begin
+            ALUOp = op_in;
+            funct = funct_in;
+            #100;
+            if (alu_ctrl === esperado)
+                $display("[PASS] %s (ALUOp=%b, funct=%b) -&gt; alu_ctrl=%b", nombre, ALUOp, funct, alu_ctrl);
+            else
+                $display("[ERROR] %s (ALUOp=%b, funct=%b) -&gt; Esperado: %b | Obtenido: %b", nombre, ALUOp, funct, esperado, alu_ctrl);
+        end
+    endtask
+
+    initial begin
+        $display("=== Iniciando Testbench de ALU_Control ===");
+        ALUOp = 3'b000;
+        funct = 6'b000000;
+        #100;
+
+        // Operaciones dictadas por ALUOp (no importa funct)
+        check_alu_ctrl(3'b000, 6'bxxxxxx, 4'b0010, "lw/sw/addi");
+        check_alu_ctrl(3'b001, 6'bxxxxxx, 4'b0110, "beq (SUB)");
+        check_alu_ctrl(3'b011, 6'bxxxxxx, 4'b0111, "slti (SLT)");
+        check_alu_ctrl(3'b100, 6'bxxxxxx, 4'b0000, "andi (AND)");
+        check_alu_ctrl(3'b101, 6'bxxxxxx, 4'b0001, "ori (OR)");
+
+        // Operaciones Tipo R (ALUOp = 010 + funct)
+        check_alu_ctrl(3'b010, 6'b100000, 4'b0010, "R: add");
+        check_alu_ctrl(3'b010, 6'b100010, 4'b0110, "R: sub");
+        check_alu_ctrl(3'b010, 6'b100100, 4'b0000, "R: and");
+        check_alu_ctrl(3'b010, 6'b100101, 4'b0001, "R: or");
+        check_alu_ctrl(3'b010, 6'b101010, 4'b0111, "R: slt");
+
+        $display("=== Fin de simulacion ALU_Control ===");
+        $stop;
+    end
+
+endmodule
+
+// Testbench para MIPSALU
+module MIPSALU_tb();
+
+    // Registros y cables
+    reg  [3:0]  ALUctl;
+    reg  [31:0] A;
+    reg  [31:0] B;
+
+    wire [31:0] ALUOut;
+    wire        Zero;
+
+    // Instancia del módulo bajo prueba
+    MIPSALU DUV (
+        .ALUctl (ALUctl),
+        .A      (A),
+        .B      (B),
+        .ALUOut (ALUOut),
+        .Zero   (Zero)
+    );
+
+    task check_alu;
+        input [3:0]    ctl;
+        input [31:0]   in_a;
+        input [31:0]   in_b;
+        input [31:0]   exp_out;
+        input          exp_zero;
+        input [8*14:1] nombre;
+        begin
+            ALUctl = ctl;
+            A      = in_a;
+            B      = in_b;
+            #100;
+            if (ALUOut === exp_out &amp;&amp; Zero === exp_zero)
+                $display("[PASS] %s -&gt; ALUOut=0x%h | Zero=%b", nombre, ALUOut, Zero);
+            else
+                $display("[ERROR] %s -&gt; Esperado: 0x%h (Z=%b) | Obtenido: 0x%h (Z=%b)",
+                         nombre, exp_out, exp_zero, ALUOut, Zero);
+        end
+    endtask
+
+    initial begin
+        $display("=== Iniciando Testbench de MIPSALU ===");
+        ALUctl = 4'd0;
+        A      = 32'd0;
+        B      = 32'd0;
+        #100;
+
+        //        ALUctl   A              B              ALUOut         Zero  Nombre
+        check_alu(4'd0,    32'h0000_00FF, 32'h0000_0F0F, 32'h0000_000F, 1'b0, "AND");
+        check_alu(4'd1,    32'h0000_00F0, 32'h0000_000F, 32'h0000_00FF, 1'b0, "OR");
+        check_alu(4'd2,    32'd15,        32'd25,        32'd40,        1'b0, "ADD");
+        check_alu(4'd6,    32'd30,        32'd10,        32'd20,        1'b0, "SUB != 0");
+        check_alu(4'd6,    32'd50,        32'd50,        32'd0,         1'b1, "SUB == 0 (Z=1)");
+        check_alu(4'd7,    32'd5,         32'd10,        32'd1,         1'b0, "SLT (A &lt; B)");
+        check_alu(4'd7,    32'd10,        32'd5,         32'd0,         1'b1, "SLT (A &gt; B)");
+        check_alu(4'd12,   32'h0000_0000, 32'h0000_0000, 32'hFFFF_FFFF, 1'b0, "NOR");
+        check_alu(4'd15,   32'd99,        32'd88,        32'd0,         1'b1, "Default");
+
+        $display("=== Fin de simulacion MIPSALU ===");
+        $stop;
+    end
+
+endmodule
+
+// Testbench para etapa_EX
+module etapa_EX_tb;
+
+    // Registros y cables
+    reg  [2:0]  ALUOp;
+    reg         ALUSrc;
+    reg  [31:0] pc_mas_4;
+    reg  [31:0] dato_1;
+    reg  [31:0] dato_2;
+    reg  [31:0] inmediato_ext;
+    reg  [5:0]  funct;
+
+    wire [31:0] dir_branch;
+    wire [31:0] alu_resultado;
+    wire        zero;
+
+    integer errores;
+
+    etapa_EX DUV (
+        .ALUOp         (ALUOp),
+        .ALUSrc        (ALUSrc),
+        .pc_mas_4      (pc_mas_4),
+        .dato_1        (dato_1),
+        .dato_2        (dato_2),
+        .inmediato_ext (inmediato_ext),
+        .funct         (funct),
+        .dir_branch    (dir_branch),
+        .alu_resultado (alu_resultado),
+        .zero          (zero)
+    );
+
+    task check_ex;
+        input [2:0]    op_in;
+        input          src_in;
+        input [31:0]   pc4_in;
+        input [31:0]   d1_in;
+        input [31:0]   d2_in;
+        input [31:0]   imm_in;
+        input [5:0]    fn_in;
+        input [31:0]   exp_alu;
+        input          exp_z;
+        input [31:0]   exp_br;
+        input [8*16:1] nombre;
+        begin
+            ALUOp         = op_in;
+            ALUSrc        = src_in;
+            pc_mas_4      = pc4_in;
+            dato_1        = d1_in;
+            dato_2        = d2_in;
+            inmediato_ext = imm_in;
+            funct         = fn_in;
+            #20;
+            if (alu_resultado === exp_alu &amp;&amp; zero === exp_z &amp;&amp; dir_branch === exp_br)
+                $display("[PASS] %s -&gt; ALU=0x%h | Z=%b | dir_branch=0x%h",
+                         nombre, alu_resultado, zero, dir_branch);
+            else begin
+                $display("[ERROR] %s -&gt; Esperado: ALU=0x%h, Z=%b, BR=0x%h | Obtenido: ALU=0x%h, Z=%b, BR=0x%h",
+                         nombre, exp_alu, exp_z, exp_br, alu_resultado, zero, dir_branch);
+                errores = errores + 1;
+            end
+        end
+    endtask
+
+    initial begin
+        $display("=== Iniciando Testbench de etapa_EX ===");
+        errores = 0;
+
+        // 1. Tipo R: add (ALUSrc=0 elige dato_2, ALUOp=010, funct=100000)
+        check_ex(3'b010, 1'b0, 32'h0000_0008, 32'd10, 32'd25, 32'd4, 6'b100000,
+                 32'd35, 1'b0, 32'h0000_0018, "R: add");
+
+        // 2. Tipo R: sub (ALUSrc=0, ALUOp=010, funct=100010)
+        check_ex(3'b010, 1'b0, 32'h0000_000C, 32'd30, 32'd12, 32'd0, 6'b100010,
+                 32'd18, 1'b0, 32'h0000_000C, "R: sub");
+
+        // 3. Tipo R: slt con signo (-5 &lt; 10 -&gt; 1)
+        check_ex(3'b010, 1'b0, 32'h0000_0010, -32'sd5, 32'sd10, 32'd0, 6'b101010,
+                 32'd1, 1'b0, 32'h0000_0010, "R: slt (-5 &lt; 10)");
+
+        // 4. Tipo R: AND (ALUOp=010, funct=100100)
+        check_ex(3'b010, 1'b0, 32'h0000_0008, 32'h0000_00FF, 32'h0000_0F0F,
+                 32'd0, 6'b100100, 32'h0000_000F, 1'b0, 32'h0000_0008, "R: and");
+
+        // 5. Tipo R: OR (ALUOp=010, funct=100101)
+        check_ex(3'b010, 1'b0, 32'h0000_000C, 32'h0000_00F0, 32'h0000_000F,
+                 32'd0, 6'b100101, 32'h0000_00FF, 1'b0, 32'h0000_000C, "R: or");
+
+        // 6. Tipo I: lw/sw/addi (ALUSrc=1 elige inmediato_ext, ALUOp=000 -&gt; suma)
+        check_ex(3'b000, 1'b1, 32'h0000_0014, 32'd100, 32'd999, 32'd16, 6'bxxxxxx,
+                 32'd116, 1'b0, 32'h0000_0054, "I: lw/sw/addi");
+
+        // 7. Tipo I: ori con inmediato alto (ALUSrc=1, ALUOp=101)
+        check_ex(3'b101, 1'b1, 32'h0000_0018, 32'h0000_00F0, 32'd0, 32'h0000_8001, 6'bxxxxxx,
+                 32'h0000_80F1, 1'b0, 32'h0002_001C, "I: ori");
+
+        // 8. Tipo I: andi (ALUSrc=1, ALUOp=100)
+        check_ex(3'b100, 1'b1, 32'h0000_001C, 32'h0000_800F, 32'd0, 32'h0000_8001, 6'bxxxxxx,
+                 32'h0000_8001, 1'b0, 32'h0002_0020, "I: andi");
+
+        // 9. Tipo I: beq tomado (dato_1 == dato_2 -&gt; Z=1, dir_branch = 0x20 + (3 &lt;&lt; 2) = 0x2C)
+        check_ex(3'b001, 1'b0, 32'h0000_0020, 32'd42, 32'd42, 32'd3, 6'bxxxxxx,
+                 32'd0, 1'b1, 32'h0000_002C, "I: beq tomado");
+
+        // 10. Tipo I: beq hacia atrás con inmediato negativo (-2 -&gt; -8 bytes: 0x20 - 8 = 0x18)
+        check_ex(3'b001, 1'b0, 32'h0000_0020, 32'd7, 32'd7, -32'sd2, 6'bxxxxxx,
+                 32'd0, 1'b1, 32'h0000_0018, "I: beq atras");
+
+        if (errores == 0) $display("\n=== TODAS LAS PRUEBAS DE etapa_EX PASARON ===");
+        else              $display("\n=== %0d ERROR(ES) EN etapa_EX ===", errores);
+        $stop;
+    end
+
+endmodule</code></pre></figure></div></div><div class="doc"><h3>Simulación</h3><div class="shots"><figure class="shot" data-zoom="img" data-title="Forma de onda de la etapa EX en ModelSim" tabindex="0" role="button" aria-label="Ampliar: Forma de onda de la etapa EX en ModelSim"><img src="assets/Captura%20de%20simulacion%20de%20la%20etapa%20EX.png" alt="Forma de onda de la etapa EX en ModelSim" loading="lazy"><figcaption>Forma de onda de la etapa EX en ModelSim</figcaption></figure><figure class="shot" data-zoom="img" data-title="Transcript de la simulación de la etapa EX" tabindex="0" role="button" aria-label="Ampliar: Transcript de la simulación de la etapa EX"><img src="assets/Captura%20de%20Transcript%20de%20la%20etapa%20EX.png" alt="Transcript de la simulación de la etapa EX" loading="lazy"><figcaption>Transcript de la simulación de la etapa EX</figcaption></figure></div></div>
+</section>
+<!-- ===== FIN EX ===== -->
+
+
+<!-- ===== INICIO MEM ===== -->
 <section id="mem" class="mod mem">
   <h2>Etapa MEM</h2>
-  <p class="who">Responsable: <mark>[Nombre]</mark></p>
+  <p class="who">Responsable: Angel Isaac Vazquez Romero</p>
   <p><code>Memoria_Datos</code> guarda (<code>sw</code>) o lee (<code>lw</code>) una palabra de 32 bits en la dirección que calcula la ALU.</p>
   <p class="chips"><code>etapa_MEM</code><code>Memoria_Datos</code></p>
-  <div class="slots">
-    <div class="slot"><h3>Descripción</h3><p>[Explica cómo funciona el módulo, sus entradas y salidas.]</p></div>
-    <div class="slot"><h3>Código</h3><pre><code>// [Pega aquí el código Verilog]</code></pre></div>
-    <div class="slot"><h3>Simulación</h3><div class="shot">[Captura de Wave: &lt;img src="assets/mem-wave.png" alt="..."&gt;]</div></div>
-  </div>
-</section>
-<!-- ===== FIN ETAPA MEM ===== -->
+<div class="doc"><h3>Descripción</h3><p>En la etapa MEM (Memory Access) se procesa la lectura y escritura en la memoria de datos para las instrucciones de acceso, y se determina además la evaluación de los saltos condicionales (<code>beq</code>).</p><ul><li><b>Direccionamiento de palabra (<code>Address_In</code>):</b> la ALU calcula la dirección efectiva en bytes; <code>Memoria_Datos</code>, de 32 bits por palabra, selecciona el rango <code>[ADDR_BITS+1:2]</code> y omite los 2 bits inferiores (<code>[1:0]</code>) asociados al alineamiento.</li><li><b>Escritura síncrona (<code>sw</code>, MemWrite = 1):</b> en el borde de subida de <code>CLK</code> con MemWrite habilitado, <code>Data_In</code> se almacena en <code>mem[addr]</code>. Si MemWrite vale 0, la memoria conserva su estado.</li><li><b>Lectura combinacional (<code>lw</code>, MemRead = 1):</b> <code>Data_Out</code> recupera sin reloj la palabra de <code>mem[addr]</code> y la envía a WB. Con MemRead = 0, el bus se limpia con <code>32'b0</code> para no traspasar información no deseada.</li><li><b>Salto condicional (<code>Branch &amp; zero</code>):</b> <code>pc_src</code> vale 1 cuando Branch = 1 y la bandera zero de la ALU es 1; en caso contrario vale 0 y el flujo sigue normal.</li></ul></div><div class="doc"><h3>Código</h3><div class="codes"><figure class="code" data-zoom="code" data-title="etapas/etapa_MEM.v" tabindex="0" role="button" aria-label="Ampliar etapas/etapa_MEM.v"><figcaption><span>etapas/etapa_MEM.v</span><em>clic para ampliar</em></figcaption><pre><code>
+module Memoria_Datos #(
+    parameter ADDR_BITS = 8                 // 2^8 = 256 palabras de 32 bits
+)(
+    input  wire        CLK,
+    input  wire        MemWrite,            // 1 = sw
+    input  wire        MemRead,             // 1 = lw
+    input  wire [31:0] Address_In,          // direccion (viene de la ALU)
+    input  wire [31:0] Data_In,             // dato a guardar (viene de registros)
+    output wire [31:0] Data_Out             // dato leido (hacia etapa_WB)
+);
 
-<!-- ===== INICIO ETAPA WB Y MULTIPLEXORES ===== -->
+    // Arreglo de memoria: 2^ADDR_BITS palabras de 32 bits
+    reg [31:0] mem [0:(1 &lt;&lt; ADDR_BITS) - 1];
+
+    // Solo se usan los bits bajos de la direccion
+    wire [ADDR_BITS-1:0] addr = Address_In[ADDR_BITS+1:2];
+
+    // Inicializar en 0 para evitar 'X' en simulacion
+    integer i;
+    initial begin
+        for (i = 0; i &lt; (1 &lt;&lt; ADDR_BITS); i = i + 1)
+            mem[i] = 32'b0;
+    end
+
+    // Escritura sincrona (sw)
+    always @(posedge CLK) begin
+        if (MemWrite)
+            mem[addr] &lt;= Data_In;
+    end
+
+    // Lectura (lw): si MemRead == 0 la salida queda en 0
+    assign Data_Out = MemRead ? mem[addr] : 32'b0;
+
+endmodule
+
+
+//==============================================================================
+// etapa_MEM
+// Etapa de acceso a memoria del datapath. Encapsula e instancia Memoria_Datos
+// y entrega el dato leido a etapa_WB.
+//==============================================================================
+module etapa_MEM (
+    input  wire        CLK,
+    input  wire        MemRead,
+    input  wire        MemWrite,
+    input  wire        Branch,
+    input  wire        zero,
+    input  wire [31:0] Address_In,          // resultado de la ALU
+    input  wire [31:0] Data_In,             // dato del registro a escribir (sw)
+    output wire [31:0] Data_Out,            // dato leido -&gt; etapa_WB
+    output wire        pc_src
+);
+
+    assign pc_src = Branch &amp; zero;
+
+    Memoria_Datos mem_datos (
+        .CLK        (CLK),
+        .MemWrite   (MemWrite),
+        .MemRead    (MemRead),
+        .Address_In (Address_In),
+        .Data_In    (Data_In),
+        .Data_Out   (Data_Out)
+    );
+
+endmodule
+</code></pre></figure><figure class="code" data-zoom="code" data-title="simulaciones - testbenches/etapa_MEM_tb.v" tabindex="0" role="button" aria-label="Ampliar simulaciones - testbenches/etapa_MEM_tb.v"><figcaption><span>simulaciones - testbenches/etapa_MEM_tb.v</span><em>clic para ampliar</em></figcaption><pre><code>`timescale 1ns / 1ns
+
+module etapa_MEM_tb;
+
+    reg         Branch;
+    reg         zero;
+    reg         CLK;
+    reg         MemRead;
+    reg         MemWrite;
+    reg  [31:0] Address_In;
+    reg  [31:0] Data_In;
+    wire [31:0] Data_Out;
+    wire        pc_src;
+
+    integer errores;
+
+    etapa_MEM DUV (
+        .Branch     (Branch),
+        .zero       (zero),
+        .CLK        (CLK),
+        .MemRead    (MemRead),
+        .MemWrite   (MemWrite),
+        .Address_In (Address_In),
+        .Data_In    (Data_In),
+        .Data_Out   (Data_Out),
+        .pc_src     (pc_src)
+    );
+
+    // Reloj de 100 ns
+    initial CLK = 0;
+    always #50 CLK = ~CLK;
+
+    // sw: escribe en el flanco de subida
+    task sw;
+        input [31:0] addr;
+        input [31:0] data;
+        begin
+            Address_In = addr;
+            Data_In    = data;
+            MemWrite   = 1;
+            MemRead    = 0;
+            @(posedge CLK);
+            #10 MemWrite = 0;
+        end
+    endtask
+
+    // lw: lee y compara contra lo esperado
+    task lw_check;
+        input [31:0] addr;
+        input [31:0] esperado;
+        begin
+            Address_In = addr;
+            MemWrite   = 0;
+            MemRead    = 1;
+            #100;
+            if (Data_Out !== esperado) begin
+                $display("[ERROR]  lw [0x%h]: obtuvo 0x%h, esperaba 0x%h", addr, Data_Out, esperado);
+                errores = errores + 1;
+            end else
+                $display("[PASS]     lw [0x%h] = 0x%h", addr, Data_Out);
+        end
+    endtask
+
+    initial begin
+        $display("=== Iniciando Testbench de etapa_MEM ===");
+        errores    = 0;
+        Branch     = 0;
+        zero       = 0;
+        MemRead    = 0;
+        MemWrite   = 0;
+        Address_In = 0;
+        Data_In    = 0;
+        #100;
+
+        // 1) Memoria inicia en 0
+        lw_check(32'd0, 32'h0000_0000);
+
+        // 2) sw seguido de lw en distintas direcciones
+        sw(32'd0,  32'hDEAD_BEEF);
+        sw(32'd4,  32'h1234_5678);
+        sw(32'd60, 32'hCAFE_F00D);
+        lw_check(32'd0,  32'hDEAD_BEEF);
+        lw_check(32'd4,  32'h1234_5678);
+        lw_check(32'd60, 32'hCAFE_F00D);
+
+        // 3) Sobrescribir una direccion
+        sw(32'd4, 32'hFFFF_0000);
+        lw_check(32'd4, 32'hFFFF_0000);
+
+        // 4) Con MemRead == 0 la salida es 0
+        Address_In = 32'd0; MemRead = 0; MemWrite = 0;
+         #100;
+        if (Data_Out !== 32'b0) begin
+            $display("[ERROR]  MemRead=0 deberia dar 0, dio 0x%h", Data_Out);
+            errores = errores + 1;
+        end else
+            $display("[PASS]     MemRead=0 -&gt; salida 0");
+
+        // 5) Con MemWrite == 0 NO se escribe aunque haya flanco de reloj
+        @(negedge CLK);
+        Address_In = 32'd0; Data_In = 32'hBAD0_BAD0; MemWrite = 0;
+        @(posedge CLK); #10;
+        lw_check(32'd0, 32'hDEAD_BEEF);
+
+        // 6) La escritura es sincrona: sin flanco no cambia el dato
+        Address_In = 32'd8; Data_In = 32'hAAAA_5555; MemWrite = 1; MemRead = 1;
+        #20;
+        if (Data_Out !== 32'b0) begin
+            $display("[ERROR]  escritura no deberia ser visible antes del flanco");
+            errores = errores + 1;
+        end else
+            $display("[PASS]     escritura no visible antes del flanco");
+        @(posedge CLK); #10 MemWrite = 0;
+        lw_check(32'd8, 32'hAAAA_5555);
+
+        // 7) Verificar logica de Branch (pc_src = Branch &amp; zero)
+        Branch = 1; zero = 0; #100;
+        if (pc_src !== 1'b0) begin
+            $display("[ERROR] pc_src con Branch=1, zero=0 dio %b", pc_src);
+            errores = errores + 1;
+        end
+        Branch = 1; zero = 1; #100;
+        if (pc_src === 1'b1)
+            $display("[PASS]  pc_src = 1 cuando Branch=1 y zero=1");
+        else begin
+            $display("[ERROR] pc_src con Branch=1, zero=1 dio %b", pc_src);
+            errores = errores + 1;
+        end
+
+        if (errores == 0) $display("\n=== TODAS LAS PRUEBAS PASARON ===");
+        else              $display("\n=== %0d ERROR(ES) ===", errores);
+        $stop;
+    end
+
+endmodule
+</code></pre></figure></div></div><div class="doc"><h3>Simulación</h3><div class="shots"><figure class="shot" data-zoom="img" data-title="Forma de onda de etapa_MEM_tb: escrituras (sw), lecturas (lw), MemRead = 0 y pc_src." tabindex="0" role="button" aria-label="Ampliar: Forma de onda de etapa_MEM_tb: escrituras (sw), lecturas (lw), MemRead = 0 y pc_src."><img src="assets/mem-wave.png" alt="Forma de onda de etapa_MEM_tb: escrituras (sw), lecturas (lw), MemRead = 0 y pc_src." loading="lazy"><figcaption>Forma de onda de etapa_MEM_tb: escrituras (sw), lecturas (lw), MemRead = 0 y pc_src.</figcaption></figure></div><figure class="code" data-zoom="code" data-title="Salida de consola de etapa_MEM_tb" tabindex="0" role="button" aria-label="Ampliar Salida de consola de etapa_MEM_tb"><figcaption><span>Salida de consola de etapa_MEM_tb</span><em>clic para ampliar</em></figcaption><pre><code>=== Iniciando Testbench de etapa_MEM ===
+[PASS]     lw [0x00000000] = 0x00000000
+[PASS]     lw [0x00000000] = 0xdeadbeef
+[PASS]     lw [0x00000004] = 0x12345678
+[PASS]     lw [0x0000003c] = 0xcafef00d
+[PASS]     lw [0x00000004] = 0xffff0000
+[PASS]     MemRead=0 -&gt; salida 0
+[PASS]     lw [0x00000000] = 0xdeadbeef
+[PASS]     escritura no visible antes del flanco
+[PASS]     lw [0x00000008] = 0xaaaa5555
+[PASS]  pc_src = 1 cuando Branch=1 y zero=1
+=== TODAS LAS PRUEBAS PASARON ===</code></pre></figure></div>
+</section>
+<!-- ===== FIN MEM ===== -->
+
+
+<!-- ===== INICIO WB ===== -->
 <section id="wb" class="mod wb">
   <h2>Etapa WB y multiplexores</h2>
-  <p class="who">Responsable: <mark>[Nombre]</mark></p>
+  <p class="who">Responsable: Xavier Alejandro Rodríguez Ramírez</p>
   <p>Un multiplexor decide qué se escribe en el banco de registros: el resultado de la ALU o el dato leído de memoria (<code>MemtoReg</code>).</p>
   <p class="chips"><code>mux2_1</code></p>
-  <div class="slots">
-    <div class="slot"><h3>Descripción</h3><p>[Explica cómo funciona el módulo, sus entradas y salidas.]</p></div>
-    <div class="slot"><h3>Código</h3><pre><code>// [Pega aquí el código Verilog]</code></pre></div>
-    <div class="slot"><h3>Simulación</h3><div class="shot">[Captura de Wave: &lt;img src="assets/wb-wave.png" alt="..."&gt;]</div></div>
-  </div>
-</section>
-<!-- ===== FIN ETAPA WB ===== -->
+<div class="doc"><h3>Descripción</h3><p>La etapa WB (Write Back) selecciona qué valor se escribe de regreso en el <code>Banco_Registros</code>. El multiplexor <code>Mux1</code> recibe el resultado de la ALU y el dato leído de memoria, y la señal <code>MemtoReg</code> controla la selección. Su salida se conecta a la entrada de escritura del banco de registros; WB solo elige el dato, mientras que la habilitación y la dirección de escritura se controlan por separado.</p><div class="tw"><table class="t"><thead><tr><th>MemtoReg</th><th>Entrada seleccionada</th><th>Dato enviado a Banco_Registros</th><th>Uso típico</th></tr></thead><tbody><tr><td>0</td><td><code>alu_resultado</code></td><td>El resultado calculado por la ALU</td><td>Instrucciones aritméticas y lógicas: add, sub, and, or, slt.</td></tr><tr><td>1</td><td><code>mem_dato</code></td><td>El valor leído de la memoria de datos</td><td>Instrucción de carga <code>lw</code>.</td></tr></tbody></table></div></div><div class="doc"><h3>Código</h3><div class="codes"><figure class="code" data-zoom="code" data-title="etapas/etapa_WB.v" tabindex="0" role="button" aria-label="Ampliar etapas/etapa_WB.v"><figcaption><span>etapas/etapa_WB.v</span><em>clic para ampliar</em></figcaption><pre><code>module etapa_WB (
+    input  wire [31:0] alu_resultado,  // Resultado de 32 bits de la ALU
+    input  wire [31:0] mem_dato,      // Salida de Memoria_Datos
+    input  wire        MemtoReg,       // Señal de control (0: ALU, 1: Memoria)
+    output wire [31:0] DW              // Dato final hacia Banco_Registros
+);
 
-<!-- ===== INICIO INTEGRACIÓN TOP ===== -->
+// Componentes internos: (N/A)
+
+// Instancia de Mux1 (32 bits)
+mux2_1 #(.WIDTH(32)) Mux1 (
+    .sel (MemtoReg),
+    .A (alu_resultado),
+    .B (mem_dato),
+    .Salida (DW)
+);
+
+endmodule
+</code></pre></figure><figure class="code" data-zoom="code" data-title="componentes/mux2_1.v" tabindex="0" role="button" aria-label="Ampliar componentes/mux2_1.v"><figcaption><span>componentes/mux2_1.v</span><em>clic para ampliar</em></figcaption><pre><code>
+// MUX de 32 y 5 bits(parametrizado)
+
+
+// 1. Declaracion del modulo y sus puertos I/O
+module mux2_1 #(
+    parameter WIDTH = 32
+)(
+    input wire sel,
+    input wire [WIDTH-1:0] A,
+    input wire [WIDTH-1:0] B,
+    output reg [WIDTH-1:0] Salida
+);
+
+// 2. Definicion de componentes internos wires y regs (N/A)
+
+// 3. Cuerpo del modulo: combinacional always para seleccionar la salida
+always @(*) 
+begin
+    case(sel)
+        1'b0:    Salida = A;
+        1'b1:    Salida = B;
+        default: Salida = {WIDTH{1'b0}};
+    endcase
+end
+
+endmodule
+</code></pre></figure><figure class="code" data-zoom="code" data-title="simulaciones - testbenches/etapa_WB_tb.v" tabindex="0" role="button" aria-label="Ampliar simulaciones - testbenches/etapa_WB_tb.v"><figcaption><span>simulaciones - testbenches/etapa_WB_tb.v</span><em>clic para ampliar</em></figcaption><pre><code>`timescale 1ns / 1ns
+
+module etapa_WB_tb;
+
+    // Registros y cables
+    reg  [31:0] alu_resultado;
+    reg  [31:0] mem_dato;
+    reg         MemtoReg;
+
+    wire [31:0] DW;
+
+    integer errores;
+
+    etapa_WB DUV (
+        .alu_resultado (alu_resultado),
+        .mem_dato      (mem_dato),
+        .MemtoReg      (MemtoReg),
+        .DW            (DW)
+    );
+
+    initial begin
+        $display("=== Iniciando Testbench de etapa_WB ===");
+        errores       = 0;
+        alu_resultado = 32'hAAAA_1111;
+        mem_dato      = 32'h5555_9999;
+
+        // 1. MemtoReg = 0 (Tipo R, addi, slti, andi, ori): debe salir alu_resultado
+        MemtoReg = 1'b0;
+        #20;
+        if (DW === 32'hAAAA_1111)
+            $display("[PASS] MemtoReg=0 -&gt; DW = 0x%h (alu_resultado)", DW);
+        else begin
+            $display("[ERROR] MemtoReg=0 -&gt; Esperado: 0xAAAA1111 | Obtenido: 0x%h", DW);
+            errores = errores + 1;
+        end
+
+        // 2. MemtoReg = 1 (lw): debe salir mem_dato
+        MemtoReg = 1'b1;
+        #20;
+        if (DW === 32'h5555_9999)
+            $display("[PASS] MemtoReg=1 -&gt; DW = 0x%h (mem_dato)", DW);
+        else begin
+            $display("[ERROR] MemtoReg=1 -&gt; Esperado: 0x55559999 | Obtenido: 0x%h", DW);
+            errores = errores + 1;
+        end
+
+        if (errores == 0) $display("\n=== TODAS LAS PRUEBAS DE etapa_WB PASARON ===");
+        else              $display("\n=== %0d ERROR(ES) EN etapa_WB ===", errores);
+        $stop;
+    end
+
+endmodule</code></pre></figure></div></div><div class="doc"><h3>Simulación</h3><div class="shots"><figure class="shot" data-zoom="img" data-title="Forma de onda de la etapa WB en ModelSim" tabindex="0" role="button" aria-label="Ampliar: Forma de onda de la etapa WB en ModelSim"><img src="assets/Captura%20simulacion%20etapa%20WB.png" alt="Forma de onda de la etapa WB en ModelSim" loading="lazy"><figcaption>Forma de onda de la etapa WB en ModelSim</figcaption></figure><figure class="shot" data-zoom="img" data-title="Transcript de la simulación de la etapa WB" tabindex="0" role="button" aria-label="Ampliar: Transcript de la simulación de la etapa WB"><img src="assets/Captura%20del%20Transcript%20etapa%20WB.png" alt="Transcript de la simulación de la etapa WB" loading="lazy"><figcaption>Transcript de la simulación de la etapa WB</figcaption></figure></div></div>
+</section>
+<!-- ===== FIN WB ===== -->
+
+
+<!-- ===== INICIO TOP ===== -->
 <section id="top" class="mod top">
   <h2>Integración del datapath</h2>
   <p class="who">Responsable: <mark>[Nombre]</mark></p>
-  <p>El módulo superior conecta las cinco etapas, y su testbench ejecuta el programa de prueba con todas las instrucciones.</p>
+  <p>El módulo superior conecta las cinco etapas, y su testbench ejecuta el programa de prueba con las 13 instrucciones y los casos borde.</p>
   <p class="chips"><code>datapath_32bits</code><code>datapath_32bits_tb</code></p>
-  <div class="slots">
-    <div class="slot"><h3>Descripción</h3><p>[Explica la conexión entre etapas y el programa de prueba.]</p></div>
-    <div class="slot"><h3>Código</h3><pre><code>// [Pega aquí el código Verilog]</code></pre></div>
-    <div class="slot"><h3>Simulación</h3><div class="shot">[Captura de Wave: &lt;img src="assets/top-wave.png" alt="..."&gt;]</div></div>
-  </div>
-</section>
-<!-- ===== FIN INTEGRACIÓN TOP ===== -->
+<div class="doc"><h3>Descripción</h3><p>La interconexión entre etapas se organiza en dos sentidos: el avance directo de la instrucción desde IF hasta WB, y los lazos de retroalimentación que cierran el ciclo del PC.</p><h4>Avance directo</h4><ul><li><b>De IF hacia ID y EX:</b> <code>ROM_Instruc</code> manda la instrucción de 32 bits a ID para repartir los campos op, rs, rt, rd, inmediato y target de salto. <code>pc_mas_4</code> va a ID para armar <code>dir_jump</code> y a EX para calcular <code>dir_branch</code>.</li><li><b>De ID hacia EX, MEM y WB:</b> <code>Banco_Registros</code> entrega <code>dato_1</code> y <code>dato_2</code> a EX, y <code>Sign_Ext</code> entrega <code>inmediato_ext</code> para el multiplexor del segundo operando. <code>dato_2</code> sigue hasta MEM como dato de escritura de <code>sw</code>. <code>Unidad_Control</code> reparte ALUOp y ALUSrc a EX, MemRead y MemWrite a MEM, y MemtoReg a WB.</li><li><b>De EX hacia MEM y WB:</b> la salida de <code>MIPSALU</code> viaja a <code>Memoria_Datos</code> como dirección efectiva y llega al multiplexor de WB por si la instrucción escribe un resultado aritmético o lógico.</li></ul><h4>Lazos de retroalimentación</h4><ul><li><b>Cierre de escritura:</b> el multiplexor de WB elige entre el resultado de MIPSALU y el dato de Memoria_Datos para producir <code>dato_escribir</code>, que regresa a Banco_Registros con la habilitación y el índice de destino.</li><li><b>Cierre de salto condicional:</b> EX envía a IF la bandera <code>zero</code> y la dirección <code>dir_branch</code>; con ellas se decide si el PC toma <code>Mux4</code> en lugar de avanzar a PC + 4.</li><li><b>Cierre de salto incondicional:</b> la señal <code>Jump</code> y <code>dir_jump</code> llegan a <code>Mux5</code> en IF, con prioridad sobre la selección de la rama, para redirigir el PC cuando se ejecuta <code>j</code>.</li></ul></div><div class="doc"><h3>Código</h3><div class="codes"><figure class="code" data-zoom="code" data-title="datapath_32bits.v" tabindex="0" role="button" aria-label="Ampliar datapath_32bits.v"><figcaption><span>datapath_32bits.v</span><em>clic para ampliar</em></figcaption><pre><code>
+// 1. Declaracion del modulo y sus puertos I/O
+module datapath_32bits(
+    input  wire        clk,
+    input  wire        reset,
+    output wire [31:0] pc_actual,
+    output wire [31:0] instruccion_actual,
+    output wire [31:0] resultado_alu
+);
 
-<!-- ============ 4. CONCLUSIONES ============ -->
+// 2. Definicion de componentes internos (wires de interconexion entre etapas)
+
+// --- Cables de la Etapa IF (Instruction Fetch) ---
+wire [31:0] pc_mas_4;
+wire [31:0] instruccion;
+
+// --- Cables de la Etapa ID (Instruction Decode) ---
+wire [31:0] dato_lectura_1;
+wire [31:0] dato_lectura_2;
+wire [31:0] inmediato_ext;
+
+// Señales de Control generadas en ID
+wire        RegDst;
+wire        Jump;
+wire        Branch;
+wire        MemRead;
+wire        MemtoReg;
+wire [2:0]  ALUOp;
+wire        MemWrite;
+wire        ALUSrc;
+wire        RegWrite;
+
+// --- Cables de la Etapa EX (Execute) ---
+wire [31:0] alu_resultado;
+wire [31:0] dir_salto_branch;
+wire        zero_flag;
+
+// --- Cables de la Etapa MEM (Memory Access) ---
+wire [31:0] dato_leido_mem;
+
+// --- Cables de la Etapa WB (Write Back) ---
+wire [31:0] dato_escribir_reg;
+
+// 3. Cuerpo del modulo: asignaciones e instancias de las 5 etapas
+
+// Salidas de monitoreo para el testbench
+assign instruccion_actual = instruccion;
+assign resultado_alu      = alu_resultado;
+
+// Instancia 1: Etapa IF (PC, Sumador +4, MUX de Branch/Jump, Memoria de Instrucciones)
+etapa_IF IF_stage (
+    .clk         (clk),
+    .reset       (reset),
+    .Branch      (Branch),
+    .zf          (zero_flag),
+    .Jump        (Jump),
+    .dir_branch  (dir_salto_branch),
+    .instruccion (instruccion),
+    .pc_mas_4    (pc_mas_4),
+    .pc_actual   (pc_actual)
+);
+
+// Instancia 2: Etapa ID (Unidad de Control, Banco de Registros, Sign Extend, MUX RegDst)
+etapa_ID ID_stage (
+    .clk(clk),
+    .reset(reset),
+    .instruccion(instruccion),
+    .pc_mas_4(pc_mas_4),
+    .dato_escribir(dato_escribir_reg),
+    .reg_write_in(RegWrite),
+    // Salidas de datos
+    .dato_1(dato_lectura_1),
+    .dato_2(dato_lectura_2),
+    .inmediato_ext(inmediato_ext),
+    .dir_jump(),
+    // Salidas de control
+    .RegDst(RegDst),
+    .Jump(Jump),
+    .Branch(Branch),
+    .MemRead(MemRead),
+    .MemtoReg(MemtoReg),
+    .ALUOp(ALUOp),
+    .MemWrite(MemWrite),
+    .ALUSrc(ALUSrc),
+    .RegWrite(RegWrite)
+);
+
+// Instancia 3: Etapa EX (MUX ALUSrc, ALU Control, ALU, Sumador de Branch)
+etapa_EX EX_stage (
+    .pc_mas_4(pc_mas_4),
+    .dato_1(dato_lectura_1),
+    .dato_2(dato_lectura_2),
+    .inmediato_ext(inmediato_ext),
+    .funct(instruccion[5:0]),
+    .ALUSrc(ALUSrc),
+    .ALUOp(ALUOp),
+    .alu_resultado(alu_resultado),
+    .dir_branch(dir_salto_branch),
+    .zero(zero_flag)
+);
+
+// Instancia 4: Etapa MEM (Memoria de Datos y compuerta AND para Branch)
+etapa_MEM MEM_stage (
+    .CLK(clk),
+    .MemRead(MemRead),
+    .MemWrite(MemWrite),
+    .Branch(Branch),
+    .zero(zero_flag),
+    .Address_In(alu_resultado),
+    .Data_In(dato_lectura_2),
+    .Data_Out(dato_leido_mem),
+    .pc_src()
+);
+
+// Instancia 5: Etapa WB (MUX MemtoReg para decidir entre ALU o Memoria)
+etapa_WB WB_stage (
+    .MemtoReg      (MemtoReg),
+    .alu_resultado (alu_resultado),
+    .mem_dato      (dato_leido_mem),
+    .DW            (dato_escribir_reg)
+);
+
+endmodule
+</code></pre></figure><figure class="code" data-zoom="code" data-title="datapath_32bits_tb.v" tabindex="0" role="button" aria-label="Ampliar datapath_32bits_tb.v"><figcaption><span>datapath_32bits_tb.v</span><em>clic para ampliar</em></figcaption><pre><code>`timescale 1ns / 1ns
+
+module datapath_32bits_tb;
+
+    // Entradas del UUT (reg)
+    reg clk;
+    reg reset;
+
+    // Salidas del UUT (wire)
+    wire [31:0] pc_actual;
+    wire [31:0] instruccion_actual;
+    wire [31:0] resultado_alu;
+
+    // Instancia del procesador monociclo (UUT)
+    datapath_32bits DUV (
+        .clk                (clk),
+        .reset              (reset),
+        .pc_actual          (pc_actual),
+        .instruccion_actual (instruccion_actual),
+        .resultado_alu      (resultado_alu)
+    );
+
+    // Generador de reloj: periodo de 10 ns (100 MHz)
+    initial begin
+        clk = 1'b0;
+        forever #5 clk = ~clk;
+    end
+
+    // Estímulos y monitoreo de simulación
+    initial begin
+        // 1. Aplicar reset inicial para limpiar PC y Banco de Registros
+        reset = 1'b1;
+        #12;
+        reset = 1'b0;
+
+        // 2. Ejecutar 18 ciclos efectivos (20 palabras en ROM menos 2 saltadas)
+        repeat (18) @(posedge clk);
+        #2;
+
+        // 3. Reporte automático de verificación completa
+        $display("==================================================================");
+        $display(" VALIDACION COMPLETA - 13 INSTRUCCIONES Y CASOS BORDE MIPS 32B");
+        $display("==================================================================");
+        $display("PC final       : 0x%h (Esperado: 0x00000050)", pc_actual);
+        $display("$zero (reg[0]) : %0d (Esperado: 0 - escritura bloqueada)", DUV.ID_stage.u_banco_reg.registros[0]);
+        $display("$t0 (reg[8])   : %0d (Esperado: 10 - addi / no alterado por beq)", $signed(DUV.ID_stage.u_banco_reg.registros[8]));
+        $display("$t1 (reg[9])   : %0d (Esperado: -5 - addi neg / no alterado por j)",$signed(DUV.ID_stage.u_banco_reg.registros[9]));
+        $display("$t2 (reg[10])  : %0d (Esperado: 5  - add)",  $signed(DUV.ID_stage.u_banco_reg.registros[10]));
+        $display("$t3 (reg[11])  : %0d (Esperado: 15 - sub)",  $signed(DUV.ID_stage.u_banco_reg.registros[11]));
+        $display("$t4 (reg[12])  : %0d (Esperado: 10 - and)",  $signed(DUV.ID_stage.u_banco_reg.registros[12]));
+        $display("$t5 (reg[13])  : %0d (Esperado: -5 - or)",   $signed(DUV.ID_stage.u_banco_reg.registros[13]));
+        $display("$t6 (reg[14])  : %0d (Esperado: 1  - slt verdadero: -5 &lt; 10)", DUV.ID_stage.u_banco_reg.registros[14]);
+        $display("$t7 (reg[15])  : %0d (Esperado: 0  - slt falso: 10 &lt; -5)",     DUV.ID_stage.u_banco_reg.registros[15]);
+        $display("$s0 (reg[16])  : %0d (Esperado: 0  - slti falso: 10 &lt; -1)",    DUV.ID_stage.u_banco_reg.registros[16]);
+        $display("$s1 (reg[17])  : 0x%h (Esperado: 0x00008001 - ori ext. ceros)",  DUV.ID_stage.u_banco_reg.registros[17]);
+        $display("$s2 (reg[18])  : 0x%h (Esperado: 0x00008001 - andi ext. ceros)", DUV.ID_stage.u_banco_reg.registros[18]);
+        $display("$s3 (reg[19])  : 0x%h (Esperado: 0x00008001 - lw)",              DUV.ID_stage.u_banco_reg.registros[19]);
+        $display("$s4 (reg[20])  : %0d (Esperado: 20 - add final tras jump)",      DUV.ID_stage.u_banco_reg.registros[20]);
+        $display("MemDatos[1]    : 0x%h (Esperado: 0x00008001 - sw)",              DUV.MEM_stage.mem_datos.mem[1]);
+        $display("==================================================================");
+
+        $stop;
+    end
+
+    // Monitor ciclo por ciclo en cada flanco positivo de reloj
+    always @(posedge clk) begin
+        if (!reset) begin
+            $display("T=%0t ns | PC=0x%02h | Instr=%b | ALU_Out=%0d",
+                     $time, pc_actual, instruccion_actual, $signed(resultado_alu));
+        end
+    end
+
+endmodule</code></pre></figure><figure class="code" data-zoom="code" data-title="instruc.txt" tabindex="0" role="button" aria-label="Ampliar instruc.txt"><figcaption><span>instruc.txt</span><em>clic para ampliar</em></figcaption><pre><code>00100000000010000000000000001010 // PC=0x00 (0):  addi $t0, $zero, 10      -&gt; $t0 = 10
+00100000000010011111111111111011 // PC=0x04 (1):  addi $t1, $zero, -5      -&gt; $t1 = -5 (inmediato negativo, 0xFFFFFFFB)
+00100000000000000000000001100011 // PC=0x08 (2):  addi $zero, $zero, 99    -&gt; $zero = 0 (escritura descartada)
+00000001000010010101000000100000 // PC=0x0C (3):  add  $t2, $t0, $t1         -&gt; $t2 = 10 + (-5) = 5
+00000001000010010101100000100010 // PC=0x10 (4):  sub  $t3, $t0, $t1         -&gt; $t3 = 10 - (-5) = 15
+00000001000010010110000000100100 // PC=0x14 (5):  and  $t4, $t0, $t1         -&gt; $t4 = 10 &amp; -5 = 10 (0x0000000A)
+00000001000010010110100000100101 // PC=0x18 (6):  or   $t5, $t0, $t1         -&gt; $t5 = 10 | -5 = -5 (0xFFFFFFFB)
+00000001001010000111000000101010 // PC=0x1C (7):  slt  $t6, $t1, $t0         -&gt; $t6 = 1 (-5 &lt; 10, comparación verdadera)
+00000001000010010111100000101010 // PC=0x20 (8):  slt  $t7, $t0, $t1         -&gt; $t7 = 0 (10 &lt; -5, comparación falsa)
+00101001000100001111111111111111 // PC=0x24 (9):  slti $s0, $t0, -1        -&gt; $s0 = 0 (10 &lt; -1 es falso, imm negativo)
+00110100000100011000000000000001 // PC=0x28 (10): ori  $s1, $zero, 0x8001    -&gt; $s1 = 0x00008001 (bit 15=1, ext. con ceros)
+00110010001100101000000000001111 // PC=0x2C (11): andi $s2, $s1, 0x800F      -&gt; $s2 = 0x00008001 (bit 15=1, ext. con ceros)
+10101100000100010000000000000100 // PC=0x30 (12): sw   $s1, 4($zero)         -&gt; Mem[1] = 0x00008001 (32769)
+10001100000100110000000000000100 // PC=0x34 (13): lw   $s3, 4($zero)         -&gt; $s3 = 0x00008001 (32769)
+00010001000010010000000000000010 // PC=0x38 (14): beq  $t0, $t1, +2          -&gt; NO salta (10 != -5 -&gt; va a PC=0x3C)
+00010001000011000000000000000001 // PC=0x3C (15): beq  $t0, $t4, +1          -&gt; SÍ salta (10 == 10 -&gt; brinca 0x40 a PC=0x44)
+00100000000010000000000001100011 // PC=0x40 (16): addi $t0, $zero, 99      -&gt; SALTADA por beq
+00001000000000000000000000010011 // PC=0x44 (17): j    19                    -&gt; Salta incondicionalmente a PC=0x4C
+00100000000010010000000001011000 // PC=0x48 (18): addi $t1, $zero, 88      -&gt; SALTADA por j
+00000001010010111010000000100000 // PC=0x4C (19): add  $s4, $t2, $t3         -&gt; $s4 = 5 + 15 = 20 (Fin de prueba)
+</code></pre></figure></div></div><div class="doc"><h3>Simulación</h3><div class="shots"><figure class="shot" data-zoom="img" data-title="Forma de onda del datapath completo en ModelSim" tabindex="0" role="button" aria-label="Ampliar: Forma de onda del datapath completo en ModelSim"><img src="assets/datapath%20grafico.png" alt="Forma de onda del datapath completo en ModelSim" loading="lazy"><figcaption>Forma de onda del datapath completo en ModelSim</figcaption></figure><figure class="shot" data-zoom="img" data-title="Transcript del datapath completo: traza por ciclo y validación final" tabindex="0" role="button" aria-label="Ampliar: Transcript del datapath completo: traza por ciclo y validación final"><img src="assets/datapath%20trasncrip.png" alt="Transcript del datapath completo: traza por ciclo y validación final" loading="lazy"><figcaption>Transcript del datapath completo: traza por ciclo y validación final</figcaption></figure></div></div>
+</section>
+<!-- ===== FIN TOP ===== -->
+
+
+<!-- ===== INICIO RESULTADOS ===== -->
+<section id="resultados">
+  <h2>Resultados esperados</h2>
+  <p>Programa de prueba <code>instruc.txt</code>: 20 palabras, 18 ejecutadas (se omiten 0x40 y 0x48). Con <code>datapath_32bits_tb</code> se compara el estado final del procesador con estos valores, y la simulación coincide en todos.</p>
+  <div class="doc"><h3>Las 13 instrucciones</h3><div class="tw"><table class="t"><thead><tr><th>Instrucción</th><th>Tipo</th><th>PC</th><th>Operación en el programa</th><th>Resultado esperado</th><th></th></tr></thead><tbody><tr><td><code>add</code></td><td>R</td><td>0x0C</td><td><code>add $t2, $t0, $t1</code></td><td>$t2 = 10 + (−5) = 5</td><td>✓</td></tr><tr><td><code>sub</code></td><td>R</td><td>0x10</td><td><code>sub $t3, $t0, $t1</code></td><td>$t3 = 10 − (−5) = 15</td><td>✓</td></tr><tr><td><code>and</code></td><td>R</td><td>0x14</td><td><code>and $t4, $t0, $t1</code></td><td>$t4 = 10 &amp; (−5) = 10 (0x0000000A)</td><td>✓</td></tr><tr><td><code>or</code></td><td>R</td><td>0x18</td><td><code>or $t5, $t0, $t1</code></td><td>$t5 = 10 | (−5) = −5 (0xFFFFFFFB)</td><td>✓</td></tr><tr><td><code>slt</code></td><td>R</td><td>0x1C, 0x20</td><td><code>slt $t6, $t1, $t0</code><br><code>slt $t7, $t0, $t1</code></td><td>$t6 = 1 (−5 &lt; 10)<br>$t7 = 0 (10 &lt; −5)</td><td>✓</td></tr><tr><td><code>addi</code></td><td>I</td><td>0x00, 0x04, 0x08</td><td><code>addi $t0, $zero, 10</code><br><code>addi $t1, $zero, -5</code><br><code>addi $zero, $zero, 99</code></td><td>$t0 = 10<br>$t1 = −5 (0xFFFFFFFB)<br>$zero = 0</td><td>✓</td></tr><tr><td><code>slti</code></td><td>I</td><td>0x24</td><td><code>slti $s0, $t0, -1</code></td><td>$s0 = 0 (10 &lt; −1 es falso)</td><td>✓</td></tr><tr><td><code>ori</code></td><td>I</td><td>0x28</td><td><code>ori $s1, $zero, 0x8001</code></td><td>$s1 = 0x00008001</td><td>✓</td></tr><tr><td><code>andi</code></td><td>I</td><td>0x2C</td><td><code>andi $s2, $s1, 0x800F</code></td><td>$s2 = 0x00008001</td><td>✓</td></tr><tr><td><code>sw</code></td><td>I</td><td>0x30</td><td><code>sw $s1, 4($zero)</code></td><td>Mem[1] = 0x00008001</td><td>✓</td></tr><tr><td><code>lw</code></td><td>I</td><td>0x34</td><td><code>lw $s3, 4($zero)</code></td><td>$s3 = 0x00008001</td><td>✓</td></tr><tr><td><code>beq</code></td><td>I</td><td>0x38, 0x3C</td><td><code>beq $t0, $t1, +2</code><br><code>beq $t0, $t4, +1</code></td><td>0x38: no salta (10 ≠ −5), sigue en 0x3C<br>0x3C: salta (10 = 10) y pasa a 0x44</td><td>✓</td></tr><tr><td><code>j</code></td><td>J</td><td>0x44</td><td><code>j 19</code></td><td>PC = 0x4C; después $s4 = $t2 + $t3 = 20</td><td>✓</td></tr></tbody></table></div></div>
+  <div class="doc"><h3>Casos borde</h3><div class="tw"><table class="t"><thead><tr><th>Caso borde</th><th>Dónde se prueba</th><th>Resultado esperado</th><th>Qué comprueba</th></tr></thead><tbody><tr><td>Inmediato negativo</td><td><code>addi $t1, $zero, -5</code></td><td>$t1 = 0xFFFFFFFB</td><td>Extensión de signo del inmediato de 16 bits.</td></tr><tr><td>Escritura en $zero</td><td><code>addi $zero, $zero, 99</code></td><td>$zero sigue en 0</td><td>El banco de registros descarta escrituras al registro 0.</td></tr><tr><td>slt verdadero y falso</td><td><code>slt $t6 / $t7</code></td><td>1 y 0</td><td>Comparación con signo en ambos sentidos.</td></tr><tr><td>slti con inmediato negativo</td><td><code>slti $s0, $t0, -1</code></td><td>$s0 = 0</td><td>La comparación usa el inmediato extendido con signo.</td></tr><tr><td>Inmediato con bit 15 = 1</td><td><code>ori</code> y <code>andi</code> con 0x8001 / 0x800F</td><td>0x00008001 (no 0xFFFF8001)</td><td>Extensión con ceros en operaciones lógicas inmediatas.</td></tr><tr><td>sw y lw en la misma dirección</td><td><code>sw $s1, 4($zero)</code> → <code>lw $s3, 4($zero)</code></td><td>Mem[1] y $s3 = 0x00008001</td><td>Direccionamiento por palabra: la dirección 4 en bytes es la palabra 1.</td></tr><tr><td>beq no tomado</td><td><code>beq $t0, $t1, +2</code></td><td>PC pasa de 0x38 a 0x3C</td><td>Con operandos distintos el PC sigue en secuencia.</td></tr><tr><td>beq tomado</td><td><code>beq $t0, $t4, +1</code></td><td>PC pasa de 0x3C a 0x44</td><td>Salto relativo: se omite la instrucción de 0x40.</td></tr><tr><td>j hacia adelante</td><td><code>j 19</code></td><td>PC pasa de 0x44 a 0x4C; PC final = 0x50</td><td>Dirección de salto completa y omisión de la instrucción de 0x48.</td></tr><tr><td>Instrucciones omitidas</td><td>0x40 y 0x48</td><td>$t0 sigue en 10 y $t1 en −5</td><td>Una instrucción saltada no modifica registros.</td></tr></tbody></table></div></div>
+</section>
+<!-- ===== FIN RESULTADOS ===== -->
+
 <section id="conclusiones">
   <h2>Conclusiones</h2>
   <div class="slot"><p>[Conclusiones generales del equipo: qué se logró, qué se aprendió y qué dificultades surgieron.]</p></div>
@@ -235,5 +2038,40 @@
 
 </main>
 </div>
+<script>
+(function () {
+  var box = document.createElement('div');
+  box.className = 'lb'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+  box.innerHTML = '<div class="lb-bar"><span class="lb-title"></span><button class="lb-x" type="button" aria-label="Cerrar">Cerrar ✕</button></div><div class="lb-body"></div>';
+  document.body.appendChild(box);
+  var body = box.querySelector('.lb-body'), title = box.querySelector('.lb-title'), closeBtn = box.querySelector('.lb-x'), last = null;
+  function open(src) {
+    var kind = src.getAttribute('data-zoom'), n;
+    if (kind === 'img') n = src.querySelector('img').cloneNode(false);
+    else if (kind === 'svg') n = src.querySelector('svg').cloneNode(true);
+    else n = src.querySelector('pre').cloneNode(true);
+    body.className = 'lb-body lb-' + kind; body.innerHTML = ''; body.appendChild(n);
+    title.textContent = src.getAttribute('data-title') || '';
+    last = src; box.hidden = false; document.body.classList.add('lb-open'); closeBtn.focus();
+  }
+  function close() {
+    box.hidden = true; body.innerHTML = ''; document.body.classList.remove('lb-open');
+    if (last) last.focus();
+  }
+  document.addEventListener('click', function (e) {
+    if (!box.hidden) {
+      if (e.target === box || e.target === body || closeBtn.contains(e.target) || (e.target.tagName === 'IMG' && body.contains(e.target))) close();
+      return;
+    }
+    var f = e.target.closest('[data-zoom]');
+    if (f) open(f);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !box.hidden) close();
+    else if ((e.key === 'Enter' || e.key === ' ') && box.hidden && e.target.matches && e.target.matches('[data-zoom]')) { e.preventDefault(); open(e.target); }
+  });
+})();
+
+</script>
 </body>
 </html>
