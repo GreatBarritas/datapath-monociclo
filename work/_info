@@ -1,0 +1,416 @@
+m255
+K4
+z2
+!s11f vlog 2020.1 2020.02, Feb 28 2020
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+dC:/intelFPGA/20.1
+vAdder32
+Z0 !s110 1796171026
+!i10b 1
+!s100 cKA2Xd`IkC55egmcocLJ01
+Z1 !s11b Dg1SIo80bB@j0V0VzS_@n1
+I_ERa8QIZmkT5gNoE3LXPg3
+Z2 VDg1SIo80bB@j0V0VzS_@n1
+Z3 dC:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo
+Z4 w1796091890
+Z5 8C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_EX.v
+Z6 FC:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_EX.v
+!i122 2
+L0 41 7
+Z7 OV;L;2020.1;71
+r1
+!s85 0
+31
+Z8 !s108 1796171026.000000
+Z9 !s107 C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_EX.v|
+Z10 !s90 -reportprogress|300|-work|work|-stats=none|C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_EX.v|
+!i113 1
+Z11 o-work work
+Z12 tCvgOpt 0
+n@adder32
+vALU_Control
+R0
+!i10b 1
+!s100 PTbbf2^VJS>[ZEX^8UM;z1
+R1
+I2cEFiNfN9m<jA=fFjPJCG3
+R2
+R3
+R4
+R5
+R6
+!i122 2
+Z13 L0 1 30
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 1
+R11
+R12
+n@a@l@u_@control
+vBanco_Registros
+Z14 !s110 1796171027
+!i10b 1
+!s100 K[EEkA@bnDgX9Ri4PhI222
+R1
+IZW^dZ@7lk_aUE20:`4SIA0
+R2
+R3
+R4
+8C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/banco_registros.v
+FC:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/banco_registros.v
+!i122 7
+R13
+R7
+r1
+!s85 0
+31
+Z15 !s108 1796171027.000000
+!s107 C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/banco_registros.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/banco_registros.v|
+!i113 1
+R11
+R12
+n@banco_@registros
+vdatapath_32bits
+R0
+!i10b 1
+!s100 F<IR^iY_jNR37U:[d8UeI0
+R1
+Io;6EX5hbelI7l<^E?T@2b2
+R2
+R3
+Z16 w1796169084
+8C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/datapath_32bits.v
+FC:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/datapath_32bits.v
+!i122 0
+L0 3 121
+R7
+r1
+!s85 0
+31
+R8
+!s107 C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/datapath_32bits.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/datapath_32bits.v|
+!i113 1
+R11
+R12
+vdatapath_32bits_tb
+R0
+!i10b 1
+!s100 Kgn04:FncM56PF[eWANLl0
+R1
+IfFmAW0=N<Pa>WT]j18>OF0
+R2
+R3
+R16
+8C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/datapath_32bits_tb.v
+FC:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/datapath_32bits_tb.v
+!i122 1
+L0 3 71
+R7
+r1
+!s85 0
+31
+R8
+!s107 C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/datapath_32bits_tb.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/datapath_32bits_tb.v|
+!i113 1
+R11
+R12
+vetapa_EX
+R0
+!i10b 1
+!s100 7AZT9BNNZBZGN;N;;d_ll2
+R1
+Il`MX>10gbX_7HlJMN9[L23
+R2
+R3
+R4
+R5
+R6
+!i122 2
+L0 51 58
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 1
+R11
+R12
+netapa_@e@x
+vetapa_ID
+R0
+!i10b 1
+!s100 HMLoji9HCDL6>E?CEb]l`3
+R1
+I^iSaU@3R8zjP?V9i<mPBJ1
+R2
+R3
+R16
+Z17 8C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_ID.v
+Z18 FC:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_ID.v
+!i122 3
+L0 104 77
+R7
+r1
+!s85 0
+31
+R8
+Z19 !s107 C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_ID.v|
+Z20 !s90 -reportprogress|300|-work|work|-stats=none|C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_ID.v|
+!i113 1
+R11
+R12
+netapa_@i@d
+vetapa_IF
+R0
+!i10b 1
+!s100 eaWGI:=cgn6haSmFQoB2^3
+R1
+Ij<SUnYJ4R5kR_c]^YeOX]0
+R2
+R3
+R16
+8C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_IF.v
+FC:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_IF.v
+!i122 4
+L0 14 73
+R7
+r1
+!s85 0
+31
+R8
+!s107 C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_IF.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_IF.v|
+!i113 1
+R11
+R12
+netapa_@i@f
+vetapa_MEM
+R0
+!i10b 1
+!s100 ffUj8ceINU_?@m2fO8bhk2
+R1
+IzcNLD;T??C6HJa:c7<gGT2
+R2
+R3
+R16
+Z21 8C:\Users\romer\OneDrive\Documentos\GitHub\datapath-monociclo\etapas\etapa_MEM.v
+Z22 FC:\Users\romer\OneDrive\Documentos\GitHub\datapath-monociclo\etapas\etapa_MEM.v
+!i122 5
+L0 43 24
+R7
+r1
+!s85 0
+31
+R8
+Z23 !s107 C:\Users\romer\OneDrive\Documentos\GitHub\datapath-monociclo\etapas\etapa_MEM.v|
+Z24 !s90 -reportprogress|300|-work|work|-stats=none|C:\Users\romer\OneDrive\Documentos\GitHub\datapath-monociclo\etapas\etapa_MEM.v|
+!i113 1
+R11
+R12
+netapa_@m@e@m
+vetapa_WB
+R0
+!i10b 1
+!s100 MkKHKo<>MoX0<P[nRT57k2
+R1
+IRHaRn0G`[jTQTO2<kcl`l3
+R2
+R3
+R4
+8C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_WB.v
+FC:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_WB.v
+!i122 6
+L0 1 18
+R7
+r1
+!s85 0
+31
+R8
+!s107 C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_WB.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_WB.v|
+!i113 1
+R11
+R12
+netapa_@w@b
+vMemoria_Datos
+R0
+!i10b 1
+!s100 YMj=Lf8`^[moPlKXFNNN@2
+R1
+Iib`KibY0=W_m[VJL7a:?_2
+R2
+R3
+R16
+R21
+R22
+!i122 5
+L0 2 34
+R7
+r1
+!s85 0
+31
+R8
+R23
+R24
+!i113 1
+R11
+R12
+n@memoria_@datos
+vMIPSALU
+R14
+!i10b 1
+!s100 zAJMf:ko0>kRY_X7:ROng3
+R1
+IIY1[;HUNKT<TPdCkPY6=c2
+R2
+R3
+w1796092532
+8C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/MIPSALU.v
+FC:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/MIPSALU.v
+!i122 8
+L0 2 23
+R7
+r1
+!s85 0
+31
+R15
+!s107 C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/MIPSALU.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/MIPSALU.v|
+!i113 1
+R11
+R12
+n@m@i@p@s@a@l@u
+vmux2_1
+R14
+!i10b 1
+!s100 [O?9eNN?8V2HiLlO?SS931
+R1
+I3dOR1^K@bM<UZG<DJ4]LB2
+R2
+R3
+R4
+8C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/mux2_1.v
+FC:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/mux2_1.v
+!i122 9
+L0 6 22
+R7
+r1
+!s85 0
+31
+R15
+!s107 C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/mux2_1.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/mux2_1.v|
+!i113 1
+R11
+R12
+vROM_Instruc
+R14
+!i10b 1
+!s100 O[i[:Rdi5k6eo>CIAE2KG1
+R1
+I=>08HUT<@5;;;NZnZIM0T3
+R2
+R3
+R4
+8C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/ROM_Instruc.v
+FC:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/ROM_Instruc.v
+!i122 10
+L0 2 24
+R7
+r1
+!s85 0
+31
+R15
+!s107 C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/ROM_Instruc.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/ROM_Instruc.v|
+!i113 1
+R11
+R12
+n@r@o@m_@instruc
+vShiftLeft2
+R0
+!i10b 1
+!s100 MkZ;kmnV1H_Ik89fcG0zA3
+R1
+IF`mUDHUCV5Q6WkNC?>9VB1
+R2
+R3
+R4
+R5
+R6
+!i122 2
+L0 33 6
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 1
+R11
+R12
+n@shift@left2
+vSign_Ext
+R0
+!i10b 1
+!s100 jlmzEIL`fjlZnmNHLH_FE1
+R1
+ITU5d<AZlV[Y:d^LmJcJDO3
+R2
+R3
+R16
+R17
+R18
+!i122 3
+L0 95 7
+R7
+r1
+!s85 0
+31
+R8
+R19
+R20
+!i113 1
+R11
+R12
+n@sign_@ext
+vUnidad_Control
+R0
+!i10b 1
+!s100 >KJaNogA6CKVA:3OG`=Xd2
+R1
+I3c8?=gIM;C<aH15VageLS0
+R2
+R3
+R16
+R17
+R18
+!i122 3
+L0 3 90
+R7
+r1
+!s85 0
+31
+R8
+R19
+R20
+!i113 1
+R11
+R12
+n@unidad_@control
