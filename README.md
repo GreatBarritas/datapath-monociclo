@@ -53,3 +53,27 @@ datapath-monociclo/
 │   ├── etapa_MEM_tb.v
 │   └── etapa_WB_tb.v
 └── docs/                          # Reporte técnico web y capturas de simulación
+```
+
+## Pasos para reproducir las simulaciones
+
+### 1. Simulación del datapath completo (`datapath_32bits_tb`)
+
+1. Abre **ModelSim** y establece como directorio de trabajo la carpeta raíz del repositorio (donde se ubica `instruc.txt`, necesario para la carga mediante `$readmemb`).
+2. Compila los módulos de componentes, etapas, el módulo superior y el testbench:
+   - `componentes/mux2_1.v`
+   - `componentes/ROM_Instruc.v`
+   - `componentes/banco_registros.v`
+   - `componentes/MIPSALU.v`
+   - `etapas/etapa_IF.v`
+   - `etapas/etapa_ID.v`
+   - `etapas/etapa_EX.v`
+   - `etapas/etapa_MEM.v`
+   - `etapas/etapa_WB.v`
+   - `datapath_32bits.v`
+   - `datapath_32bits_tb.v`
+3. Inicia la simulación sobre `work.datapath_32bits_tb` (desactivando optimización `vopt` si vas a revisar señales internas en *Wave*).
+4. En la consola *Transcript*, ejecuta:
+   ```tcl
+   add wave -recursive /*
+   run -all
