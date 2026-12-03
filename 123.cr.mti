@@ -1,0 +1,84 @@
+C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_WB.v {1 {vlog -work work -stats=none C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_WB.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module etapa_WB
+
+Top level modules:
+	etapa_WB
+
+} {} {}} C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_ID.v {1 {vlog -work work -stats=none C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_ID.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module Unidad_Control
+-- Compiling module Sign_Ext
+-- Compiling module etapa_ID
+
+Top level modules:
+	etapa_ID
+
+} {} {}} C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_EX.v {1 {vlog -work work -stats=none C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_EX.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module ALU_Control
+-- Compiling module ShiftLeft2
+-- Compiling module Adder32
+-- Compiling module etapa_EX
+
+Top level modules:
+	etapa_EX
+
+} {} {}} C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/MIPSALU.v {1 {vlog -work work -stats=none C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/MIPSALU.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module MIPSALU
+
+Top level modules:
+	MIPSALU
+
+} {} {}} C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/datapath_32bits.v {1 {vlog -work work -stats=none C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/datapath_32bits.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module datapath_32bits
+
+Top level modules:
+	datapath_32bits
+
+} {} {}} C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/mux2_1.v {1 {vlog -work work -stats=none C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/mux2_1.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module mux2_1
+
+Top level modules:
+	mux2_1
+
+} {} {}} C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/banco_registros.v {1 {vlog -work work -stats=none C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/banco_registros.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module Banco_Registros
+
+Top level modules:
+	Banco_Registros
+
+} {} {}} C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_MEM.v {1 {vlog -work work -stats=none {C:\Users\romer\OneDrive\Documentos\GitHub\datapath-monociclo\etapas\etapa_MEM.v}
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module Memoria_Datos
+-- Compiling module etapa_MEM
+
+Top level modules:
+	etapa_MEM
+
+} {} {}} C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_IF.v {1 {vlog -work work -stats=none C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/etapas/etapa_IF.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module etapa_IF
+
+Top level modules:
+	etapa_IF
+
+} {} {}} C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/datapath_32bits_tb.v {1 {vlog -work work -stats=none C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/datapath_32bits_tb.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module datapath_32bits_tb
+
+Top level modules:
+	datapath_32bits_tb
+
+} {} {}} C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/ROM_Instruc.v {1 {vlog -work work -stats=none C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/componentes/ROM_Instruc.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module ROM_Instruc
+
+Top level modules:
+	ROM_Instruc
+
+} {} {}}

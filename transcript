@@ -78,3 +78,7 @@ run -all
 # ** Note: $stop    : C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/datapath_32bits_tb.v(62)
 #    Time: 187 ns  Iteration: 0  Instance: /datapath_32bits_tb
 # Break in Module datapath_32bits_tb at C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/datapath_32bits_tb.v line 62
+# Project file C:/Users/romer/OneDrive/Documentos/GitHub/datapath-monociclo/123.mpf is write protected, data cannot be saved.
+# Unable to save project.
+# End time: 20:54:53 on Dec 02,2026, Elapsed time: 26:29:59
+# Errors: 0, Warnings: 8
