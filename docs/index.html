@@ -35,11 +35,12 @@
   <dl class="meta">
     <div><dt>Materia</dt><dd>Arquitectura de Computadoras</dd></div>
     <div><dt>Profesor</dt><dd>JORGE ERNESTO LOPEZ ARCE DELGADO</dd></div>
+    <div><dt>Fecha de Entrega</dt><dd>03 de Diciembre de 2026</dd></div>
   </dl>
   <ul class="team" aria-label="Integrantes del equipo">
     <li><b>Angel Isaac Vazquez Romero</b><span>Etapa IF, Etapa MEM y reporte</span></li>
     <li><b>Xavier Alejandro Rodríguez Ramírez</b><span>Etapa EX, Etapa WB y reporte</span></li>
-    <li><b>Diego Arian Molina Anaya</b><span>Etapa ID, Integración del Datapath, reporte</span></li>
+    <li><b>Diego Arian Molina Anaya</b><span>Etapa ID, integración del datapath y reporte</span></li>
   </ul>
   <a class="btn" href="https://github.com/GreatBarritas/datapath-monociclo">Ver el repositorio en GitHub</a>
 </section>
@@ -450,6 +451,7 @@ module etapa_IF_tb();
         $finish;
     end
 
+endmodule</code></pre></figure></div></div><div class="doc"><h3>Simulación</h3><div class="shots"><figure class="shot" data-zoom="img" data-title="Forma de onda de etapa_IF_tb: PC, PC+4 e instrucción durante un beq no tomado, un beq tomado y un j. Branch, zf y Jump los emula el testbench." tabindex="0" role="button" aria-label="Ampliar: Forma de onda de etapa_IF_tb: PC, PC+4 e instrucción durante un beq no tomado, un beq tomado y un j. Branch, zf y Jump los emula el testbench."><img src="assets/if-wave.png" alt="Forma de onda de etapa_IF_tb: PC, PC+4 e instrucción durante un beq no tomado, un beq tomado y un j. Branch, zf y Jump los emula el testbench." loading="lazy"><figcaption>Forma de onda de etapa_IF_tb: PC, PC+4 e instrucción durante un beq no tomado, un beq tomado y un j. Branch, zf y Jump los emula el testbench.</figcaption></figure><figure class="shot" data-zoom="img" data-title="Transcript de la simulación de la etapa IF" tabindex="0" role="button" aria-label="Ampliar: Transcript de la simulación de la etapa IF"><img src="assets/transcript-if.png" alt="Transcript de la simulación de la etapa IF" loading="lazy"><figcaption>Transcript de la simulación de la etapa IF</figcaption></figure></div></div>
 </section>
 <!-- ===== FIN IF ===== -->
 
@@ -1658,18 +1660,7 @@ module etapa_MEM_tb;
     end
 
 endmodule
-</code></pre></figure></div></div><div class="doc"><h3>Simulación</h3><div class="shots"><figure class="shot" data-zoom="img" data-title="Forma de onda de etapa_MEM_tb: escrituras (sw), lecturas (lw), MemRead = 0 y pc_src." tabindex="0" role="button" aria-label="Ampliar: Forma de onda de etapa_MEM_tb: escrituras (sw), lecturas (lw), MemRead = 0 y pc_src."><img src="assets/mem-wave.png" alt="Forma de onda de etapa_MEM_tb: escrituras (sw), lecturas (lw), MemRead = 0 y pc_src." loading="lazy"><figcaption>Forma de onda de etapa_MEM_tb: escrituras (sw), lecturas (lw), MemRead = 0 y pc_src.</figcaption></figure></div><figure class="code" data-zoom="code" data-title="Salida de consola de etapa_MEM_tb" tabindex="0" role="button" aria-label="Ampliar Salida de consola de etapa_MEM_tb"><figcaption><span>Salida de consola de etapa_MEM_tb</span><em>clic para ampliar</em></figcaption><pre><code>=== Iniciando Testbench de etapa_MEM ===
-[PASS]     lw [0x00000000] = 0x00000000
-[PASS]     lw [0x00000000] = 0xdeadbeef
-[PASS]     lw [0x00000004] = 0x12345678
-[PASS]     lw [0x0000003c] = 0xcafef00d
-[PASS]     lw [0x00000004] = 0xffff0000
-[PASS]     MemRead=0 -&gt; salida 0
-[PASS]     lw [0x00000000] = 0xdeadbeef
-[PASS]     escritura no visible antes del flanco
-[PASS]     lw [0x00000008] = 0xaaaa5555
-[PASS]  pc_src = 1 cuando Branch=1 y zero=1
-=== TODAS LAS PRUEBAS PASARON ===</code></pre></figure></div>
+</code></pre></figure></div></div><div class="doc"><h3>Simulación</h3><div class="shots"><figure class="shot" data-zoom="img" data-title="Forma de onda de etapa_MEM_tb: escrituras (sw), lecturas (lw), MemRead = 0 y pc_src." tabindex="0" role="button" aria-label="Ampliar: Forma de onda de etapa_MEM_tb: escrituras (sw), lecturas (lw), MemRead = 0 y pc_src."><img src="assets/mem-wave1.png" alt="Forma de onda de etapa_MEM_tb: escrituras (sw), lecturas (lw), MemRead = 0 y pc_src." loading="lazy"><figcaption>Forma de onda de etapa_MEM_tb: escrituras (sw), lecturas (lw), MemRead = 0 y pc_src.</figcaption></figure><figure class="shot" data-zoom="img" data-title="Forma de onda de etapa_MEM_tb: escrituras (sw), lecturas (lw), MemRead = 0 y pc_src." tabindex="0" role="button" aria-label="Ampliar: Forma de onda de etapa_MEM_tb: escrituras (sw), lecturas (lw), MemRead = 0 y pc_src."><img src="assets/mem-wave2.png" alt="Forma de onda de etapa_MEM_tb: escrituras (sw), lecturas (lw), MemRead = 0 y pc_src." loading="lazy"><figcaption>Forma de onda de etapa_MEM_tb: escrituras (sw), lecturas (lw), MemRead = 0 y pc_src.</figcaption></figure><figure class="shot" data-zoom="img" data-title="Transcript de la simulación de la etapa MEM" tabindex="0" role="button" aria-label="Ampliar: Transcript de la simulación de la etapa MEM"><img src="assets/transcript-mem.png" alt="Transcript de la simulación de la etapa MEM" loading="lazy"><figcaption>Transcript de la simulación de la etapa MEM</figcaption></figure></div></div>
 </section>
 <!-- ===== FIN MEM ===== -->
 
@@ -1784,7 +1775,7 @@ endmodule</code></pre></figure></div></div><div class="doc"><h3>Simulación</h3>
 <!-- ===== INICIO TOP ===== -->
 <section id="top" class="mod top">
   <h2>Integración del datapath</h2>
-  <p class="who">Responsable: <mark>[Nombre]</mark></p>
+  <p class="who">Responsable: Diego Arian Molina Anaya</p>
   <p>El módulo superior conecta las cinco etapas, y su testbench ejecuta el programa de prueba con las 13 instrucciones y los casos borde.</p>
   <p class="chips"><code>datapath_32bits</code><code>datapath_32bits_tb</code></p>
 <div class="doc"><h3>Descripción</h3><p>La interconexión entre etapas se organiza en dos sentidos: el avance directo de la instrucción desde IF hasta WB, y los lazos de retroalimentación que cierran el ciclo del PC.</p><h4>Avance directo</h4><ul><li><b>De IF hacia ID y EX:</b> <code>ROM_Instruc</code> manda la instrucción de 32 bits a ID para repartir los campos op, rs, rt, rd, inmediato y target de salto. <code>pc_mas_4</code> va a ID para armar <code>dir_jump</code> y a EX para calcular <code>dir_branch</code>.</li><li><b>De ID hacia EX, MEM y WB:</b> <code>Banco_Registros</code> entrega <code>dato_1</code> y <code>dato_2</code> a EX, y <code>Sign_Ext</code> entrega <code>inmediato_ext</code> para el multiplexor del segundo operando. <code>dato_2</code> sigue hasta MEM como dato de escritura de <code>sw</code>. <code>Unidad_Control</code> reparte ALUOp y ALUSrc a EX, MemRead y MemWrite a MEM, y MemtoReg a WB.</li><li><b>De EX hacia MEM y WB:</b> la salida de <code>MIPSALU</code> viaja a <code>Memoria_Datos</code> como dirección efectiva y llega al multiplexor de WB por si la instrucción escribe un resultado aritmético o lógico.</li></ul><h4>Lazos de retroalimentación</h4><ul><li><b>Cierre de escritura:</b> el multiplexor de WB elige entre el resultado de MIPSALU y el dato de Memoria_Datos para producir <code>dato_escribir</code>, que regresa a Banco_Registros con la habilitación y el índice de destino.</li><li><b>Cierre de salto condicional:</b> EX envía a IF la bandera <code>zero</code> y la dirección <code>dir_branch</code>; con ellas se decide si el PC toma <code>Mux4</code> en lugar de avanzar a PC + 4.</li><li><b>Cierre de salto incondicional:</b> la señal <code>Jump</code> y <code>dir_jump</code> llegan a <code>Mux5</code> en IF, con prioridad sobre la selección de la rama, para redirigir el PC cuando se ejecuta <code>j</code>.</li></ul></div><div class="doc"><h3>Código</h3><div class="codes"><figure class="code" data-zoom="code" data-title="datapath_32bits.v" tabindex="0" role="button" aria-label="Ampliar datapath_32bits.v"><figcaption><span>datapath_32bits.v</span><em>clic para ampliar</em></figcaption><pre><code>
