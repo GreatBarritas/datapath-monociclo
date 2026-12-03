@@ -35,12 +35,11 @@
   <dl class="meta">
     <div><dt>Materia</dt><dd>Arquitectura de Computadoras</dd></div>
     <div><dt>Profesor</dt><dd>JORGE ERNESTO LOPEZ ARCE DELGADO</dd></div>
-    <div><dt>Fecha</dt><dd><mark>[Fecha de exposición]</mark></dd></div>
   </dl>
   <ul class="team" aria-label="Integrantes del equipo">
     <li><b>Angel Isaac Vazquez Romero</b><span>Etapa IF, Etapa MEM y reporte</span></li>
     <li><b>Xavier Alejandro Rodríguez Ramírez</b><span>Etapa EX, Etapa WB y reporte</span></li>
-    <li><mark>[Nombre del integrante]</mark><span>Etapa ID e integración <mark>[confirmar]</mark></span></li>
+    <li><b>Diego Arian Molina Anaya</b><span>Etapa ID, Integración del Datapath, reporte</span></li>
   </ul>
   <a class="btn" href="https://github.com/GreatBarritas/datapath-monociclo">Ver el repositorio en GitHub</a>
 </section>
@@ -451,18 +450,6 @@ module etapa_IF_tb();
         $finish;
     end
 
-endmodule</code></pre></figure></div></div><div class="doc"><h3>Simulación</h3><div class="shots"><figure class="shot" data-zoom="img" data-title="Forma de onda de etapa_IF_tb: PC, PC+4 e instrucción durante un beq no tomado, un beq tomado y un j. Branch, zf y Jump los emula el testbench." tabindex="0" role="button" aria-label="Ampliar: Forma de onda de etapa_IF_tb: PC, PC+4 e instrucción durante un beq no tomado, un beq tomado y un j. Branch, zf y Jump los emula el testbench."><img src="assets/if-wave.png" alt="Forma de onda de etapa_IF_tb: PC, PC+4 e instrucción durante un beq no tomado, un beq tomado y un j. Branch, zf y Jump los emula el testbench." loading="lazy"><figcaption>Forma de onda de etapa_IF_tb: PC, PC+4 e instrucción durante un beq no tomado, un beq tomado y un j. Branch, zf y Jump los emula el testbench.</figcaption></figure></div><figure class="code" data-zoom="code" data-title="Salida de consola de etapa_IF_tb" tabindex="0" role="button" aria-label="Ampliar Salida de consola de etapa_IF_tb"><figcaption><span>Salida de consola de etapa_IF_tb</span><em>clic para ampliar</em></figcaption><pre><code>OK     reset -&gt; PC = 0
-OK     paso 0: PC = 00000000
-OK     paso 1: PC = 00000004
-OK     paso 2: PC = 00000008
-OK     paso 3: PC = 0000000c
-OK     paso 4: PC = 00000014
-OK     paso 5: PC = 0000001c
-OK     paso 6: PC = 00000020
-OK     paso 7: PC = 00000020
-OK     reset a mitad de ejecucion -&gt; PC = 0
-
-*** TODAS LAS PRUEBAS PASARON ***</code></pre></figure></div>
 </section>
 <!-- ===== FIN IF ===== -->
 
@@ -470,7 +457,7 @@ OK     reset a mitad de ejecucion -&gt; PC = 0
 <!-- ===== INICIO ID ===== -->
 <section id="id" class="mod id">
   <h2>Etapa ID</h2>
-  <p class="who">Responsable: <mark>[Nombre]</mark></p>
+  <p class="who">Responsable: <mark>Diego Arian Molina Anaya</mark></p>
   <p>Prepara lo que necesitan las demás etapas: lee los registros, genera las señales de control, extiende el inmediato y calcula el destino de <code>j</code>.</p>
   <p class="chips"><code>Banco_Registros</code><code>Unidad_Control</code><code>Sign_Ext</code></p>
 <div class="doc"><h3>Descripción</h3><p>En esta etapa se reciben los 32 bits de la etapa IF y se prepara todo lo que necesitan las demás. Primero lee los registros fuente y decide el registro destino; además genera las señales de control, extiende el inmediato a 32 bits y calcula la dirección de salto para <code>j</code>.</p><h4>Entradas</h4><ul><li><code>clk</code> y <code>reset</code>: sincronizan la escritura en el banco de registros y limpian los registros.</li><li><code>instruccion[31:0]</code>: instrucción completa leída en IF. Se toman distintos campos según el tipo: <code>[31:26]</code> opcode, <code>[25:21]</code> rs, <code>[20:16]</code> rt, <code>[15:11]</code> rd, el target de jump y <code>[15:0]</code> como inmediato.</li><li><code>pc_mas_4[31:0]</code>: se usan sus 4 bits más significativos para armar <code>dir_jump</code>.</li><li><code>dato_escribir</code> (viene de WB) y <code>reg_write_in</code> (habilitación de escritura, la señal <code>RegWrite</code>): guardan un resultado en el registro destino cuando corresponde.</li></ul><h4>Submódulos internos</h4><ul><li><b><code>Unidad_Control</code>:</b> lee <code>instruccion[31:26]</code> y activa o apaga las señales de control según el tipo de instrucción (R, I, J). Incluye <code>ZeroExt</code> para indicar si el inmediato de 16 bits se extiende con ceros (<code>andi</code>, <code>ori</code>) o con signo (<code>addi</code>, <code>slti</code>, <code>lw</code>, <code>sw</code>, <code>beq</code>).</li><li><b><code>Mux2</code>:</b> multiplexor de 5 bits que elige la dirección del registro de escritura (AW): <code>rt</code> en instrucciones tipo I (RegDst = 0) y <code>rd</code> en tipo R (RegDst = 1).</li><li><b><code>Banco_Registros</code>:</b> lee dos registros a la vez (rs, rt) y, en el flanco de reloj, escribe <code>dato_escribir</code> en la dirección elegida si <code>reg_write_in</code> está activo.</li><li><b><code>Sign_Ext</code>:</b> convierte el inmediato de 16 a 32 bits, extendiendo el bit 15 (con signo) o rellenando con ceros en las operaciones lógicas inmediatas.</li><li><b>Cálculo de <code>dir_jump</code>:</b> combina PC + 4 con <code>instruccion[25:0]</code> para obtener la dirección destino del salto <code>j</code>.</li></ul><h4>Salidas</h4><ul><li><b>De datos</b> (32 bits): <code>dato_1</code>, <code>dato_2</code>, <code>inmediato_ext</code> y <code>dir_jump</code>.</li><li><b>De control:</b> <code>RegDst</code>, <code>Jump</code>, <code>Branch</code>, <code>MemRead</code>, <code>MemtoReg</code>, <code>ALUOp[2:0]</code>, <code>MemWrite</code>, <code>ALUSrc</code> y <code>RegWrite</code>.</li></ul></div><div class="doc"><h3>Código</h3><div class="codes"><figure class="code" data-zoom="code" data-title="etapas/etapa_ID.v" tabindex="0" role="button" aria-label="Ampliar etapas/etapa_ID.v"><figcaption><span>etapas/etapa_ID.v</span><em>clic para ampliar</em></figcaption><pre><code>
