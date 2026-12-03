@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="css/effects.css">
 </head>
 <body>
 <div class="layout">
@@ -16,6 +17,7 @@
 <nav aria-label="Secciones del reporte">
   <b>Datapath MIPS<br>32 bits monociclo</b>
   <a href="#inicio">Introducción</a>
+  <a href="#video">Video</a>
   <a href="#datapath">Diagrama</a>
   <a href="#if" style="--c:var(--if)">Etapa IF</a>
   <a href="#id" style="--c:var(--id)">Etapa ID</a>
@@ -29,25 +31,77 @@
 
 <main>
 
-<section id="inicio">
-  <h1>Procesador MIPS de 32 bits monociclo</h1>
+<section id="inicio" class="hero">
+  <div class="hero-bg" aria-hidden="true"><svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice"><path class="trace" d="M-20 351 H266 V302 H523 V216 H792 V112 H966 V61"/><path class="trace" d="M1220 112 H956 V44 H675 V10 H406 V56"/><path class="trace" d="M-20 246 H134 V339 H290 V226 H488 V173 H756 V86 H900 V10"/><path class="trace" d="M1220 564 H981 V590 H785 V527 H487 V477 H220 V584"/><path class="trace" d="M1220 526 H986 V590 H848 V485 H621 V349 H414 V247 H187 V122"/><path class="trace" d="M1220 341 H1011 V455 H775 V404 H586 V533 H296 V486 H-11 V590"/><path class="trace" d="M1220 476 H1002 V518 H764 V579 H488 V476 H353 V338 H160 V204"/><path class="trace" d="M-20 528 H214 V590 H405 V495 H665 V590"/><path class="trace" d="M1220 445 H1003 V386 H862 V327 H683 V286 H439 V213 H247 V155"/><path class="trace" d="M-20 346 H231 V248 H550 V338 H772 V391 H1015 V438 H1183 V372"/><path class="trace" d="M-20 471 H187 V418 H307 V310 H452 V428"/><path class="trace" d="M-20 405 H164 V522 H377 V577 H526 V590 H768 V590 H909 V537"/><path class="trace" d="M1220 370 H923 V264 H798 V157 H586 V29 H327 V10"/><path class="trace" d="M1220 113 H1007 V28 H690 V10 H432 V131 H255 V61 H33 V10"/><path class="trace" d="M1220 550 H913 V507 H722 V580 H553 V590 H248 V590"/><path class="trace" d="M-20 501 H152 V590 H428 V489 H715 V590 H856 V501"/><path class="pulse" d="M-20 351 H266 V302 H523 V216 H792 V112 H966 V61" stroke="#3a5ba0" style="animation-delay:-2.6s;animation-duration:5.28s"/><path class="pulse" d="M-20 246 H134 V339 H290 V226 H488 V173 H756 V86 H900 V10" stroke="#3e7c59" style="animation-delay:-0.36s;animation-duration:5.82s"/><path class="pulse" d="M1220 526 H986 V590 H848 V485 H621 V349 H414 V247 H187 V122" stroke="#1f7a8c" style="animation-delay:-0.47s;animation-duration:7.23s"/><path class="pulse" d="M1220 476 H1002 V518 H764 V579 H488 V476 H353 V338 H160 V204" stroke="#7a4e9e" style="animation-delay:-1.49s;animation-duration:6.56s"/><path class="pulse" d="M1220 445 H1003 V386 H862 V327 H683 V286 H439 V213 H247 V155" stroke="#b04a3a" style="animation-delay:-2.51s;animation-duration:6.48s"/><path class="pulse" d="M-20 471 H187 V418 H307 V310 H452 V428" stroke="#b57a00" style="animation-delay:-0.15s;animation-duration:8.5s"/><path class="pulse" d="M1220 370 H923 V264 H798 V157 H586 V29 H327 V10" stroke="#8fb3ff" style="animation-delay:-3.17s;animation-duration:8.91s"/><path class="pulse" d="M1220 550 H913 V507 H722 V580 H553 V590 H248 V590" stroke="#7fd6c2" style="animation-delay:-0.48s;animation-duration:5.41s"/><circle class="node" cx="966" cy="61" r="4"/><circle class="node" cx="406" cy="56" r="4"/><circle class="node" cx="900" cy="10" r="4"/><circle class="node" cx="220" cy="584" r="4"/><circle class="node" cx="187" cy="122" r="4"/><circle class="node" cx="-11" cy="590" r="4"/><circle class="node" cx="160" cy="204" r="4"/><circle class="node" cx="665" cy="590" r="4"/><circle class="node" cx="247" cy="155" r="4"/><circle class="node" cx="1183" cy="372" r="4"/><circle class="node" cx="452" cy="428" r="4"/><circle class="node" cx="909" cy="537" r="4"/><circle class="node" cx="327" cy="10" r="4"/><circle class="node" cx="33" cy="10" r="4"/><circle class="node" cx="248" cy="590" r="4"/><circle class="node" cx="856" cy="501" r="4"/></svg></div>
+  <p class="eyebrow"><i></i>Arquitectura de Computadoras · Proyecto final</p>
+  <h1>Procesador MIPS de 32 bits <span>monociclo</span></h1>
   <p class="lead">Datapath implementado en Verilog y verificado por simulación. Cada instrucción se ejecuta en un solo ciclo de reloj y recorre las cinco etapas: IF, ID, EX, MEM y WB.</p>
   <dl class="meta">
     <div><dt>Materia</dt><dd>Arquitectura de Computadoras</dd></div>
     <div><dt>Profesor</dt><dd>JORGE ERNESTO LOPEZ ARCE DELGADO</dd></div>
     <div><dt>Fecha de Entrega</dt><dd>03 de Diciembre de 2026</dd></div>
   </dl>
+  <ul class="stats" aria-label="El proyecto en cifras">
+    <li><b data-count="32">32</b><span>bits de datos e instrucciones</span></li>
+    <li><b data-count="5">5</b><span>etapas: IF, ID, EX, MEM y WB</span></li>
+    <li><b data-count="13">13</b><span>instrucciones tipo R, I y J</span></li>
+    <li><b data-count="100" data-suffix=" %">100 %</b><span>de los resultados esperados en simulación</span></li>
+  </ul>
+  <div class="stagebar" aria-label="Ir a cada etapa">
+    <a href="#if" style="--c:var(--if)">IF<small>Búsqueda</small></a>
+    <a href="#id" style="--c:var(--id)">ID<small>Decodificación</small></a>
+    <a href="#ex" style="--c:var(--ex)">EX<small>Ejecución</small></a>
+    <a href="#mem" style="--c:var(--mem)">MEM<small>Memoria</small></a>
+    <a href="#wb" style="--c:var(--wb)">WB<small>Escritura</small></a>
+  </div>
   <ul class="team" aria-label="Integrantes del equipo">
     <li><b>Angel Isaac Vazquez Romero</b><span>Etapa IF, Etapa MEM y reporte</span></li>
     <li><b>Xavier Alejandro Rodríguez Ramírez</b><span>Etapa EX, Etapa WB y reporte</span></li>
     <li><b>Diego Arian Molina Anaya</b><span>Etapa ID, integración del datapath y reporte</span></li>
   </ul>
-  <a class="btn" href="https://github.com/GreatBarritas/datapath-monociclo">Ver el repositorio en GitHub</a>
+  <div class="hero-cta">
+    <a class="btn" href="#video">▶ Ver el video</a>
+    <a class="btn ghost" href="https://github.com/GreatBarritas/datapath-monociclo">Ver el repositorio en GitHub</a>
+  </div>
 </section>
+
+<!-- ===== INICIO VIDEO ===== -->
+<section id="video">
+  <h2>Video del proyecto</h2>
+  <p>Explicación del datapath y de la unidad de control etapa por etapa, con el recorrido de los datos y la evidencia de la simulación. Usa los capítulos para saltar a cada etapa.</p>
+  <div class="video-wrap">
+    <div class="player">
+      <video id="pitch" controls preload="metadata" playsinline poster="assets/video/poster.jpg">
+        <source src="assets/video/datapath-mips-monociclo.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este video. <a href="assets/video/datapath-mips-monociclo.mp4">Descárgalo aquí</a>.
+      </video>
+    </div>
+    <ol class="chapters" aria-label="Capítulos del video">
+      <li><button type="button" data-t="0" style="--c:var(--ink)"><i></i><span>Introducción</span><small>0:00</small><em>¿Qué es el datapath?</em><span class="bar"><b></b></span></button></li>
+      <li><button type="button" data-t="35.8" style="--c:var(--if)"><i></i><span>Etapa IF</span><small>0:35</small><em>PC, memoria de instrucciones y saltos</em><span class="bar"><b></b></span></button></li>
+      <li><button type="button" data-t="72.43" style="--c:var(--id)"><i></i><span>Etapa ID</span><small>1:12</small><em>Control, registros y extensión</em><span class="bar"><b></b></span></button></li>
+      <li><button type="button" data-t="121.43" style="--c:var(--ex)"><i></i><span>Etapa EX</span><small>2:01</small><em>Mux3, ALU_Control y MIPSALU</em><span class="bar"><b></b></span></button></li>
+      <li><button type="button" data-t="191.27" style="--c:var(--mem)"><i></i><span>Etapa MEM</span><small>3:11</small><em>Memoria de datos y salto beq</em><span class="bar"><b></b></span></button></li>
+      <li><button type="button" data-t="228.63" style="--c:var(--wb)"><i></i><span>Etapa WB</span><small>3:48</small><em>Mux1 y escritura de vuelta</em><span class="bar"><b></b></span></button></li>
+      <li><button type="button" data-t="271.87" style="--c:var(--ink)"><i></i><span>Cierre</span><small>4:31</small><em>Simulación de las 13 instrucciones</em><span class="bar"><b></b></span></button></li>
+    </ol>
+  </div>
+</section>
+<!-- ===== FIN VIDEO ===== -->
 
 <section id="datapath">
   <h2>Diagrama del datapath</h2>
   <p>Recorrido de los datos entre las cinco etapas, con el ancho en bits de cada bus. Las líneas azules son los lazos de retroalimentación (destino de <code>beq</code> hacia el PC y escritura de regreso al banco de registros). Las etiquetas ámbar nombran la señal de control que <code>Unidad_Control</code> envía a cada bloque.</p>
+  <div class="dtools" role="toolbar" aria-label="Enfocar una etapa del diagrama">
+    <button type="button" data-stage="all" class="on" aria-pressed="true">Todo</button>
+    <button type="button" data-stage="if" style="--c:var(--if)" aria-pressed="false">IF</button>
+    <button type="button" data-stage="id" style="--c:var(--id)" aria-pressed="false">ID</button>
+    <button type="button" data-stage="ex" style="--c:var(--ex)" aria-pressed="false">EX</button>
+    <button type="button" data-stage="mem" style="--c:var(--mem)" aria-pressed="false">MEM</button>
+    <button type="button" data-stage="wb" style="--c:var(--wb)" aria-pressed="false">WB</button>
+    <span class="sep"></span>
+    <button type="button" class="flow" aria-pressed="false">Flujo de datos animado</button>
+  </div>
   <figure class="fig" data-zoom="svg" data-title="Diagrama del datapath" tabindex="0" role="button" aria-label="Ampliar el diagrama del datapath">
 <svg viewBox="0 0 1500 890" role="img" aria-labelledby="dpt" xmlns="http://www.w3.org/2000/svg">
 <title id="dpt">Diagrama del datapath monociclo MIPS de 32 bits con las etapas IF, ID, EX, MEM y WB y el ancho de cada bus</title>
@@ -459,7 +513,7 @@ endmodule</code></pre></figure></div></div><div class="doc"><h3>Simulación</h3>
 <!-- ===== INICIO ID ===== -->
 <section id="id" class="mod id">
   <h2>Etapa ID</h2>
-  <p class="who">Responsable: <mark>Diego Arian Molina Anaya</mark></p>
+  <p class="who">Responsable: Diego Arian Molina Anaya</p>
   <p>Prepara lo que necesitan las demás etapas: lee los registros, genera las señales de control, extiende el inmediato y calcula el destino de <code>j</code>.</p>
   <p class="chips"><code>Banco_Registros</code><code>Unidad_Control</code><code>Sign_Ext</code></p>
 <div class="doc"><h3>Descripción</h3><p>En esta etapa se reciben los 32 bits de la etapa IF y se prepara todo lo que necesitan las demás. Primero lee los registros fuente y decide el registro destino; además genera las señales de control, extiende el inmediato a 32 bits y calcula la dirección de salto para <code>j</code>.</p><h4>Entradas</h4><ul><li><code>clk</code> y <code>reset</code>: sincronizan la escritura en el banco de registros y limpian los registros.</li><li><code>instruccion[31:0]</code>: instrucción completa leída en IF. Se toman distintos campos según el tipo: <code>[31:26]</code> opcode, <code>[25:21]</code> rs, <code>[20:16]</code> rt, <code>[15:11]</code> rd, el target de jump y <code>[15:0]</code> como inmediato.</li><li><code>pc_mas_4[31:0]</code>: se usan sus 4 bits más significativos para armar <code>dir_jump</code>.</li><li><code>dato_escribir</code> (viene de WB) y <code>reg_write_in</code> (habilitación de escritura, la señal <code>RegWrite</code>): guardan un resultado en el registro destino cuando corresponde.</li></ul><h4>Submódulos internos</h4><ul><li><b><code>Unidad_Control</code>:</b> lee <code>instruccion[31:26]</code> y activa o apaga las señales de control según el tipo de instrucción (R, I, J). Incluye <code>ZeroExt</code> para indicar si el inmediato de 16 bits se extiende con ceros (<code>andi</code>, <code>ori</code>) o con signo (<code>addi</code>, <code>slti</code>, <code>lw</code>, <code>sw</code>, <code>beq</code>).</li><li><b><code>Mux2</code>:</b> multiplexor de 5 bits que elige la dirección del registro de escritura (AW): <code>rt</code> en instrucciones tipo I (RegDst = 0) y <code>rd</code> en tipo R (RegDst = 1).</li><li><b><code>Banco_Registros</code>:</b> lee dos registros a la vez (rs, rt) y, en el flanco de reloj, escribe <code>dato_escribir</code> en la dirección elegida si <code>reg_write_in</code> está activo.</li><li><b><code>Sign_Ext</code>:</b> convierte el inmediato de 16 a 32 bits, extendiendo el bit 15 (con signo) o rellenando con ceros en las operaciones lógicas inmediatas.</li><li><b>Cálculo de <code>dir_jump</code>:</b> combina PC + 4 con <code>instruccion[25:0]</code> para obtener la dirección destino del salto <code>j</code>.</li></ul><h4>Salidas</h4><ul><li><b>De datos</b> (32 bits): <code>dato_1</code>, <code>dato_2</code>, <code>inmediato_ext</code> y <code>dir_jump</code>.</li><li><b>De control:</b> <code>RegDst</code>, <code>Jump</code>, <code>Branch</code>, <code>MemRead</code>, <code>MemtoReg</code>, <code>ALUOp[2:0]</code>, <code>MemWrite</code>, <code>ALUSrc</code> y <code>RegWrite</code>.</li></ul></div><div class="doc"><h3>Código</h3><div class="codes"><figure class="code" data-zoom="code" data-title="etapas/etapa_ID.v" tabindex="0" role="button" aria-label="Ampliar etapas/etapa_ID.v"><figcaption><span>etapas/etapa_ID.v</span><em>clic para ampliar</em></figcaption><pre><code>
@@ -2057,5 +2111,6 @@ endmodule</code></pre></figure><figure class="code" data-zoom="code" data-title=
 })();
 
 </script>
+<script src="js/main.js" defer></script>
 </body>
 </html>
